@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configurable Force Bench (CFB) — Documentation Suite (Rev 0.1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css?v=0.1.0" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">CFB</span>
+        <span>Documentation Portal</span>
+      </a>
+      <nav class="doc-nav" aria-label="Documents">
+          <a href="brs.html">01 Business Req. (BRS)</a>
+          <a href="strs.html">02 Stakeholder Req. (StRS)</a>
+          <a href="syrs.html">03 System Req. (SyRS)</a>
+          <a href="rtm.html">04 Traceability (RTM)</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <button id="theme-toggle" class="btn" type="button">☾ Dark</button>
+    </div>
+  </header>
+
+  <main class="portal-wrap">
+    <section class="hero">
+      <div class="hero-badges">
+        <span class="hero-badge">REVISION 0.1</span>
+        <span class="hero-badge">ISO/IEC/IEEE 29148 &amp; 15288</span>
+        <span class="hero-badge">BRAIN ROBOTICS LAB · IST · VISTEC</span>
+      </div>
+      <h1>Configurable Force Bench (CFB)</h1>
+      <p>
+        Unified Systems Engineering documentation suite generated directly from the master ISO 15288
+        process worksheet — covering Business Requirements (BRS), Stakeholder Requirements (StRS),
+        System Requirements &amp; Architecture Allocation (SyRS), and End-to-End Traceability (RTM).
+        Every document is searchable online and formatted for publication-grade A4 PDF export.
+      </p>
+    </section>
+
+    <section class="kpi-strip" aria-label="Key System Highlights">
+      <div class="kpi-card">
+        <div class="kpi-val">2L + 1R</div>
+        <div class="kpi-lbl">3-DOF Kinematics (STR-01)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">1-Axis LC</div>
+        <div class="kpi-lbl">Cost-Effective Sensing (STR-02)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">No UTD2</div>
+        <div class="kpi-lbl">Integrated Dynamixel PCB (STR-05)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">Modular</div>
+        <div class="kpi-lbl">Thermal Cycling Stage (STR-03)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">10 / 18</div>
+        <div class="kpi-lbl">StRS / SyRS Requirements</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">8 ICDs</div>
+        <div class="kpi-lbl">Preliminary Interfaces</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">89 TBDs</div>
+        <div class="kpi-lbl">Open [INFO NEEDED] Items</div>
+      </div>
+    </section>
+
+    <h2 class="section-heading">Engineering Documents (Revision 0.1)</h2>
+    <section class="doc-grid">
+      <article class="doc-card">
+        <div>
+          <div class="doc-card-top">
+            <span class="doc-code">DOC-01 / BRS</span>
+            <span class="rev-pill">Rev 0.1</span>
+          </div>
+          <h2>Business Requirements Specification (BRS)</h2>
+          <p>Defines strategic capability gaps, SWOT &amp; trade-space factors, business problem (BMA-PROB-01) and opportunity (BMA-OPP-01), preliminary life-cycle concepts, and selection of the Targeted Prototype Hardening solution class (BMA-SOL-03).</p>
+          <div class="doc-stats"><span class="stat-chip">ISO 15288 §6.4.1</span><span class="stat-chip">BMA-PROB-01</span><span class="stat-chip">BMA-SOL-01–04 (SOL-03 Preferred)</span><span class="stat-chip">15 sections</span><span class="stat-chip">1 tables</span></div>
+        </div>
+        <div class="doc-actions">
+          <a class="btn btn-primary" href="brs.html">Open Web View</a>
+          <a class="btn" href="pdf/01-brs-rev0.1.pdf" target="_blank" rel="noopener">⬇ Download PDF</a>
+          <a class="btn" href="docs/BRS.md" target="_blank" rel="noopener">Raw .md</a>
+        </div>
+      </article>
+      <article class="doc-card">
+        <div>
+          <div class="doc-card-top">
+            <span class="doc-code">DOC-02 / StRS</span>
+            <span class="rev-pill">Rev 0.1</span>
+          </div>
+          <h2>Stakeholder Requirements Specification (StRS)</h2>
+          <p>Identifies stakeholders (STK-01–STK-07), context of use, operational and failure scenarios (SC-01–SC-07), constraints (CON-01–CON-07), prioritized needs (STN-01–08), stakeholder requirements (STR-01–10), and MOEs/MOSs.</p>
+          <div class="doc-stats"><span class="stat-chip">ISO 15288 §6.4.2</span><span class="stat-chip">STK-01–07</span><span class="stat-chip">STN-01–08</span><span class="stat-chip">STR-01–10</span><span class="stat-chip">19 sections</span><span class="stat-chip">4 tables</span></div>
+        </div>
+        <div class="doc-actions">
+          <a class="btn btn-primary" href="strs.html">Open Web View</a>
+          <a class="btn" href="pdf/02-strs-rev0.1.pdf" target="_blank" rel="noopener">⬇ Download PDF</a>
+          <a class="btn" href="docs/StRS.md" target="_blank" rel="noopener">Raw .md</a>
+        </div>
+      </article>
+      <article class="doc-card">
+        <div>
+          <div class="doc-card-top">
+            <span class="doc-code">DOC-03 / SyRS</span>
+            <span class="rev-pill">Rev 0.1</span>
+          </div>
+          <h2>System Requirements Specification (SyRS)</h2>
+          <p>Transforms stakeholder requirements into system boundaries, core functions (F1–F6), 18 verifiable technical requirements (SYS-*), TPMs (TPM-01–05), Mermaid system architecture block diagram, design elements (DES-ELM-01–06), and 8 ICDs.</p>
+          <div class="doc-stats"><span class="stat-chip">ISO 15288 §6.4.3–6.4.5</span><span class="stat-chip">18 SYS Req.</span><span class="stat-chip">TPM-01–05</span><span class="stat-chip">8 ICDs</span><span class="stat-chip">14 sections</span><span class="stat-chip">5 tables</span></div>
+        </div>
+        <div class="doc-actions">
+          <a class="btn btn-primary" href="syrs.html">Open Web View</a>
+          <a class="btn" href="pdf/03-syrs-rev0.1.pdf" target="_blank" rel="noopener">⬇ Download PDF</a>
+          <a class="btn" href="docs/SyRS.md" target="_blank" rel="noopener">Raw .md</a>
+        </div>
+      </article>
+      <article class="doc-card">
+        <div>
+          <div class="doc-card-top">
+            <span class="doc-code">DOC-04 / RTM</span>
+            <span class="rev-pill">Rev 0.1</span>
+          </div>
+          <h2>Requirements Traceability Matrix &amp; Open Items</h2>
+          <p>Provides end-to-end bi-directional traceability from business problems through stakeholder needs/requirements, system requirements, architectural entities, and design elements, plus an automated tracker of all remaining [INFO NEEDED] parameters.</p>
+          <div class="doc-stats"><span class="stat-chip">Bi-Directional Trace</span><span class="stat-chip">BMA ↔ STR ↔ SYS ↔ DES</span><span class="stat-chip">Open Items Tracker</span><span class="stat-chip">2 sections</span><span class="stat-chip">2 tables</span></div>
+        </div>
+        <div class="doc-actions">
+          <a class="btn btn-primary" href="rtm.html">Open Web View</a>
+          <a class="btn" href="pdf/04-rtm-rev0.1.pdf" target="_blank" rel="noopener">⬇ Download PDF</a>
+          <a class="btn" href="docs/RTM.md" target="_blank" rel="noopener">Raw .md</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="trace-card">
+      <h2 class="section-heading" style="margin-bottom: 0.35rem;">End-to-End Traceability Chain</h2>
+      <p style="margin: 0; font-size: 0.86rem; color: var(--text-muted);">
+        Generated automatically from <code>System_Process_Design_Worksheet.md</code> following ISO/IEC/IEEE 15288:2023 &amp; 29148:2018:
+      </p>
+      <div class="trace-flow">
+        <span class="trace-node">BMA (Business Analysis)</span>
+        <span class="trace-arrow">→</span>
+        <span class="trace-node">STK &amp; STN (Stakeholder Needs)</span>
+        <span class="trace-arrow">→</span>
+        <span class="trace-node">STR &amp; MOE (Stakeholder Req.)</span>
+        <span class="trace-arrow">→</span>
+        <span class="trace-node">SYS &amp; TPM (System Req.)</span>
+        <span class="trace-arrow">→</span>
+        <span class="trace-node">ARCH-ENT (Architecture)</span>
+        <span class="trace-arrow">→</span>
+        <span class="trace-node">DES-ELM &amp; ICD (Design)</span>
+      </div>
+    </section>
+
+    <footer class="portal-footer">
+      <strong>BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC</strong> · Revision 0.1 (Working Draft (Pre-Baseline)) · Updated 2026-12-03<br />
+      Click <strong>Download PDF</strong> on any document to open a pre-rendered, print-ready A4 PDF with 20 mm / 18 mm margins and full table borders.
+    </footer>
+  </main>
+
+  <script src="assets/doc-viewer.js?v=0.1.0"></script>
+</body>
+</html>

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Requirements Traceability Matrix &amp; Open Items — Rev 0.1 | Configurable Force Bench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css?v=0.1.0" />
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 22mm 18mm 20mm 18mm;
+      @top-left {
+        content: "DOC-04 / RTM — Requirements Traceability Matrix & Open Items";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        font-weight: 600;
+        color: #475569;
+        border-bottom: 0.5pt solid #cbd5e1;
+        padding-bottom: 2.5mm;
+        margin-bottom: 4mm;
+        vertical-align: bottom;
+      }
+      @top-right {
+        content: "Rev 0.1 · Configurable Force Bench";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+        border-bottom: 0.5pt solid #cbd5e1;
+        padding-bottom: 2.5mm;
+        margin-bottom: 4mm;
+        vertical-align: bottom;
+        white-space: nowrap;
+      }
+      @bottom-left {
+        content: "BRAIN Robotics Laboratory, IST, VISTEC";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+        border-top: 0.5pt solid #cbd5e1;
+        padding-top: 2.5mm;
+        margin-top: 3mm;
+        vertical-align: top;
+      }
+      @bottom-right {
+        content: counter(page) "/" counter(pages);
+        font-family: "JetBrains Mono", "Inter", monospace;
+        font-size: 8pt;
+        font-weight: 600;
+        color: #334155;
+        border-top: 0.5pt solid #cbd5e1;
+        padding-top: 2.5mm;
+        margin-top: 3mm;
+        vertical-align: top;
+      }
+    }
+    @page :first {
+      margin: 20mm 18mm 20mm 18mm;
+      @top-left { content: none; border: none; }
+      @top-right { content: none; border: none; }
+      @bottom-left { content: none; border: none; }
+      @bottom-right { content: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-left">
+      <button id="toc-toggle" class="btn btn-icon toc-toggle" type="button" aria-label="Toggle table of contents">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-mark">CFB</span>
+        <span>Docs Suite</span>
+      </a>
+      <nav class="doc-nav" aria-label="Documents">
+          <a href="brs.html">01 Business Req. (BRS)</a>
+          <a href="strs.html">02 Stakeholder Req. (StRS)</a>
+          <a href="syrs.html">03 System Req. (SyRS)</a>
+          <a href="rtm.html" class="active">04 Traceability (RTM)</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input id="doc-search" type="search" placeholder="Search ID or keyword..." aria-label="Search document" />
+        <span id="search-count" class="search-count"></span>
+      </div>
+      <a class="btn" href="docs/RTM.md" target="_blank" rel="noopener" title="View source Markdown">.md</a>
+      <button id="theme-toggle" class="btn" type="button">☾ Dark</button>
+      <button id="print-pdf-btn" class="btn" type="button" title="Print directly from browser">🖨 Print</button>
+      <a class="btn btn-primary" href="pdf/04-rtm-rev0.1.pdf" target="_blank" rel="noopener" title="Open/Download verified A4 PDF">⬇ Download PDF</a>
+    </div>
+  </header>
+
+  <div class="doc-layout">
+    <aside id="sidebar" class="sidebar no-print" aria-label="Table of Contents">
+      <p class="sidebar-title">Contents</p>
+      <ul class="toc-list">
+          <li><a class="toc-level-2" href="#1-end-to-end-bi-directional-traceability">1. End-to-End Bi-Directional Traceability</a></li>
+          <li><a class="toc-level-2" href="#2-open-info-needed-tracker-89-items-remaining">2. Open [INFO NEEDED] Tracker (89 items remaining)</a></li>
+      </ul>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-paper">
+        <header class="doc-cover">
+          <div class="doc-cover-eyebrow">
+            <span class="doc-code">DOC-04 / RTM</span>
+            <span class="rev-pill">Revision 0.1 · Working Draft (Pre-Baseline)</span>
+          </div>
+          <h1>Requirements Traceability Matrix &amp; Open Items</h1>
+          <p class="doc-cover-subtitle">Configurable Force Bench (CFB)</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">Organization</span>
+              <span class="meta-value">BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Document Revision</span>
+              <span class="meta-value">Revision 0.1 (Working Draft (Pre-Baseline))</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Updated</span>
+              <span class="meta-value">2026-12-03</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Source File</span>
+              <span class="meta-value">docs/RTM.md</span>
+            </div>
+          </div>
+        </header>
+
+        <nav class="print-toc" aria-label="Print Table of Contents">
+          <h2>Table of Contents</h2>
+          <ul>
+          <li class="toc-p-2"><a href="#1-end-to-end-bi-directional-traceability">1. End-to-End Bi-Directional Traceability</a></li>
+          <li class="toc-p-2"><a href="#2-open-info-needed-tracker-89-items-remaining">2. Open [INFO NEEDED] Tracker (89 items remaining)</a></li>
+          </ul>
+        </nav>
+
+        <div id="doc-content" class="doc-content">
+<h2 id="1-end-to-end-bi-directional-traceability">1. End-to-End Bi-Directional Traceability</h2>
+<p>Every stakeholder requirement in <a href="strs.html">StRS</a> traces upstream to stakeholder needs / <a href="brs.html">BRS</a> and downstream through <a href="syrs.html">SyRS</a> to architecture entities and design elements.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Stakeholder Req (<code>StRS</code>)</th>
+<th style="text-align: left;">Traces Upstream (<code>STN</code> / <code>CON</code>)</th>
+<th style="text-align: left;">System Reqs (<code>SyRS</code>)</th>
+<th style="text-align: left;">Arch Entities</th>
+<th style="text-align: left;">Design Elements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="strs.html#str-01"><span class="id-badge">STR-01</span></a></td>
+<td style="text-align: left;"><a href="strs.html#stn-01"><code>STN-01</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#sys-func-01"><code>SYS-FUNC-01</code></a>, <a href="syrs.html#sys-func-02"><code>SYS-FUNC-02</code></a>, <a href="syrs.html#sys-perf-01"><code>SYS-PERF-01</code></a>, <a href="syrs.html#sys-perf-02"><code>SYS-PERF-02</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#arch-ent-02"><code>ARCH-ENT-02</code></a>, <a href="syrs.html#arch-ent-04"><code>ARCH-ENT-04</code></a>, <a href="syrs.html#arch-ent-07"><code>ARCH-ENT-07</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#des-elm-04"><code>DES-ELM-04</code></a>, <a href="syrs.html#des-elm-01"><code>DES-ELM-01</code></a>, <a href="syrs.html#des-elm-05"><code>DES-ELM-05</code></a>, <a href="syrs.html#des-elm-06"><code>DES-ELM-06</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="strs.html#str-02"><span class="id-badge">STR-02</span></a></td>
+<td style="text-align: left;"><a href="strs.html#stn-02"><code>STN-02</code></a>, <a href="strs.html#con-03"><code>CON-03</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#sys-func-03"><code>SYS-FUNC-03</code></a>, <a href="syrs.html#sys-perf-03"><code>SYS-PERF-03</code></a>, <a href="syrs.html#sys-perf-04"><code>SYS-PERF-04</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#arch-ent-03"><code>ARCH-ENT-03</code></a>, <a href="syrs.html#arch-ent-07"><code>ARCH-ENT-07</code></a>, <a href="syrs.html#arch-ent-01"><code>ARCH-ENT-01</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#des-elm-02"><code>DES-ELM-02</code></a>, <a href="syrs.html#des-elm-06"><code>DES-ELM-06</code></a>, <a href="syrs.html#des-elm-04"><code>DES-ELM-04</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="strs.html#str-03"><span class="id-badge">STR-03</span></a></td>
+<td style="text-align: left;"><a href="strs.html#stn-05"><code>STN-05</code></a>, <a href="strs.html#sc-03"><code>SC-03</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#sys-func-02"><code>SYS-FUNC-02</code></a>, <a href="syrs.html#sys-func-04"><code>SYS-FUNC-04</code></a>, <a href="syrs.html#sys-perf-05"><code>SYS-PERF-05</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#arch-ent-02"><code>ARCH-ENT-02</code></a>, <a href="syrs.html#arch-ent-07"><code>ARCH-ENT-07</code></a>, <a href="syrs.html#arch-ent-05"><code>ARCH-ENT-05</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#des-elm-04"><code>DES-ELM-04</code></a>, <a href="syrs.html#des-elm-06"><code>DES-ELM-06</code></a>, <a href="syrs.html#des-elm-03"><code>DES-ELM-03</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="strs.html#str-04"><span class="id-badge">STR-04</span></a></td>
+<td style="text-align: left;"><a href="strs.html#stn-04"><code>STN-04</code></a>, <a href="strs.html#con-01"><code>CON-01</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#sys-perf-04"><code>SYS-PERF-04</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#arch-ent-01"><code>ARCH-ENT-01</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#des-elm-04"><code>DES-ELM-04</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="strs.html#str-05"><span class="id-badge">STR-05</span></a></td>
+<td style="text-align: left;"><a href="strs.html#stn-03"><code>STN-03</code></a>, <a href="strs.html#con-02"><code>CON-02</code></a>, <a href="strs.html#con-04"><code>CON-04</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#sys-int-01"><code>SYS-INT-01</code></a>, <a href="syrs.html#sys-int-02"><code>SYS-INT-02</code></a>, <a href="syrs.html#sys-int-03"><code>SYS-INT-03</code></a>, <a href="syrs.html#sys-qual-05"><code>SYS-QUAL-05</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#arch-ent-04"><code>ARCH-ENT-04</code></a>, <a href="syrs.html#arch-ent-07"><code>ARCH-ENT-07</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#des-elm-01"><code>DES-ELM-01</code></a>, <a href="syrs.html#des-elm-05"><code>DES-ELM-05</code></a>, <a href="syrs.html#des-elm-06"><code>DES-ELM-06</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="strs.html#str-06"><span class="id-badge">STR-06</span></a></td>
+<td style="text-align: left;"><a href="strs.html#stn-06"><code>STN-06</code></a>, <a href="strs.html#sc-05"><code>SC-05</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#sys-qual-01"><code>SYS-QUAL-01</code></a>, <a href="syrs.html#sys-qual-02"><code>SYS-QUAL-02</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#arch-ent-06"><code>ARCH-ENT-06</code></a>, <a href="syrs.html#arch-ent-04"><code>ARCH-ENT-04</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#des-elm-01"><code>DES-ELM-01</code></a>, <a href="syrs.html#des-elm-05"><code>DES-ELM-05</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="strs.html#str-07"><span class="id-badge">STR-07</span></a></td>
+<td style="text-align: left;"><a href="strs.html#stn-06"><code>STN-06</code></a>, <a href="strs.html#sc-06"><code>SC-06</code></a>, <a href="strs.html#sc-07"><code>SC-07</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#sys-qual-01"><code>SYS-QUAL-01</code></a>, <a href="syrs.html#sys-qual-03"><code>SYS-QUAL-03</code></a>, <a href="syrs.html#sys-qual-04"><code>SYS-QUAL-04</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#arch-ent-06"><code>ARCH-ENT-06</code></a>, <a href="syrs.html#arch-ent-05"><code>ARCH-ENT-05</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#des-elm-01"><code>DES-ELM-01</code></a>, <a href="syrs.html#des-elm-03"><code>DES-ELM-03</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="strs.html#str-08"><span class="id-badge">STR-08</span></a></td>
+<td style="text-align: left;"><a href="strs.html#stn-07"><code>STN-07</code></a>, <a href="strs.html#sc-01"><code>SC-01</code></a>–<a href="strs.html#sc-03"><code>SC-03</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#sys-func-02"><code>SYS-FUNC-02</code></a>, <a href="syrs.html#sys-int-01"><code>SYS-INT-01</code></a>, <a href="syrs.html#sys-int-04"><code>SYS-INT-04</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#arch-ent-02"><code>ARCH-ENT-02</code></a>, <a href="syrs.html#arch-ent-07"><code>ARCH-ENT-07</code></a>, <a href="syrs.html#arch-ent-04"><code>ARCH-ENT-04</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#des-elm-04"><code>DES-ELM-04</code></a>, <a href="syrs.html#des-elm-06"><code>DES-ELM-06</code></a>, <a href="syrs.html#des-elm-01"><code>DES-ELM-01</code></a>, <a href="syrs.html#des-elm-05"><code>DES-ELM-05</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="strs.html#str-09"><span class="id-badge">STR-09</span></a></td>
+<td style="text-align: left;"><a href="strs.html#stn-08"><code>STN-08</code></a></td>
+<td style="text-align: left;"><em>None (Constraint/Process)</em></td>
+<td style="text-align: left;"><em>TBD</em></td>
+<td style="text-align: left;"><em>TBD</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="strs.html#str-10"><span class="id-badge">STR-10</span></a></td>
+<td style="text-align: left;"><a href="strs.html#stk-04"><code>STK-04</code></a>, <a href="strs.html#con-05"><code>CON-05</code></a></td>
+<td style="text-align: left;"><em>None (Constraint/Process)</em></td>
+<td style="text-align: left;"><em>TBD</em></td>
+<td style="text-align: left;"><em>TBD</em></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="2-open-info-needed-tracker-89-items-remaining">2. Open <code>[INFO NEEDED]</code> Tracker (89 items remaining)</h2>
+<p>Fill these items in <code>System_Process_Design_Worksheet.md</code> and re-run <code>python scripts/generate_specs.py</code> to update all specifications automatically.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th style="text-align: left;">Worksheet Section</th>
+<th style="text-align: left;">Missing Information (<code>[INFO NEEDED]</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">System Process Design Worksheet</td>
+<td style="text-align: left;">Author name(s) and role(s)</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Revision History</td>
+<td style="text-align: left;">Author</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">1) Review changes to the organization strategy and concept of operations to identify potential problems and opportunities with respect to desired organization mission(s), vision, goals, and objectives.</td>
+<td style="text-align: left;">Confirm official lab mission statement or grant/project strategic goals</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">2) Define the business or mission analysis strategy.</td>
+<td style="text-align: left;">Who approves the business analysis and budget? e.g., Lab PI / Advisor</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">3) Identify and plan for the necessary enabling systems or services needed to support business or mission analysis.</td>
+<td style="text-align: left;">e.g., VISTEC procurement portal, lab Notion/Google Drive, vendor catalogs</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">4) Obtain or acquire access to the enabling systems or services to be used.</td>
+<td style="text-align: left;">Confirm access to lab budget/procurement records and stakeholder scheduling</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">1) Analyse the problems and opportunities in the context of relevant trade-space factors.</td>
+<td style="text-align: left;">Target budget cap in THB/USD and target completion date/semester</td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">2) Define the mission, business, or operational problem or opportunity to be addressed by a solution.</td>
+<td style="text-align: left;">target metric, e.g., &lt; 15 min fixture swap</td>
+</tr>
+<tr>
+<td style="text-align: center;">9</td>
+<td style="text-align: left;">2) Define the mission, business, or operational problem or opportunity to be addressed by a solution.</td>
+<td style="text-align: left;">e.g., &gt; 99% run completion without connection drop</td>
+</tr>
+<tr>
+<td style="text-align: center;">10</td>
+<td style="text-align: left;">2) Define the mission, business, or operational problem or opportunity to be addressed by a solution.</td>
+<td style="text-align: left;">budget target</td>
+</tr>
+<tr>
+<td style="text-align: center;">11</td>
+<td style="text-align: left;">2) Define the mission, business, or operational problem or opportunity to be addressed by a solution.</td>
+<td style="text-align: left;">timeframe, e.g., 6 months</td>
+</tr>
+<tr>
+<td style="text-align: center;">12</td>
+<td style="text-align: left;">3) Prioritise the potential problem or opportunity against other business needs.</td>
+<td style="text-align: left;">How does this rank against other lab equipment/research priorities in terms of funding and engineering hours?</td>
+</tr>
+<tr>
+<td style="text-align: center;">13</td>
+<td style="text-align: left;">1) Define preliminary operational concepts and other life cycle concepts.</td>
+<td style="text-align: left;">e.g., JLCPCB/PCBWay</td>
+</tr>
+<tr>
+<td style="text-align: center;">14</td>
+<td style="text-align: left;">1) Assess each alternative solution class.</td>
+<td style="text-align: left;">Confirm weights &amp; refine scores</td>
+</tr>
+<tr>
+<td style="text-align: center;">15</td>
+<td style="text-align: left;">3) Provide key artefacts that have been selected for baselines.</td>
+<td style="text-align: left;">Define Git tag/baseline naming convention, e.g., v0.1-BMA-Baseline</td>
+</tr>
+<tr>
+<td style="text-align: center;">16</td>
+<td style="text-align: left;">1) Identify the stakeholders who have an interest in the solution throughout its life cycle.</td>
+<td style="text-align: left;">Name</td>
+</tr>
+<tr>
+<td style="text-align: center;">17</td>
+<td style="text-align: left;">1) Identify the stakeholders who have an interest in the solution throughout its life cycle.</td>
+<td style="text-align: left;">Engineer/Student name(s)</td>
+</tr>
+<tr>
+<td style="text-align: center;">18</td>
+<td style="text-align: left;">3) Identify and plan for the necessary enabling systems or services needed to support stakeholder needs and requirements definition.</td>
+<td style="text-align: left;">Any additional tools, e.g., Google Forms for user survey, spreadsheets for RTM</td>
+</tr>
+<tr>
+<td style="text-align: center;">19</td>
+<td style="text-align: left;">4) Obtain or acquire access to the enabling systems or services to be used.</td>
+<td style="text-align: left;">Confirm stakeholder access to review drafts</td>
+</tr>
+<tr>
+<td style="text-align: center;">20</td>
+<td style="text-align: left;">2) Define the context of use and a set of scenarios (or use cases) to identify all required capabilities that correspond to anticipated operational concepts and other life cycle concepts.</td>
+<td style="text-align: left;">typical test duration, e.g., 1–8 hours</td>
+</tr>
+<tr>
+<td style="text-align: center;">21</td>
+<td style="text-align: left;">3) Characterize the operational environment and the intended users.</td>
+<td style="text-align: left;">confirm magnetic shielding/clearance needs for 3-axis magnetic sensors</td>
+</tr>
+<tr>
+<td style="text-align: center;">22</td>
+<td style="text-align: left;">4) Identify interactions between users and the system and the factors affecting the interactions.</td>
+<td style="text-align: left;">preferred host software interface — Python library, GUI, ROS2, MATLAB?</td>
+</tr>
+<tr>
+<td style="text-align: center;">23</td>
+<td style="text-align: left;">5) Identify all interface boundaries across which the SoI interacts with external systems.</td>
+<td style="text-align: left;">Does the CFB PCB read the 3-axis magnetic sensor directly, or does the SUT connect separately to the host PC?</td>
+</tr>
+<tr>
+<td style="text-align: center;">24</td>
+<td style="text-align: left;">6) Identify the constraints on a system solution.</td>
+<td style="text-align: left;">Specify exact Dynamixel model(s) and protocol — TTL vs. RS-485, Protocol 1.0 vs. 2.0, voltage 12V vs. 24V</td>
+</tr>
+<tr>
+<td style="text-align: center;">25</td>
+<td style="text-align: left;">6) Identify the constraints on a system solution.</td>
+<td style="text-align: left;">Specify load cell capacity/model(s) currently used</td>
+</tr>
+<tr>
+<td style="text-align: center;">26</td>
+<td style="text-align: left;">6) Identify the constraints on a system solution.</td>
+<td style="text-align: left;">Maximum total BOM + PCB fabrication budget</td>
+</tr>
+<tr>
+<td style="text-align: center;">27</td>
+<td style="text-align: left;">6) Identify the constraints on a system solution.</td>
+<td style="text-align: left;">Target delivery date / milestone dates</td>
+</tr>
+<tr>
+<td style="text-align: center;">28</td>
+<td style="text-align: left;">6) Identify the constraints on a system solution.</td>
+<td style="text-align: left;">Maximum bench dimensions / weight</td>
+</tr>
+<tr>
+<td style="text-align: center;">29</td>
+<td style="text-align: left;">2) Define stakeholder requirements, consistent with life cycle concepts, scenarios, interactions, constraints, critical quality characteristics, and SoS considerations.</td>
+<td style="text-align: left;">force range, e.g., 0–50 N</td>
+</tr>
+<tr>
+<td style="text-align: center;">30</td>
+<td style="text-align: left;">2) Define stakeholder requirements, consistent with life cycle concepts, scenarios, interactions, constraints, critical quality characteristics, and SoS considerations.</td>
+<td style="text-align: left;">e.g., ±0.5% FS</td>
+</tr>
+<tr>
+<td style="text-align: center;">31</td>
+<td style="text-align: left;">2) Define stakeholder requirements, consistent with life cycle concepts, scenarios, interactions, constraints, critical quality characteristics, and SoS considerations.</td>
+<td style="text-align: left;">temp range, e.g., Ambient–150 °C</td>
+</tr>
+<tr>
+<td style="text-align: center;">32</td>
+<td style="text-align: left;">2) Define stakeholder requirements, consistent with life cycle concepts, scenarios, interactions, constraints, critical quality characteristics, and SoS considerations.</td>
+<td style="text-align: left;">±X °C</td>
+</tr>
+<tr>
+<td style="text-align: center;">33</td>
+<td style="text-align: left;">2) Define stakeholder requirements, consistent with life cycle concepts, scenarios, interactions, constraints, critical quality characteristics, and SoS considerations.</td>
+<td style="text-align: left;">e.g., 15 minutes</td>
+</tr>
+<tr>
+<td style="text-align: center;">34</td>
+<td style="text-align: left;">2) Define stakeholder requirements, consistent with life cycle concepts, scenarios, interactions, constraints, critical quality characteristics, and SoS considerations.</td>
+<td style="text-align: left;">budget limit</td>
+</tr>
+<tr>
+<td style="text-align: center;">35</td>
+<td style="text-align: left;">2) Define critical performance measures and quality characteristics that enable the assessment of technical achievement.</td>
+<td style="text-align: left;">e.g., &lt; 1% FS</td>
+</tr>
+<tr>
+<td style="text-align: center;">36</td>
+<td style="text-align: left;">2) Define critical performance measures and quality characteristics that enable the assessment of technical achievement.</td>
+<td style="text-align: left;">e.g., ≥ 99% over N cycles</td>
+</tr>
+<tr>
+<td style="text-align: center;">37</td>
+<td style="text-align: left;">2) Define critical performance measures and quality characteristics that enable the assessment of technical achievement.</td>
+<td style="text-align: left;">e.g., ≤ 15 min</td>
+</tr>
+<tr>
+<td style="text-align: center;">38</td>
+<td style="text-align: left;">2) Define critical performance measures and quality characteristics that enable the assessment of technical achievement.</td>
+<td style="text-align: left;">e.g., ≤ 30 min</td>
+</tr>
+<tr>
+<td style="text-align: center;">39</td>
+<td style="text-align: left;">3) Feed back the analysed requirements to applicable stakeholders to validate that their needs and expectations have been adequately captured and expressed.</td>
+<td style="text-align: left;">Schedule review meeting with P'Harn, Meng, Gem, Pizza, Aon, and Lab PI to confirm quantitative targets in STR-01 through STR-10</td>
+</tr>
+<tr>
+<td style="text-align: center;">40</td>
+<td style="text-align: left;">1) Obtain explicit agreement on the stakeholder requirements.</td>
+<td style="text-align: left;">Sign-off table — Stakeholder Name, Role, Date, Status (Pending/Approved)</td>
+</tr>
+<tr>
+<td style="text-align: center;">41</td>
+<td style="text-align: left;">1) Define the functional boundary of the system in terms of the behaviour and properties to be provided.</td>
+<td style="text-align: left;">internal vs external PSU</td>
+</tr>
+<tr>
+<td style="text-align: center;">42</td>
+<td style="text-align: left;">2) Define necessary implementation constraints.</td>
+<td style="text-align: left;">TTL 5V half-duplex or RS-485, baud rate</td>
+</tr>
+<tr>
+<td style="text-align: center;">43</td>
+<td style="text-align: left;">2) Define necessary implementation constraints.</td>
+<td style="text-align: left;">profile size, e.g., 2020 or 3030</td>
+</tr>
+<tr>
+<td style="text-align: center;">44</td>
+<td style="text-align: left;">4) Define system requirements and rationale.</td>
+<td style="text-align: left;">e.g., ≥ 100 mm</td>
+</tr>
+<tr>
+<td style="text-align: center;">45</td>
+<td style="text-align: left;">4) Define system requirements and rationale.</td>
+<td style="text-align: left;">e.g., ±0.05 mm</td>
+</tr>
+<tr>
+<td style="text-align: center;">46</td>
+<td style="text-align: left;">4) Define system requirements and rationale.</td>
+<td style="text-align: left;">mm/s</td>
+</tr>
+<tr>
+<td style="text-align: center;">47</td>
+<td style="text-align: left;">4) Define system requirements and rationale.</td>
+<td style="text-align: left;">e.g., 0–360° or ±180°</td>
+</tr>
+<tr>
+<td style="text-align: center;">48</td>
+<td style="text-align: left;">4) Define system requirements and rationale.</td>
+<td style="text-align: left;">e.g., ±0.2°</td>
+</tr>
+<tr>
+<td style="text-align: center;">49</td>
+<td style="text-align: left;">4) Define system requirements and rationale.</td>
+<td style="text-align: left;">e.g., 80 Hz or 500 Hz</td>
+</tr>
+<tr>
+<td style="text-align: center;">50</td>
+<td style="text-align: left;">4) Define system requirements and rationale.</td>
+<td style="text-align: left;">e.g., 0.01 N</td>
+</tr>
+<tr>
+<td style="text-align: center;">51</td>
+<td style="text-align: left;">4) Define system requirements and rationale.</td>
+<td style="text-align: left;">e.g., ±0.5% FS</td>
+</tr>
+<tr>
+<td style="text-align: center;">52</td>
+<td style="text-align: left;">4) Define system requirements and rationale.</td>
+<td style="text-align: left;">e.g., 50 N</td>
+</tr>
+<tr>
+<td style="text-align: center;">53</td>
+<td style="text-align: left;">4) Define system requirements and rationale.</td>
+<td style="text-align: left;">e.g., 0.1 mm</td>
+</tr>
+<tr>
+<td style="text-align: center;">54</td>
+<td style="text-align: left;">4) Define system requirements and rationale.</td>
+<td style="text-align: left;">e.g., 150 °C</td>
+</tr>
+<tr>
+<td style="text-align: center;">55</td>
+<td style="text-align: left;">4) Define system requirements and rationale.</td>
+<td style="text-align: left;">e.g., 1.0 °C</td>
+</tr>
+<tr>
+<td style="text-align: center;">56</td>
+<td style="text-align: left;">4) Define system requirements and rationale.</td>
+<td style="text-align: left;">TTL/RS-485</td>
+</tr>
+<tr>
+<td style="text-align: center;">57</td>
+<td style="text-align: left;">4) Define system requirements and rationale.</td>
+<td style="text-align: left;">e.g., 3.3V/5V I2C/SPI + digital trigger</td>
+</tr>
+<tr>
+<td style="text-align: center;">58</td>
+<td style="text-align: left;">4) Define system requirements and rationale.</td>
+<td style="text-align: left;">e.g., 110% of configured load cell limit</td>
+</tr>
+<tr>
+<td style="text-align: center;">59</td>
+<td style="text-align: left;">4) Define system requirements and rationale.</td>
+<td style="text-align: left;">e.g., 8-hour</td>
+</tr>
+<tr>
+<td style="text-align: center;">60</td>
+<td style="text-align: left;">2) Define critical performance measures that enable the assessment of technical achievement.</td>
+<td style="text-align: left;">e.g., ≤ 0.005 N</td>
+</tr>
+<tr>
+<td style="text-align: center;">61</td>
+<td style="text-align: left;">2) Define critical performance measures that enable the assessment of technical achievement.</td>
+<td style="text-align: left;">measure current</td>
+</tr>
+<tr>
+<td style="text-align: center;">62</td>
+<td style="text-align: left;">2) Define critical performance measures that enable the assessment of technical achievement.</td>
+<td style="text-align: left;">e.g., ≤ 5 ms</td>
+</tr>
+<tr>
+<td style="text-align: center;">63</td>
+<td style="text-align: left;">2) Define critical performance measures that enable the assessment of technical achievement.</td>
+<td style="text-align: left;">e.g., ≥ 500 N/mm</td>
+</tr>
+<tr>
+<td style="text-align: center;">64</td>
+<td style="text-align: left;">2) Define critical performance measures that enable the assessment of technical achievement.</td>
+<td style="text-align: left;">e.g., ±1.0 °C</td>
+</tr>
+<tr>
+<td style="text-align: center;">65</td>
+<td style="text-align: left;">3) Feed back the analysed requirements to applicable stakeholders for review.</td>
+<td style="text-align: left;">Conduct technical review with Lab PI and key users (P'Harn, Pizza) once quantitative values are filled</td>
+</tr>
+<tr>
+<td style="text-align: center;">66</td>
+<td style="text-align: left;">1) Obtain explicit agreement on the system requirements.</td>
+<td style="text-align: left;">Technical Lead &amp; Lab PI approval sign-off</td>
+</tr>
+<tr>
+<td style="text-align: center;">67</td>
+<td style="text-align: left;">1) Identify key milestones and decisions to be informed by the system architecture effort.</td>
+<td style="text-align: left;">Target Date</td>
+</tr>
+<tr>
+<td style="text-align: center;">68</td>
+<td style="text-align: left;">4) Identify and plan for the necessary enabling systems or services needed to support system architecture definition efforts.</td>
+<td style="text-align: left;">Confirm lab's preferred ECAD and MCAD tools</td>
+</tr>
+<tr>
+<td style="text-align: center;">69</td>
+<td style="text-align: left;">5) Obtain or acquire access to the enabling systems or services to be used in the system architecture definition efforts.</td>
+<td style="text-align: left;">Confirm tool licenses/installations</td>
+</tr>
+<tr>
+<td style="text-align: center;">70</td>
+<td style="text-align: left;">7) Relate the architecture to other architectures and to relevant affected entities to help ensure consistency.</td>
+<td style="text-align: left;">e.g., Python Dynamixel SDK, ROS2</td>
+</tr>
+<tr>
+<td style="text-align: center;">71</td>
+<td style="text-align: left;">5) Combine the analyses and assessments into an overall evaluation to select a preferred system architecture solution.</td>
+<td style="text-align: left;">Review &amp; confirm preferred candidate</td>
+</tr>
+<tr>
+<td style="text-align: center;">72</td>
+<td style="text-align: left;">8) Capture and communicate evaluation results.</td>
+<td style="text-align: left;">Confirm whether team prefers ARCH-CAND-01 (1 PCB) or ARCH-CAND-02 (Mainboard + Modular Daughterboards)</td>
+</tr>
+<tr>
+<td style="text-align: center;">73</td>
+<td style="text-align: left;">5) Coordinate use of elaborated architecture by intended users.</td>
+<td style="text-align: left;">Share elaborated block diagram &amp; mounting/connector interfaces with electrical, mechanical, and software contributors</td>
+</tr>
+<tr>
+<td style="text-align: center;">74</td>
+<td style="text-align: left;">2) Obtain agreement on the architecture definition.</td>
+<td style="text-align: left;">PDR sign-off by Technical Lead and Lab PI</td>
+</tr>
+<tr>
+<td style="text-align: center;">75</td>
+<td style="text-align: left;">2) Determine technologies required for each system element comprising the system.</td>
+<td style="text-align: left;">Confirm specific part selections</td>
+</tr>
+<tr>
+<td style="text-align: center;">76</td>
+<td style="text-align: left;">2) Determine technologies required for each system element comprising the system.</td>
+<td style="text-align: left;">e.g., STM32F4/G4, ESP32-S3, RP2040, or Teensy-class MCU + USB-C</td>
+</tr>
+<tr>
+<td style="text-align: center;">77</td>
+<td style="text-align: left;">5) Identify and plan for the necessary enabling systems or services needed to support design definition efforts.</td>
+<td style="text-align: left;">KiCad / Altium / EasyEDA</td>
+</tr>
+<tr>
+<td style="text-align: center;">78</td>
+<td style="text-align: left;">5) Identify and plan for the necessary enabling systems or services needed to support design definition efforts.</td>
+<td style="text-align: left;">SolidWorks / Fusion 360</td>
+</tr>
+<tr>
+<td style="text-align: center;">79</td>
+<td style="text-align: left;">5) Identify and plan for the necessary enabling systems or services needed to support design definition efforts.</td>
+<td style="text-align: left;">JLCPCB / PCBWay</td>
+</tr>
+<tr>
+<td style="text-align: center;">80</td>
+<td style="text-align: left;">6) Obtain or acquire access to the enabling systems or services to be used in the design definition efforts.</td>
+<td style="text-align: left;">Confirm software versions, fab accounts, and lab test equipment availability</td>
+</tr>
+<tr>
+<td style="text-align: center;">81</td>
+<td style="text-align: left;">3) Transform architectural characteristics into design characteristics.</td>
+<td style="text-align: left;">e.g., 500 ms</td>
+</tr>
+<tr>
+<td style="text-align: center;">82</td>
+<td style="text-align: left;">5) Examine design alternatives.</td>
+<td style="text-align: left;">Finalize selections</td>
+</tr>
+<tr>
+<td style="text-align: center;">83</td>
+<td style="text-align: left;">5) Examine design alternatives.</td>
+<td style="text-align: left;">Watts</td>
+</tr>
+<tr>
+<td style="text-align: center;">84</td>
+<td style="text-align: left;">6) Refine or define the interfaces between the system elements and with external entities.</td>
+<td style="text-align: left;">12V or 24V, max A, baud</td>
+</tr>
+<tr>
+<td style="text-align: center;">85</td>
+<td style="text-align: left;">6) Refine or define the interfaces between the system elements and with external entities.</td>
+<td style="text-align: left;">24V DC, max A</td>
+</tr>
+<tr>
+<td style="text-align: center;">86</td>
+<td style="text-align: left;">6) Refine or define the interfaces between the system elements and with external entities.</td>
+<td style="text-align: left;">M4/M5 bolt grid</td>
+</tr>
+<tr>
+<td style="text-align: center;">87</td>
+<td style="text-align: left;">3) Combine the analyses and assessments into an overall evaluation to select a preferred system design solution.</td>
+<td style="text-align: left;">Record actual CDR evaluation results once schematics/CAD are drafted</td>
+</tr>
+<tr>
+<td style="text-align: center;">88</td>
+<td style="text-align: left;">1) Obtain agreement on the design.</td>
+<td style="text-align: left;">CDR Approval Sign-off before PCB fabrication order</td>
+</tr>
+<tr>
+<td style="text-align: center;">89</td>
+<td style="text-align: left;">3) Record key design decisions and the rationale.</td>
+<td style="text-align: left;">Record final MCU, ADC, heater voltage, and connector family choices</td>
+</tr>
+</tbody>
+</table></div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <button id="back-to-top" class="back-to-top no-print" type="button" aria-label="Back to top">↑</button>
+  <script src="assets/doc-viewer.js?v=0.1.0"></script>
+
+</body>
+</html>

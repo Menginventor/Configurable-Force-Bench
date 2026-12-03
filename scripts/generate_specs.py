@@ -304,7 +304,7 @@ def make_doc_header(
 | **Author(s)** | {authors} |
 | **Date** | {date} |
 | **ISO Alignment** | {iso_ref} |
-| **Related Specs** | [Hub](index.md) · [BRS](BRS.md) · [StRS](StRS.md) · [SyRS](SyRS.md) · [RTM](RTM.md) |
+| **Related Specs** | [Portal](../index.html) · [BRS](BRS.md) · [StRS](StRS.md) · [SyRS](SyRS.md) · [RTM](RTM.md) |
 
 ## Revision History
 
@@ -789,16 +789,12 @@ def main() -> None:
         "sys": len(parse_markdown_table(sys_b.get("b.4", ""))),
         "open": open_count,
     }
-    index_md = generate_index(meta, intro, arch_b, counts)
-
-    (DOCS_DIR / "index.md").write_text(index_md, encoding="utf-8")
     (DOCS_DIR / "BRS.md").write_text(brs_md, encoding="utf-8")
     (DOCS_DIR / "StRS.md").write_text(strs_md, encoding="utf-8")
     (DOCS_DIR / "SyRS.md").write_text(syrs_md, encoding="utf-8")
     (DOCS_DIR / "RTM.md").write_text(rtm_md, encoding="utf-8")
 
     print("Generated specification suite in docs/:")
-    print(f"  - docs/index.md")
     print(f"  - docs/BRS.md")
     print(f"  - docs/StRS.md  ({counts['stn']} needs, {counts['str']} requirements)")
     print(f"  - docs/SyRS.md  ({counts['sys']} system requirements)")

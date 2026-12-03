@@ -1,41 +1,43 @@
 # Configurable Force Bench (CFB)
 
-**Organization:** BRAIN Robotics Lab, School of Information Science and Technology (IST), VISTEC  
+**Organization:** BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC  
 **Current Revision:** `Rev 0.1` (`v0.1.0-draft`)
 
-## Systems Engineering Workflow (Single Source of Truth)
+## Systems Engineering Documentation Portal (Single Source of Truth)
 
-This repository uses an **ISO/IEC/IEEE 15288:2023** master worksheet to automatically generate linked **ISO/IEC/IEEE 29148:2018** specifications and a **GitHub Pages** web documentation site:
+This repository uses the **ISO/IEC/IEEE 15288:2023** master worksheet to automatically generate linked **ISO/IEC/IEEE 29148:2018** specifications (`docs/`), a static **GitHub Pages** web documentation portal (`index.html`, `brs.html`, `strs.html`, `syrs.html`, `rtm.html`), and publication-grade **A4 PDFs** (`pdf/`).
 
-| File | Role |
-| :--- | :--- |
-| [System_Process_Design_Worksheet.md](System_Process_Design_Worksheet.md) | Master ISO 15288:2023 process worksheet (**internal use only** — contains exact ISO text) |
-| [scripts/generate_specs.py](scripts/generate_specs.py) | Zero-dependency Python generator producing publication-safe specs in `docs/` |
-| [docs/index.md](docs/index.md) | Documentation Hub (GitHub Pages homepage) |
-| [docs/BRS.md](docs/BRS.md) | Business Requirements Specification (`CFB-BRS-001`) |
-| [docs/StRS.md](docs/StRS.md) | Stakeholder Requirements Specification (`CFB-StRS-001`) |
-| [docs/SyRS.md](docs/SyRS.md) | System Requirements Specification (`CFB-SyRS-001`) |
-| [docs/RTM.md](docs/RTM.md) | Bi-Directional Requirements Traceability Matrix & Open `[INFO NEEDED]` Tracker (`CFB-RTM-001`) |
+| Artifact | Web View | A4 PDF | Source Markdown |
+| :--- | :--- | :--- | :--- |
+| **Documentation Portal** | [index.html](index.html) | — | — |
+| **01 — Business Requirements (BRS)** | [brs.html](brs.html) | [01-brs-rev0.1.pdf](pdf/01-brs-rev0.1.pdf) | [docs/BRS.md](docs/BRS.md) |
+| **02 — Stakeholder Requirements (StRS)** | [strs.html](strs.html) | [02-strs-rev0.1.pdf](pdf/02-strs-rev0.1.pdf) | [docs/StRS.md](docs/StRS.md) |
+| **03 — System Requirements (SyRS)** | [syrs.html](syrs.html) | [03-syrs-rev0.1.pdf](pdf/03-syrs-rev0.1.pdf) | [docs/SyRS.md](docs/SyRS.md) |
+| **04 — Traceability Matrix (RTM)** | [rtm.html](rtm.html) | [04-rtm-rev0.1.pdf](pdf/04-rtm-rev0.1.pdf) | [docs/RTM.md](docs/RTM.md) |
 
-## Regenerating Specifications
+## Rebuilding Everything (One Command)
 
-Whenever you update `System_Process_Design_Worksheet.md`:
+Whenever you update [System_Process_Design_Worksheet.md](System_Process_Design_Worksheet.md):
 
 ```bash
-python scripts/generate_specs.py
+python scripts/build_site.py
 ```
 
-## Viewing the GitHub Pages Web Site
+This runs:
+1. `scripts/generate_specs.py` → extracts project content (excluding verbatim copyrighted ISO text) into `docs/BRS.md`, `docs/StRS.md`, `docs/SyRS.md`, and `docs/RTM.md`.
+2. `scripts/build_site.py` → compiles `index.html`, `brs.html`, `strs.html`, `syrs.html`, `rtm.html` with interactive sidebar TOC, instant search, dark mode, Mermaid diagrams, and A4 PDFs under `pdf/`.
 
-### On GitHub
+## Deploying on GitHub Pages
+
 1. Push this repository to GitHub.
 2. Go to **Settings → Pages → Build and deployment**.
-3. Set **Source** to **Deploy from a branch**, select branch **`main`** and folder **`/docs`**, then click **Save**.
+3. Set **Source** to **Deploy from a branch**, select branch **`main`** and folder **`/ (root)`**, then click **Save**.
 
-> **Copyright Note:** `System_Process_Design_Worksheet.md` contains verbatim ISO/IEC/IEEE 15288:2023 text for internal exercise and must not be published publicly. The generator intentionally excludes verbatim ISO text from `docs/`. If this GitHub repository itself is public, consider keeping `System_Process_Design_Worksheet.md` in a private repo or `.gitignore` before pushing.
+> **Copyright Note:** `System_Process_Design_Worksheet.md` contains verbatim ISO/IEC/IEEE 15288:2023 text for internal exercise and must not be published publicly. The generator intentionally excludes verbatim ISO text from `docs/`, `*.html`, and `pdf/`. If this GitHub repository itself is public, keep `System_Process_Design_Worksheet.md` out of the public branch (e.g., via `.gitignore` or a private repo).
 
-### Local Preview
+## Local Preview
+
 ```bash
-python -m http.server 8000 --directory docs
+python -m http.server 8000
 ```
-Then open `http://localhost:8000` in your browser.
+Then open `http://localhost:8000/index.html` in your browser.

@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stakeholder Requirements Specification (StRS) — Rev 0.1 | Configurable Force Bench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css?v=0.1.0" />
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 22mm 18mm 20mm 18mm;
+      @top-left {
+        content: "DOC-02 / StRS — Stakeholder Requirements Specification (StRS)";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        font-weight: 600;
+        color: #475569;
+        border-bottom: 0.5pt solid #cbd5e1;
+        padding-bottom: 2.5mm;
+        margin-bottom: 4mm;
+        vertical-align: bottom;
+      }
+      @top-right {
+        content: "Rev 0.1 · Configurable Force Bench";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+        border-bottom: 0.5pt solid #cbd5e1;
+        padding-bottom: 2.5mm;
+        margin-bottom: 4mm;
+        vertical-align: bottom;
+        white-space: nowrap;
+      }
+      @bottom-left {
+        content: "BRAIN Robotics Laboratory, IST, VISTEC";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+        border-top: 0.5pt solid #cbd5e1;
+        padding-top: 2.5mm;
+        margin-top: 3mm;
+        vertical-align: top;
+      }
+      @bottom-right {
+        content: counter(page) "/" counter(pages);
+        font-family: "JetBrains Mono", "Inter", monospace;
+        font-size: 8pt;
+        font-weight: 600;
+        color: #334155;
+        border-top: 0.5pt solid #cbd5e1;
+        padding-top: 2.5mm;
+        margin-top: 3mm;
+        vertical-align: top;
+      }
+    }
+    @page :first {
+      margin: 20mm 18mm 20mm 18mm;
+      @top-left { content: none; border: none; }
+      @top-right { content: none; border: none; }
+      @bottom-left { content: none; border: none; }
+      @bottom-right { content: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-left">
+      <button id="toc-toggle" class="btn btn-icon toc-toggle" type="button" aria-label="Toggle table of contents">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-mark">CFB</span>
+        <span>Docs Suite</span>
+      </a>
+      <nav class="doc-nav" aria-label="Documents">
+          <a href="brs.html">01 Business Req. (BRS)</a>
+          <a href="strs.html" class="active">02 Stakeholder Req. (StRS)</a>
+          <a href="syrs.html">03 System Req. (SyRS)</a>
+          <a href="rtm.html">04 Traceability (RTM)</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input id="doc-search" type="search" placeholder="Search ID or keyword..." aria-label="Search document" />
+        <span id="search-count" class="search-count"></span>
+      </div>
+      <a class="btn" href="docs/StRS.md" target="_blank" rel="noopener" title="View source Markdown">.md</a>
+      <button id="theme-toggle" class="btn" type="button">☾ Dark</button>
+      <button id="print-pdf-btn" class="btn" type="button" title="Print directly from browser">🖨 Print</button>
+      <a class="btn btn-primary" href="pdf/02-strs-rev0.1.pdf" target="_blank" rel="noopener" title="Open/Download verified A4 PDF">⬇ Download PDF</a>
+    </div>
+  </header>
+
+  <div class="doc-layout">
+    <aside id="sidebar" class="sidebar no-print" aria-label="Table of Contents">
+      <p class="sidebar-title">Contents</p>
+      <ul class="toc-list">
+          <li><a class="toc-level-2" href="#1-purpose-scope">1. Purpose &amp; Scope</a></li>
+          <li><a class="toc-level-2" href="#2-stakeholder-identification-elicitation-strategy">2. Stakeholder Identification &amp; Elicitation Strategy</a></li>
+          <li><a class="toc-level-3" href="#21-stakeholder-register">2.1 Stakeholder Register</a></li>
+          <li><a class="toc-level-3" href="#22-elicitation-conflict-resolution-strategy">2.2 Elicitation &amp; Conflict Resolution Strategy</a></li>
+          <li><a class="toc-level-2" href="#3-operational-concept-context-of-use">3. Operational Concept &amp; Context of Use</a></li>
+          <li><a class="toc-level-3" href="#31-context-of-use">3.1 Context of Use</a></li>
+          <li><a class="toc-level-3" href="#32-operational-environment-intended-users">3.2 Operational Environment &amp; Intended Users</a></li>
+          <li><a class="toc-level-3" href="#33-human-system-interactions-usability-factors">3.3 Human-System Interactions &amp; Usability Factors</a></li>
+          <li><a class="toc-level-2" href="#4-operational-support-failure-scenarios">4. Operational, Support &amp; Failure Scenarios</a></li>
+          <li><a class="toc-level-2" href="#5-external-interface-boundaries-constraints">5. External Interface Boundaries &amp; Constraints</a></li>
+          <li><a class="toc-level-3" href="#51-external-interface-boundaries">5.1 External Interface Boundaries</a></li>
+          <li><a class="toc-level-3" href="#52-system-constraints">5.2 System Constraints</a></li>
+          <li><a class="toc-level-2" href="#6-prioritized-stakeholder-needs">6. Prioritized Stakeholder Needs</a></li>
+          <li><a class="toc-level-2" href="#7-stakeholder-requirements">7. Stakeholder Requirements</a></li>
+          <li><a class="toc-level-2" href="#8-critical-performance-measures-moes-moss">8. Critical Performance Measures (MOEs &amp; MOSs)</a></li>
+          <li><a class="toc-level-2" href="#9-requirements-analysis-open-issues-agreement">9. Requirements Analysis, Open Issues &amp; Agreement</a></li>
+          <li><a class="toc-level-3" href="#91-quality-consistency-audit">9.1 Quality &amp; Consistency Audit</a></li>
+          <li><a class="toc-level-3" href="#92-open-issues">9.2 Open Issues</a></li>
+          <li><a class="toc-level-3" href="#93-stakeholder-review-agreement">9.3 Stakeholder Review &amp; Agreement</a></li>
+      </ul>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-paper">
+        <header class="doc-cover">
+          <div class="doc-cover-eyebrow">
+            <span class="doc-code">DOC-02 / StRS</span>
+            <span class="rev-pill">Revision 0.1 · Working Draft (Pre-Baseline)</span>
+          </div>
+          <h1>Stakeholder Requirements Specification (StRS)</h1>
+          <p class="doc-cover-subtitle">Configurable Force Bench (CFB)</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">Organization</span>
+              <span class="meta-value">BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Document Revision</span>
+              <span class="meta-value">Revision 0.1 (Working Draft (Pre-Baseline))</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Updated</span>
+              <span class="meta-value">2026-12-03</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Source File</span>
+              <span class="meta-value">docs/StRS.md</span>
+            </div>
+          </div>
+        </header>
+
+        <nav class="print-toc" aria-label="Print Table of Contents">
+          <h2>Table of Contents</h2>
+          <ul>
+          <li class="toc-p-2"><a href="#1-purpose-scope">1. Purpose &amp; Scope</a></li>
+          <li class="toc-p-2"><a href="#2-stakeholder-identification-elicitation-strategy">2. Stakeholder Identification &amp; Elicitation Strategy</a></li>
+          <li class="toc-p-3"><a href="#21-stakeholder-register">2.1 Stakeholder Register</a></li>
+          <li class="toc-p-3"><a href="#22-elicitation-conflict-resolution-strategy">2.2 Elicitation &amp; Conflict Resolution Strategy</a></li>
+          <li class="toc-p-2"><a href="#3-operational-concept-context-of-use">3. Operational Concept &amp; Context of Use</a></li>
+          <li class="toc-p-3"><a href="#31-context-of-use">3.1 Context of Use</a></li>
+          <li class="toc-p-3"><a href="#32-operational-environment-intended-users">3.2 Operational Environment &amp; Intended Users</a></li>
+          <li class="toc-p-3"><a href="#33-human-system-interactions-usability-factors">3.3 Human-System Interactions &amp; Usability Factors</a></li>
+          <li class="toc-p-2"><a href="#4-operational-support-failure-scenarios">4. Operational, Support &amp; Failure Scenarios</a></li>
+          <li class="toc-p-2"><a href="#5-external-interface-boundaries-constraints">5. External Interface Boundaries &amp; Constraints</a></li>
+          <li class="toc-p-3"><a href="#51-external-interface-boundaries">5.1 External Interface Boundaries</a></li>
+          <li class="toc-p-3"><a href="#52-system-constraints">5.2 System Constraints</a></li>
+          <li class="toc-p-2"><a href="#6-prioritized-stakeholder-needs">6. Prioritized Stakeholder Needs</a></li>
+          <li class="toc-p-2"><a href="#7-stakeholder-requirements">7. Stakeholder Requirements</a></li>
+          <li class="toc-p-2"><a href="#8-critical-performance-measures-moes-moss">8. Critical Performance Measures (MOEs &amp; MOSs)</a></li>
+          <li class="toc-p-2"><a href="#9-requirements-analysis-open-issues-agreement">9. Requirements Analysis, Open Issues &amp; Agreement</a></li>
+          <li class="toc-p-3"><a href="#91-quality-consistency-audit">9.1 Quality &amp; Consistency Audit</a></li>
+          <li class="toc-p-3"><a href="#92-open-issues">9.2 Open Issues</a></li>
+          <li class="toc-p-3"><a href="#93-stakeholder-review-agreement">9.3 Stakeholder Review &amp; Agreement</a></li>
+          </ul>
+        </nav>
+
+        <div id="doc-content" class="doc-content">
+<h2 id="1-purpose-scope">1. Purpose &amp; Scope</h2>
+<p>This Stakeholder Requirements Specification (StRS) captures the stakeholders, operational context, scenarios, constraints, prioritized needs, and validated stakeholder requirements for the <strong>Configurable Force Bench (CFB)</strong>. It traces upstream to the <a href="brs.html">Business Requirements Specification (BRS)</a> and downstream to the <a href="syrs.html">System Requirements Specification (SyRS)</a>.</p>
+<hr>
+<h2 id="2-stakeholder-identification-elicitation-strategy">2. Stakeholder Identification &amp; Elicitation Strategy</h2>
+<h3 id="21-stakeholder-register">2.1 Stakeholder Register</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">ID</th>
+<th style="text-align: left;">Stakeholder / Class</th>
+<th style="text-align: left;">Specific Representative(s)</th>
+<th style="text-align: left;">Life Cycle Role(s)</th>
+<th style="text-align: left;">Primary Interest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a id="stk-01"></a><span class="id-badge">STK-01</span></td>
+<td style="text-align: left;">Primary Users (Sensor Calibration)</td>
+<td style="text-align: left;">P'Harn (Postdoc), Meng (MS), Gem (Intern)</td>
+<td style="text-align: left;">Operator, End User</td>
+<td style="text-align: left;">Accurate 2D/3D force &amp; rotational stiffness calibration; custom fixture mounting</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="stk-02"></a><span class="id-badge">STK-02</span></td>
+<td style="text-align: left;">Collaborating User (Materials/Adhesives)</td>
+<td style="text-align: left;">Pizza (VISTEC MSE)</td>
+<td style="text-align: left;">Operator, End User</td>
+<td style="text-align: left;">Automated repetitive measurements synchronized with programmable temperature control</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="stk-03"></a><span class="id-badge">STK-03</span></td>
+<td style="text-align: left;">Upcoming Users</td>
+<td style="text-align: left;">Aon, Soft Robotics Researchers</td>
+<td style="text-align: left;">Future End User</td>
+<td style="text-align: left;">3-axis magnetic force sensor &amp; soft actuator characterization; easy onboarding</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="stk-04"></a><span class="id-badge">STK-04</span></td>
+<td style="text-align: left;">System Owner / Acquirer</td>
+<td style="text-align: left;">BRAIN Robotics Lab PI (<span class="info-needed-badge">INFO NEEDED: Name</span>)</td>
+<td style="text-align: left;">Acquirer, Sponsor</td>
+<td style="text-align: left;">Budget compliance, research output, lab asset longevity, safety</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="stk-05"></a><span class="id-badge">STK-05</span></td>
+<td style="text-align: left;">Developers &amp; Maintainers</td>
+<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: Engineer/Student name(s)</span></td>
+<td style="text-align: left;">Developer, Producer, Maintainer, Trainer</td>
+<td style="text-align: left;">Clean PCB/CAD design, easy debugging, spare-parts availability, documentation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="stk-06"></a><span class="id-badge">STK-06</span></td>
+<td style="text-align: left;">Lab Safety &amp; Facilities</td>
+<td style="text-align: left;">VISTEC Lab Safety Officer / Admin</td>
+<td style="text-align: left;">Regulator, Disposer</td>
+<td style="text-align: left;">Electrical/thermal/mechanical safety compliance; e-waste disposal</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="stk-07"></a><span class="id-badge">STK-07</span></td>
+<td style="text-align: left;">External Suppliers</td>
+<td style="text-align: left;">PCB fab house, Dynamixel/sensor vendors</td>
+<td style="text-align: left;">Supplier</td>
+<td style="text-align: left;">Standard manufacturable designs (DFM), COTS availability</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="22-elicitation-conflict-resolution-strategy">2.2 Elicitation &amp; Conflict Resolution Strategy</h3>
+<ul>
+<li><strong>Elicitation Methods:</strong> Structured interviews with <a href="#stk-01"><code>STK-01</code></a>–<a href="#stk-04"><code>STK-04</code></a>, observation of existing prototype test runs, and review of past experimental failures (wiring disconnects, UTD2 setup issues, thermal drift).</li>
+<li><strong>Conflict Resolution:</strong> Prioritize shared core capabilities (kinematics, force sensing, reliability) over single-user-only features; accommodate specialized needs (rotational stiffness fixture, heating module) via modular mechanical and electrical expansion interfaces.</li>
+<li><strong>Validation Approach:</strong> Joint stakeholder review walkthrough of scenarios and requirements table prior to baseline sign-off.</li>
+</ul>
+<hr>
+<h2 id="3-operational-concept-context-of-use">3. Operational Concept &amp; Context of Use</h2>
+<h3 id="31-context-of-use">3.1 Context of Use</h3>
+<ul>
+<li>The Configurable Force Bench (<a href="brs.html#bma-sol-03"><code>BMA-SOL-03</code></a>) operates as a benchtop laboratory instrument in an indoor, climate-controlled university research laboratory (BRAIN Robotics Lab, VISTEC). Users mount a specimen or sensor under test (SUT) using either standard or 3D-printed fixtures onto the aluminum profile frame, connect the bench to a host computer via a single data interface (eliminating the external UTD2), execute manual or scripted multi-axis force/displacement/temperature profiles, and export time-synchronized data for offline analysis.</li>
+</ul>
+<h3 id="32-operational-environment-intended-users">3.2 Operational Environment &amp; Intended Users</h3>
+<ul>
+<li><strong>Physical Environment:</strong> Indoor robotics lab benchtop; ambient temperature ~20–28 °C, relative humidity ~40–70% (non-condensing); standard lab power (<code>220–240 VAC, 50 Hz</code> in Thailand); potential EMI from nearby motors/power supplies; magnetic sensor testing requires minimizing stray ferromagnetic/EMI interference near the SUT (<span class="info-needed-badge">INFO NEEDED: confirm magnetic shielding/clearance needs for 3-axis magnetic sensors</span>).</li>
+<li><strong>Intended Users:</strong> Graduate students, postdocs, interns, and collaborating materials-science researchers. Technical skill varies from robotics/embedded experts (<a href="#stk-01"><code>STK-01</code></a>) to non-electrical materials researchers (<a href="#stk-02"><code>STK-02</code></a>). Fatigue/unattended operation applies during long thermal cycling runs.</li>
+</ul>
+<h3 id="33-human-system-interactions-usability-factors">3.3 Human-System Interactions &amp; Usability Factors</h3>
+<ul>
+<li><strong>Physical Interactions:</strong> Mounting/unmounting 3D-printed fixtures (tool-accessible fasteners, clear mounting datum), plugging/unplugging keyed/locking sensor and heater cables (mistake-proofing / Poka-Yoke), pressing Emergency Stop (E-Stop) button, observing status LEDs (Power, Ready, Heating/Hot, Fault).</li>
+<li><strong>Software/Cognitive Interactions:</strong> Single-cable PC connection, intuitive GUI or documented Python API for scripting custom trajectories/thermal profiles, clear live plots and error messages, minimal onboarding time (<span class="info-needed-badge">INFO NEEDED: preferred host software interface — Python library, GUI, ROS2, MATLAB?</span>).</li>
+</ul>
+<hr>
+<h2 id="4-operational-support-failure-scenarios">4. Operational, Support &amp; Failure Scenarios</h2>
+<ul>
+<li><strong><a id="sc-01"></a>SC-01 (Normal — 2D/3D Force Sensor Calibration):</strong> Operator (<a href="#stk-01"><code>STK-01</code></a> / <a href="#stk-03"><code>STK-03</code></a>) mounts a 3-axis magnetic force sensor and probe fixture, homes the 2 linear stages and 1 rotational axis, runs an automated 3D grid indentation/loading script, and logs synchronized position, angle, reference load cell force, and SUT readings to CSV/file.</li>
+<li><strong><a id="sc-02"></a>SC-02 (Normal — Rotational Stiffness Testing):</strong> Operator (<a href="#stk-01"><code>STK-01</code></a>, P'Harn) swaps in a custom 3D-printed double-spiral fixture onto the aluminum profile base, runs controlled displacement/rotation sweeps, and records force-displacement curves.</li>
+<li><strong><a id="sc-03"></a>SC-03 (Normal — Automated Thermal-Cycled Adhesive Evaluation):</strong> Operator (<a href="#stk-02"><code>STK-02</code></a>, Pizza) attaches the heating module and adhesive sample, configures a programmable temperature profile + repetitive pull/shear measurement cycles, and runs the test automatically over an extended period (<span class="info-needed-badge">INFO NEEDED: typical test duration, e.g., 1–8 hours</span>).</li>
+<li><strong><a id="sc-04"></a>SC-04 (Support — Fixture Reconfiguration &amp; Calibration):</strong> Operator swaps load cell or 3D-printed fixture and performs zero/tare and known-weight calibration check.</li>
+<li><strong><a id="sc-05"></a>SC-05 (Failure/Abuse — Over-Force / Collision):</strong> Misconfigured script commands stage beyond mechanical limit or exceeds load cell rated capacity → system must detect limit switch / force threshold, immediately halt motion, and protect load cell and specimen.</li>
+<li><strong><a id="sc-06"></a>SC-06 (Failure/Abuse — Thermal Runaway / Sensor Disconnect):</strong> Thermocouple/thermistor detaches during adhesive heating → system must detect out-of-range temperature or open sensor, cut heater power immediately, and raise an alert.</li>
+<li><strong><a id="sc-07"></a>SC-07 (Failure/Abuse — Host PC Disconnect / Power Loss):</strong> USB cable unplugged or power lost mid-run → actuators stop safely, heater defaults OFF, and partial data logged up to failure is preserved.</li>
+</ul>
+<hr>
+<h2 id="5-external-interface-boundaries-constraints">5. External Interface Boundaries &amp; Constraints</h2>
+<h3 id="51-external-interface-boundaries">5.1 External Interface Boundaries</h3>
+<ol>
+<li><strong>Electrical Power Boundary:</strong> Lab AC mains (<code>220 VAC, 50 Hz</code>) → external/internal DC PSU(s) supplying logic, motors, and heater.</li>
+<li><strong>Host Computer Data Boundary:</strong> Single USB (or Ethernet) interface between CFB Controller PCB and Host PC.</li>
+<li><strong>Specimen / Sensor Under Test (SUT) Boundary:</strong>
+   * <em>Mechanical:</em> Standardized mounting interface on aluminum frame / stage carriage for 3D-printed fixtures.
+   * <em>Electrical/Data (Optional):</em> Auxiliary I2C/SPI/ADC or sync-trigger port for reading/synchronizing external SUTs (e.g., 3-axis magnetic sensor). <span class="info-needed-badge">INFO NEEDED: Does the CFB PCB read the 3-axis magnetic sensor directly, or does the SUT connect separately to the host PC?</span></li>
+<li><strong>Human-Machine Interface (HMI) Boundary:</strong> Physical E-Stop, status indicators, and Host PC control software.</li>
+<li><strong>Thermal / Environmental Boundary:</strong> Heat dissipation to lab ambient air; localized thermal contact with adhesive test specimen.</li>
+</ol>
+<h3 id="52-system-constraints">5.2 System Constraints</h3>
+<ul>
+<li><a id="con-01"></a><code>CON-01</code>: Must retain the modular aluminum extrusion frame and support 3D-printed custom fixtures.</li>
+<li><a id="con-02"></a><code>CON-02</code>: Must support existing Dynamixel motors <strong>without</strong> requiring an external UTD2/U2D2 dongle (bus transceiver integrated onto dedicated PCB). <span class="info-needed-badge">INFO NEEDED: Specify exact Dynamixel model(s) and protocol — TTL vs. RS-485, Protocol 1.0 vs. 2.0, voltage 12V vs. 24V</span></li>
+<li><a id="con-03"></a><code>CON-03</code>: Must use cost-effective single-axis load cell(s) rather than expensive commercial 6-axis F/T sensors. <span class="info-needed-badge">INFO NEEDED: Specify load cell capacity/model(s) currently used</span></li>
+<li><a id="con-04"></a><code>CON-04</code>: Must replace loose jumper wires and off-the-shelf breakout boards with dedicated custom PCB(s) and reliable connectors.</li>
+<li><a id="con-05"></a><code>CON-05</code>: Budget constraint: <span class="info-needed-badge">INFO NEEDED: Maximum total BOM + PCB fabrication budget</span>.</li>
+<li><a id="con-06"></a><code>CON-06</code>: Schedule constraint: <span class="info-needed-badge">INFO NEEDED: Target delivery date / milestone dates</span>.</li>
+<li><a id="con-07"></a><code>CON-07</code>: Benchtop footprint constraint: <span class="info-needed-badge">INFO NEEDED: Maximum bench dimensions / weight</span>.</li>
+</ul>
+<hr>
+<h2 id="6-prioritized-stakeholder-needs">6. Prioritized Stakeholder Needs</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Need ID</th>
+<th style="text-align: center;">Priority</th>
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Stakeholder Need Statement</th>
+<th style="text-align: left;">Rationale</th>
+<th style="text-align: left;">Trace to 6.4.1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a id="stn-01"></a><span class="id-badge">STN-01</span></td>
+<td style="text-align: center;"><span class="priority-badge priority-must">Must</span></td>
+<td style="text-align: left;"><a href="#stk-01"><code>STK-01</code></a>, <a href="#stk-03"><code>STK-03</code></a></td>
+<td style="text-align: left;">Conduct repeatable 2D linear force-displacement mapping and 3D multi-axis characterization via an added rotational axis.</td>
+<td style="text-align: left;">Core capability for compliant mechanisms, 3-axis magnetic sensors, and soft robotics.</td>
+<td style="text-align: left;"><a href="brs.html#bma-opp-01"><code>BMA-OPP-01</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="stn-02"></a><span class="id-badge">STN-02</span></td>
+<td style="text-align: center;"><span class="priority-badge priority-must">Must</span></td>
+<td style="text-align: left;"><a href="#stk-01"><code>STK-01</code></a>, <a href="#stk-04"><code>STK-04</code></a></td>
+<td style="text-align: left;">Measure multi-axis force profiles accurately using economical single-axis load cell(s) with high structural rigidity.</td>
+<td style="text-align: left;">Controls cost while preserving measurement fidelity.</td>
+<td style="text-align: left;"><a href="brs.html#bma-sol-03"><code>BMA-SOL-03</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="stn-03"></a><span class="id-badge">STN-03</span></td>
+<td style="text-align: center;"><span class="priority-badge priority-must">Must</span></td>
+<td style="text-align: left;"><a href="#stk-01"><code>STK-01</code></a>–<a href="#stk-05"><code>STK-05</code></a></td>
+<td style="text-align: left;">Operate reliably without loose wiring, breakout-board disconnects, or external UTD2 adapters.</td>
+<td style="text-align: left;">Eliminates primary root cause of downtime and setup friction in current prototype.</td>
+<td style="text-align: left;"><a href="brs.html#bma-prob-01"><code>BMA-PROB-01</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="stn-04"></a><span class="id-badge">STN-04</span></td>
+<td style="text-align: center;"><span class="priority-badge priority-must">Must</span></td>
+<td style="text-align: left;"><a href="#stk-01"><code>STK-01</code></a>, <a href="#stk-02"><code>STK-02</code></a>, <a href="#stk-03"><code>STK-03</code></a></td>
+<td style="text-align: left;">Rapidly reconfigure fixtures and modules on the aluminum frame for diverse specimens (e.g., double spiral, adhesives, soft actuators).</td>
+<td style="text-align: left;">Enables multi-project sharing across IST and MSE.</td>
+<td style="text-align: left;"><a href="brs.html#bma-opp-01"><code>BMA-OPP-01</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="stn-05"></a><span class="id-badge">STN-05</span></td>
+<td style="text-align: center;"><span class="priority-badge priority-must">Must</span></td>
+<td style="text-align: left;"><a href="#stk-02"><code>STK-02</code></a></td>
+<td style="text-align: left;">Automate repetitive force measurements synchronized with programmable temperature control for heat-activated adhesives.</td>
+<td style="text-align: left;">Essential for Pizza's MSE adhesive characterization.</td>
+<td style="text-align: left;"><a href="brs.html#bma-opp-01"><code>BMA-OPP-01</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="stn-06"></a><span class="id-badge">STN-06</span></td>
+<td style="text-align: center;"><span class="priority-badge priority-must">Must</span></td>
+<td style="text-align: left;"><a href="#stk-04"><code>STK-04</code></a>, <a href="#stk-06"><code>STK-06</code></a></td>
+<td style="text-align: left;">Ensure mechanical, electrical, and thermal safety during both attended and unattended automated tests.</td>
+<td style="text-align: left;">Prevents user injury, lab fire hazards, and load-cell/specimen damage.</td>
+<td style="text-align: left;"><a href="brs.html#bma-prob-01"><code>BMA-PROB-01</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="stn-07"></a><span class="id-badge">STN-07</span></td>
+<td style="text-align: center;"><span class="priority-badge priority-should">Should</span></td>
+<td style="text-align: left;"><a href="#stk-01"><code>STK-01</code></a>–<a href="#stk-03"><code>STK-03</code></a></td>
+<td style="text-align: left;">Provide clean, time-synchronized data logging and an accessible control/scripting interface for non-robotics users.</td>
+<td style="text-align: left;">Reduces onboarding effort and data post-processing errors.</td>
+<td style="text-align: left;"><a href="brs.html#bma-opp-01"><code>BMA-OPP-01</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="stn-08"></a><span class="id-badge">STN-08</span></td>
+<td style="text-align: center;"><span class="priority-badge priority-should">Should</span></td>
+<td style="text-align: left;"><a href="#stk-05"><code>STK-05</code></a></td>
+<td style="text-align: left;">Be easy to assemble, troubleshoot, calibrate, and maintain with documented schematics, BOM, and spare parts.</td>
+<td style="text-align: left;">Ensures long-term lab sustainability as students graduate.</td>
+<td style="text-align: left;"><a href="brs.html#bma-sol-03"><code>BMA-SOL-03</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="7-stakeholder-requirements">7. Stakeholder Requirements</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Req ID</th>
+<th style="text-align: left;">Category</th>
+<th style="text-align: left;">Stakeholder Requirement ("The system shall...")</th>
+<th style="text-align: left;">Rationale / Critical Quality</th>
+<th style="text-align: left;">Traces To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a id="str-01"></a><span class="id-badge">STR-01</span></td>
+<td style="text-align: left;">Operational / Kinematic</td>
+<td style="text-align: left;">The system shall provide programmable 2-axis linear translation and 1-axis rotational positioning to enable 2D and 3D force-displacement characterization.</td>
+<td style="text-align: left;">Core measurement kinematics</td>
+<td style="text-align: left;"><a href="#stn-01"><code>STN-01</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="str-02"></a><span class="id-badge">STR-02</span></td>
+<td style="text-align: left;">Force Measurement</td>
+<td style="text-align: left;">The system shall measure applied force using an interchangeable single-axis load cell within <span class="info-needed-badge">INFO NEEDED: force range, e.g., 0–50 N</span> and accuracy <span class="info-needed-badge">INFO NEEDED: e.g., ±0.5% FS</span>.</td>
+<td style="text-align: left;">Cost-effective sensing</td>
+<td style="text-align: left;"><a href="#stn-02"><code>STN-02</code></a>, <a href="#con-03"><code>CON-03</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="str-03"></a><span class="id-badge">STR-03</span></td>
+<td style="text-align: left;">Thermal Cycling</td>
+<td style="text-align: left;">The system shall support a modular, programmable temperature-controlled stage synchronized with automated repetitive force-displacement cycles over <span class="info-needed-badge">INFO NEEDED: temp range, e.g., Ambient–150 °C</span> with stability <span class="info-needed-badge">INFO NEEDED: ±X °C</span>.</td>
+<td style="text-align: left;">Adhesive testing</td>
+<td style="text-align: left;"><a href="#stn-05"><code>STN-05</code></a>, <a href="#sc-03"><code>SC-03</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="str-04"></a><span class="id-badge">STR-04</span></td>
+<td style="text-align: left;">Modularity</td>
+<td style="text-align: left;">The system shall preserve an aluminum-profile structural frame with standardized mounting interfaces allowing users to swap 3D-printed custom fixtures in under <span class="info-needed-badge">INFO NEEDED: e.g., 15 minutes</span>.</td>
+<td style="text-align: left;">Multi-project adaptability</td>
+<td style="text-align: left;"><a href="#stn-04"><code>STN-04</code></a>, <a href="#con-01"><code>CON-01</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="str-05"></a><span class="id-badge">STR-05</span></td>
+<td style="text-align: left;">Reliability &amp; Integration</td>
+<td style="text-align: left;">The system shall integrate motor communication (eliminating external UTD2), sensor acquisition, and control electronics onto dedicated PCB(s) using secure, keyed connectors.</td>
+<td style="text-align: left;">Eliminates prototype fragility</td>
+<td style="text-align: left;"><a href="#stn-03"><code>STN-03</code></a>, <a href="#con-02"><code>CON-02</code></a>, <a href="#con-04"><code>CON-04</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="str-06"></a><span class="id-badge">STR-06</span></td>
+<td style="text-align: left;">Safety (Mechanical)</td>
+<td style="text-align: left;">The system shall prevent stage over-travel and load-cell overload through hardware/software limits and provide a readily accessible physical Emergency Stop that immediately removes actuator power.</td>
+<td style="text-align: left;">Critical Quality: Safety</td>
+<td style="text-align: left;"><a href="#stn-06"><code>STN-06</code></a>, <a href="#sc-05"><code>SC-05</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="str-07"></a><span class="id-badge">STR-07</span></td>
+<td style="text-align: left;">Safety (Thermal/Electrical)</td>
+<td style="text-align: left;">The system shall automatically de-energize the heating element upon over-temperature, temperature-sensor fault, or controller disconnect, and provide overcurrent protection on all power rails.</td>
+<td style="text-align: left;">Critical Quality: Safety/Health</td>
+<td style="text-align: left;"><a href="#stn-06"><code>STN-06</code></a>, <a href="#sc-06"><code>SC-06</code></a>, <a href="#sc-07"><code>SC-07</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="str-08"></a><span class="id-badge">STR-08</span></td>
+<td style="text-align: left;">Usability &amp; Data</td>
+<td style="text-align: left;">The system shall provide a single-cable host interface, intuitive experiment configuration/scripting, and time-synchronized export of position, angle, force, temperature, and optional SUT data.</td>
+<td style="text-align: left;">Critical Quality: Usability</td>
+<td style="text-align: left;"><a href="#stn-07"><code>STN-07</code></a>, <a href="#sc-01"><code>SC-01</code></a>–<a href="#sc-03"><code>SC-03</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="str-09"></a><span class="id-badge">STR-09</span></td>
+<td style="text-align: left;">Maintainability</td>
+<td style="text-align: left;">The system shall be accompanied by complete assembly instructions, schematics, wiring diagrams, calibration SOP, and source code under version control.</td>
+<td style="text-align: left;">Critical Quality: Supportability</td>
+<td style="text-align: left;"><a href="#stn-08"><code>STN-08</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="str-10"></a><span class="id-badge">STR-10</span></td>
+<td style="text-align: left;">Affordability</td>
+<td style="text-align: left;">The total incremental cost for PCB fabrication, electronics, and enclosure upgrades shall not exceed <span class="info-needed-badge">INFO NEEDED: budget limit</span>.</td>
+<td style="text-align: left;">Stakeholder constraint</td>
+<td style="text-align: left;"><a href="#stk-04"><code>STK-04</code></a>, <a href="#con-05"><code>CON-05</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="8-critical-performance-measures-moes-moss">8. Critical Performance Measures (MOEs &amp; MOSs)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Measure ID</th>
+<th style="text-align: center;">Type</th>
+<th style="text-align: left;">Metric</th>
+<th style="text-align: left;">Target Value</th>
+<th style="text-align: left;">Linked Req</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a id="moe-01"></a><span class="id-badge">MOE-01</span></td>
+<td style="text-align: center;">MOE</td>
+<td style="text-align: left;">Multi-axis force calibration repeatability (CV or RMSE across repeated runs)</td>
+<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: e.g., &lt; 1% FS</span></td>
+<td style="text-align: left;"><a href="#str-01"><code>STR-01</code></a>, <a href="#str-02"><code>STR-02</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="moe-02"></a><span class="id-badge">MOE-02</span></td>
+<td style="text-align: center;">MOE</td>
+<td style="text-align: left;">Automated thermal-cycled test completion rate (unattended runs without fault)</td>
+<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: e.g., ≥ 99% over N cycles</span></td>
+<td style="text-align: left;"><a href="#str-03"><code>STR-03</code></a>, <a href="#str-05"><code>STR-05</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="mos-01"></a><span class="id-badge">MOS-01</span></td>
+<td style="text-align: center;">MOS</td>
+<td style="text-align: left;">Mean time to reconfigure fixture &amp; start new test</td>
+<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: e.g., ≤ 15 min</span></td>
+<td style="text-align: left;"><a href="#str-04"><code>STR-04</code></a>, <a href="#str-08"><code>STR-08</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="mos-02"></a><span class="id-badge">MOS-02</span></td>
+<td style="text-align: center;">MOS</td>
+<td style="text-align: left;">Mean time to diagnose/recover from a hardware/sensor fault</td>
+<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: e.g., ≤ 30 min</span></td>
+<td style="text-align: left;"><a href="#str-09"><code>STR-09</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="mos-03"></a><span class="id-badge">MOS-03</span></td>
+<td style="text-align: center;">MOS</td>
+<td style="text-align: left;">Safety trip response (E-Stop / over-temp / over-force)</td>
+<td style="text-align: left;">100% pass on all fault injection tests</td>
+<td style="text-align: left;"><a href="#str-06"><code>STR-06</code></a>, <a href="#str-07"><code>STR-07</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="9-requirements-analysis-open-issues-agreement">9. Requirements Analysis, Open Issues &amp; Agreement</h2>
+<h3 id="91-quality-consistency-audit">9.1 Quality &amp; Consistency Audit</h3>
+<ul>
+<li><em>Completeness / Ambiguity Check:</em> <a href="#str-02"><code>STR-02</code></a>, <a href="#str-03"><code>STR-03</code></a>, <a href="#str-04"><code>STR-04</code></a>, and <a href="#str-10"><code>STR-10</code></a> currently contain <code>[INFO NEEDED]</code> placeholders; these must be quantified before baselining to satisfy <em>unambiguous</em> and <em>verifiable</em> criteria.</li>
+<li><em>Implementation Independence:</em> <a href="#str-05"><code>STR-05</code></a> references dedicated PCBs and elimination of UTD2 as explicit stakeholder-imposed constraints (<a href="#con-02"><code>CON-02</code></a>, <a href="#con-04"><code>CON-04</code></a>); this is acceptable under ISO 15288 when traced to documented constraints.</li>
+<li><em>Consistency Check:</em> Verify that the thermal stage (<a href="#str-03"><code>STR-03</code></a>) does not violate the thermal limits of adjacent 3D-printed PLA/PETG fixtures (<a href="#str-04"><code>STR-04</code></a>) or load cell temperature drift (<a href="#str-02"><code>STR-02</code></a>) — requires thermal isolation design.</li>
+</ul>
+<h3 id="92-open-issues">9.2 Open Issues</h3>
+<ul>
+<li>Open Issue #1: Quantify force range/resolution, stage travel/resolution, temperature range, and budget (<a href="#str-02"><code>STR-02</code></a>, <a href="#str-03"><code>STR-03</code></a>, <a href="#str-10"><code>STR-10</code></a>).</li>
+<li>Open Issue #2: Clarify whether 3-axis magnetic sensor (<a href="#stk-01"><code>STK-01</code></a>/<a href="#stk-03"><code>STK-03</code></a>) data acquisition is integrated into the CFB PCB or synced via trigger/PC software (<a href="#str-08"><code>STR-08</code></a>).</li>
+</ul>
+<h3 id="93-stakeholder-review-agreement">9.3 Stakeholder Review &amp; Agreement</h3>
+<ul>
+<li><strong>Validation Review:</strong> * <span class="info-needed-badge">INFO NEEDED: Schedule review meeting with P'Harn, Meng, Gem, Pizza, Aon, and Lab PI to confirm quantitative targets in STR-01 through STR-10</span></li>
+<li><strong>Sign-Off Status:</strong> <span class="info-needed-badge">INFO NEEDED: Sign-off table — Stakeholder Name, Role, Date, Status (Pending/Approved)</span></li>
+<li><strong>Key Decisions:</strong> * <a id="str-dec-01"></a><code>STR-DEC-01</code>: Heating capability is specified as a <em>modular</em> subsystem (<a href="#str-03"><code>STR-03</code></a>) rather than permanently heated bed, so non-thermal users (<a href="#stk-01"><code>STK-01</code></a>, <a href="#stk-03"><code>STK-03</code></a>) are not encumbered by thermal hardware or magnetic interference.</li>
+<li><strong>Baseline Artefacts:</strong> Baseline Candidates: (1) Stakeholder Register, (2) Operational Concept &amp; Scenarios (<a href="#sc-01"><code>SC-01</code></a>–<a href="#sc-07"><code>SC-07</code></a>), (3) Prioritized Stakeholder Needs (<code>STN-*</code>), (4) Stakeholder Requirements Specification (<code>STR-*</code>) &amp; MOEs/MOSs.</li>
+<li><strong>Downstream Specification:</strong> <a href="syrs.html">System Requirements Specification (SyRS)</a> · <a href="rtm.html">Traceability Matrix (RTM)</a></li>
+</ul>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <button id="back-to-top" class="back-to-top no-print" type="button" aria-label="Back to top">↑</button>
+  <script src="assets/doc-viewer.js?v=0.1.0"></script>
+
+</body>
+</html>

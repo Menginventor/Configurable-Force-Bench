@@ -12,7 +12,7 @@
 | **Author(s)** | `[INFO NEEDED: Author name(s) and role(s)]` |
 | **Date** | 2026-12-03 |
 | **ISO Alignment** | ISO/IEC/IEEE 29148:2018 §9.4 & ISO/IEC/IEEE 15288:2023 §6.4.3 (with §6.4.4–6.4.5 Allocation) |
-| **Related Specs** | [Hub](index.md) · [BRS](BRS.md) · [StRS](StRS.md) · [SyRS](SyRS.md) · [RTM](RTM.md) |
+| **Related Specs** | [Portal](../index.html) · [BRS](BRS.md) · [StRS](StRS.md) · [SyRS](SyRS.md) · [RTM](RTM.md) |
 
 ## Revision History
 

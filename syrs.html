@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Requirements Specification (SyRS) — Rev 0.1 | Configurable Force Bench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css?v=0.1.0" />
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 22mm 18mm 20mm 18mm;
+      @top-left {
+        content: "DOC-03 / SyRS — System Requirements Specification (SyRS)";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        font-weight: 600;
+        color: #475569;
+        border-bottom: 0.5pt solid #cbd5e1;
+        padding-bottom: 2.5mm;
+        margin-bottom: 4mm;
+        vertical-align: bottom;
+      }
+      @top-right {
+        content: "Rev 0.1 · Configurable Force Bench";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+        border-bottom: 0.5pt solid #cbd5e1;
+        padding-bottom: 2.5mm;
+        margin-bottom: 4mm;
+        vertical-align: bottom;
+        white-space: nowrap;
+      }
+      @bottom-left {
+        content: "BRAIN Robotics Laboratory, IST, VISTEC";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+        border-top: 0.5pt solid #cbd5e1;
+        padding-top: 2.5mm;
+        margin-top: 3mm;
+        vertical-align: top;
+      }
+      @bottom-right {
+        content: counter(page) "/" counter(pages);
+        font-family: "JetBrains Mono", "Inter", monospace;
+        font-size: 8pt;
+        font-weight: 600;
+        color: #334155;
+        border-top: 0.5pt solid #cbd5e1;
+        padding-top: 2.5mm;
+        margin-top: 3mm;
+        vertical-align: top;
+      }
+    }
+    @page :first {
+      margin: 20mm 18mm 20mm 18mm;
+      @top-left { content: none; border: none; }
+      @top-right { content: none; border: none; }
+      @bottom-left { content: none; border: none; }
+      @bottom-right { content: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-left">
+      <button id="toc-toggle" class="btn btn-icon toc-toggle" type="button" aria-label="Toggle table of contents">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-mark">CFB</span>
+        <span>Docs Suite</span>
+      </a>
+      <nav class="doc-nav" aria-label="Documents">
+          <a href="brs.html">01 Business Req. (BRS)</a>
+          <a href="strs.html">02 Stakeholder Req. (StRS)</a>
+          <a href="syrs.html" class="active">03 System Req. (SyRS)</a>
+          <a href="rtm.html">04 Traceability (RTM)</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input id="doc-search" type="search" placeholder="Search ID or keyword..." aria-label="Search document" />
+        <span id="search-count" class="search-count"></span>
+      </div>
+      <a class="btn" href="docs/SyRS.md" target="_blank" rel="noopener" title="View source Markdown">.md</a>
+      <button id="theme-toggle" class="btn" type="button">☾ Dark</button>
+      <button id="print-pdf-btn" class="btn" type="button" title="Print directly from browser">🖨 Print</button>
+      <a class="btn btn-primary" href="pdf/03-syrs-rev0.1.pdf" target="_blank" rel="noopener" title="Open/Download verified A4 PDF">⬇ Download PDF</a>
+    </div>
+  </header>
+
+  <div class="doc-layout">
+    <aside id="sidebar" class="sidebar no-print" aria-label="Table of Contents">
+      <p class="sidebar-title">Contents</p>
+      <ul class="toc-list">
+          <li><a class="toc-level-2" href="#1-purpose-scope">1. Purpose &amp; Scope</a></li>
+          <li><a class="toc-level-2" href="#2-system-functional-boundary-external-flows">2. System Functional Boundary &amp; External Flows</a></li>
+          <li><a class="toc-level-2" href="#3-system-modes-core-functions">3. System Modes &amp; Core Functions</a></li>
+          <li><a class="toc-level-2" href="#4-implementation-constraints">4. Implementation Constraints</a></li>
+          <li><a class="toc-level-2" href="#5-technical-system-requirements">5. Technical System Requirements</a></li>
+          <li><a class="toc-level-2" href="#6-technical-performance-measures-tpms-mops">6. Technical Performance Measures (TPMs / MOPs)</a></li>
+          <li><a class="toc-level-2" href="#7-requirements-analysis-decisions-verification-strategy">7. Requirements Analysis, Decisions &amp; Verification Strategy</a></li>
+          <li><a class="toc-level-3" href="#71-verification-definition-strategy">7.1 Verification &amp; Definition Strategy</a></li>
+          <li><a class="toc-level-3" href="#72-coupling-conflict-analysis">7.2 Coupling &amp; Conflict Analysis</a></li>
+          <li><a class="toc-level-3" href="#73-key-technical-decisions">7.3 Key Technical Decisions</a></li>
+          <li><a class="toc-level-2" href="#8-preliminary-architecture-design-allocation-iso-15288-644645">8. Preliminary Architecture &amp; Design Allocation (ISO 15288 §6.4.4–6.4.5)</a></li>
+          <li><a class="toc-level-3" href="#81-logical-physical-architecture-block-diagram">8.1 Logical / Physical Architecture Block Diagram</a></li>
+          <li><a class="toc-level-3" href="#82-preliminary-design-element-breakdown">8.2 Preliminary Design Element Breakdown</a></li>
+          <li><a class="toc-level-3" href="#83-preliminary-interface-control-definitions-icds">8.3 Preliminary Interface Control Definitions (ICDs)</a></li>
+      </ul>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-paper">
+        <header class="doc-cover">
+          <div class="doc-cover-eyebrow">
+            <span class="doc-code">DOC-03 / SyRS</span>
+            <span class="rev-pill">Revision 0.1 · Working Draft (Pre-Baseline)</span>
+          </div>
+          <h1>System Requirements Specification (SyRS)</h1>
+          <p class="doc-cover-subtitle">Configurable Force Bench (CFB)</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">Organization</span>
+              <span class="meta-value">BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Document Revision</span>
+              <span class="meta-value">Revision 0.1 (Working Draft (Pre-Baseline))</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Updated</span>
+              <span class="meta-value">2026-12-03</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Source File</span>
+              <span class="meta-value">docs/SyRS.md</span>
+            </div>
+          </div>
+        </header>
+
+        <nav class="print-toc" aria-label="Print Table of Contents">
+          <h2>Table of Contents</h2>
+          <ul>
+          <li class="toc-p-2"><a href="#1-purpose-scope">1. Purpose &amp; Scope</a></li>
+          <li class="toc-p-2"><a href="#2-system-functional-boundary-external-flows">2. System Functional Boundary &amp; External Flows</a></li>
+          <li class="toc-p-2"><a href="#3-system-modes-core-functions">3. System Modes &amp; Core Functions</a></li>
+          <li class="toc-p-2"><a href="#4-implementation-constraints">4. Implementation Constraints</a></li>
+          <li class="toc-p-2"><a href="#5-technical-system-requirements">5. Technical System Requirements</a></li>
+          <li class="toc-p-2"><a href="#6-technical-performance-measures-tpms-mops">6. Technical Performance Measures (TPMs / MOPs)</a></li>
+          <li class="toc-p-2"><a href="#7-requirements-analysis-decisions-verification-strategy">7. Requirements Analysis, Decisions &amp; Verification Strategy</a></li>
+          <li class="toc-p-3"><a href="#71-verification-definition-strategy">7.1 Verification &amp; Definition Strategy</a></li>
+          <li class="toc-p-3"><a href="#72-coupling-conflict-analysis">7.2 Coupling &amp; Conflict Analysis</a></li>
+          <li class="toc-p-3"><a href="#73-key-technical-decisions">7.3 Key Technical Decisions</a></li>
+          <li class="toc-p-2"><a href="#8-preliminary-architecture-design-allocation-iso-15288-644645">8. Preliminary Architecture &amp; Design Allocation (ISO 15288 §6.4.4–6.4.5)</a></li>
+          <li class="toc-p-3"><a href="#81-logical-physical-architecture-block-diagram">8.1 Logical / Physical Architecture Block Diagram</a></li>
+          <li class="toc-p-3"><a href="#82-preliminary-design-element-breakdown">8.2 Preliminary Design Element Breakdown</a></li>
+          <li class="toc-p-3"><a href="#83-preliminary-interface-control-definitions-icds">8.3 Preliminary Interface Control Definitions (ICDs)</a></li>
+          </ul>
+        </nav>
+
+        <div id="doc-content" class="doc-content">
+<h2 id="1-purpose-scope">1. Purpose &amp; Scope</h2>
+<p>This System Requirements Specification (SyRS) transforms the user-oriented <a href="strs.html">Stakeholder Requirements Specification (StRS)</a> into measurable, verifiable technical requirements, critical performance measures (TPMs), and preliminary architectural/interface allocations for the <strong>Configurable Force Bench (CFB)</strong>.</p>
+<hr>
+<h2 id="2-system-functional-boundary-external-flows">2. System Functional Boundary &amp; External Flows</h2>
+<ul>
+<li><strong>Inside SoI (Configurable Force Bench):</strong> Mechanical frame (aluminum profiles), 2-axis linear stages + 1-axis rotational stage (actuators + limit switches), single-axis load cell assembly, modular heating/temperature stage, custom integrated Controller/Power/AFE PCB(s), enclosure, E-Stop, internal harnesses, firmware, and host control/logging software package.</li>
+<li><strong>Outside SoI (External Entities):</strong> Lab AC wall outlet, Host PC hardware/OS, Specimen / Sensor Under Test (SUT), user-specific 3D-printed custom fixtures (interface defined by SoI), human operator.</li>
+<li><strong>Boundary Flows:</strong></li>
+<li><em>Electrical:</em> <code>220 VAC 50 Hz</code> input (or regulated DC brick input <span class="info-needed-badge">INFO NEEDED: internal vs external PSU</span>).</li>
+<li><em>Data:</em> USB (or Ethernet) bidirectional command/telemetry stream with Host PC; optional digital sync/I2C/SPI port to SUT.</li>
+<li><em>Mechanical:</em> Standardized bolted mounting pattern on stage carriage and baseplate; reaction forces absorbed by frame.</li>
+<li><em>Thermal:</em> Controlled conductive/convective heat transfer at adhesive test surface; passive/active heat dissipation to lab ambient.</li>
+<li><em>Procedural:</em> Homing, tare/calibration, test profile execution, fault reset.</li>
+</ul>
+<hr>
+<h2 id="3-system-modes-core-functions">3. System Modes &amp; Core Functions</h2>
+<ul>
+<li><strong>F1 — Multi-Axis Motion Control:</strong> Home, jog, and execute coordinated 2-axis linear (<code>X</code>, <code>Z</code> or <code>X</code>, <code>Y</code>) and 1-axis rotational (<code>θ</code>) trajectories in Manual and Automated modes.</li>
+<li><strong>F2 — Force Acquisition &amp; Conditioning:</strong> Excite, amplify, digitize, filter, tare, and calibrate single-axis load cell output.</li>
+<li><strong>F3 — Thermal Control (Modular):</strong> Measure stage temperature and regulate heater power via closed-loop control to follow programmable setpoints/ramps/soaks.</li>
+<li><strong>F4 — Time-Synchronized Logging &amp; Host Comms:</strong> Stream/log timestamped position, angle, force, temperature, and optional SUT sync signals over a single host link.</li>
+<li><strong>F5 — Safety Monitoring &amp; Interlock:</strong> Continuously monitor E-Stop, travel limit switches, force overload threshold, over-temperature, and watchdog heartbeat; transition to Safe/Fault state immediately upon violation.</li>
+<li><strong>F6 — Diagnostics &amp; Calibration (Enabling Function):</strong> Report subsystem health, bus status, and allow zeroing/scale-factor calibration.</li>
+</ul>
+<hr>
+<h2 id="4-implementation-constraints">4. Implementation Constraints</h2>
+<ul>
+<li><a id="sys-const-01"></a><code>SYS-CONST-01</code>: Actuator communication bus shall natively interface with Dynamixel servos (<span class="info-needed-badge">INFO NEEDED: TTL 5V half-duplex or RS-485, baud rate</span>) on the custom PCB without external UTD2 hardware.</li>
+<li><a id="sys-const-02"></a><code>SYS-CONST-02</code>: Structural frame shall use standard aluminum extrusion (<span class="info-needed-badge">INFO NEEDED: profile size, e.g., 2020 or 3030</span>) with documented mounting hole spacing for 3D-printed fixtures.</li>
+<li><a id="sys-const-03"></a><code>SYS-CONST-03</code>: Load cell interface shall support standard 4-wire/6-wire Wheatstone bridge single-axis load cells.</li>
+</ul>
+<hr>
+<h2 id="5-technical-system-requirements">5. Technical System Requirements</h2>
+<blockquote>
+<p><strong>Verification Methods:</strong> <code>I</code> = Inspection · <code>A</code> = Analysis · <code>D</code> = Demonstration · <code>T</code> = Test</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Sys Req ID</th>
+<th style="text-align: left;">Category</th>
+<th style="text-align: left;">System Requirement ("The system shall...")</th>
+<th style="text-align: center;">Verif.</th>
+<th style="text-align: left;">Traces To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a id="sys-func-01"></a><span class="id-badge">SYS-FUNC-01</span></td>
+<td style="text-align: left;">Functional</td>
+<td style="text-align: left;">The system shall perform automated homing of both linear axes and the rotational axis upon user command using hardware limit/home sensors.</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: left;"><a href="strs.html#str-01"><code>STR-01</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="sys-func-02"></a><span class="id-badge">SYS-FUNC-02</span></td>
+<td style="text-align: left;">Functional</td>
+<td style="text-align: left;">The system shall execute scripted multi-axis trajectories (position/velocity waypoints) synchronized with force and temperature acquisition.</td>
+<td style="text-align: center;">D, T</td>
+<td style="text-align: left;"><a href="strs.html#str-01"><code>STR-01</code></a>, <a href="strs.html#str-03"><code>STR-03</code></a>, <a href="strs.html#str-08"><code>STR-08</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="sys-func-03"></a><span class="id-badge">SYS-FUNC-03</span></td>
+<td style="text-align: left;">Functional</td>
+<td style="text-align: left;">The system shall provide software tare (zero-offset) and linear calibration scaling for interchangeable single-axis load cells.</td>
+<td style="text-align: center;">D, T</td>
+<td style="text-align: left;"><a href="strs.html#str-02"><code>STR-02</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="sys-func-04"></a><span class="id-badge">SYS-FUNC-04</span></td>
+<td style="text-align: left;">Functional</td>
+<td style="text-align: left;">When the thermal module is attached, the system shall execute closed-loop temperature control following programmable ramp, soak, and cool-down profiles.</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: left;"><a href="strs.html#str-03"><code>STR-03</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="sys-perf-01"></a><span class="id-badge">SYS-PERF-01</span></td>
+<td style="text-align: left;">Performance</td>
+<td style="text-align: left;">The linear translation stages shall provide a travel range of <span class="info-needed-badge">INFO NEEDED: e.g., ≥ 100 mm</span>, positioning repeatability of <span class="info-needed-badge">INFO NEEDED: e.g., ±0.05 mm</span>, and speed range <span class="info-needed-badge">INFO NEEDED: mm/s</span>.</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: left;"><a href="strs.html#str-01"><code>STR-01</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="sys-perf-02"></a><span class="id-badge">SYS-PERF-02</span></td>
+<td style="text-align: left;">Performance</td>
+<td style="text-align: left;">The rotational stage shall provide an angular range of <span class="info-needed-badge">INFO NEEDED: e.g., 0–360° or ±180°</span> and angular repeatability of <span class="info-needed-badge">INFO NEEDED: e.g., ±0.2°</span>.</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: left;"><a href="strs.html#str-01"><code>STR-01</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="sys-perf-03"></a><span class="id-badge">SYS-PERF-03</span></td>
+<td style="text-align: left;">Performance</td>
+<td style="text-align: left;">The force measurement subsystem shall sample at <code>≥ <span class="info-needed-badge">INFO NEEDED: e.g., 80 Hz or 500 Hz</span></code> with effective resolution <code>≤ <span class="info-needed-badge">INFO NEEDED: e.g., 0.01 N</span></code> and full-scale error <code>≤ <span class="info-needed-badge">INFO NEEDED: e.g., ±0.5% FS</span></code>.</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: left;"><a href="strs.html#str-02"><code>STR-02</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="sys-perf-04"></a><span class="id-badge">SYS-PERF-04</span></td>
+<td style="text-align: left;">Performance</td>
+<td style="text-align: left;">The structural frame deflection under maximum rated load (<span class="info-needed-badge">INFO NEEDED: e.g., 50 N</span>) shall not exceed <span class="info-needed-badge">INFO NEEDED: e.g., 0.1 mm</span>.</td>
+<td style="text-align: center;">A, T</td>
+<td style="text-align: left;"><a href="strs.html#str-02"><code>STR-02</code></a>, <a href="strs.html#str-04"><code>STR-04</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="sys-perf-05"></a><span class="id-badge">SYS-PERF-05</span></td>
+<td style="text-align: left;">Performance</td>
+<td style="text-align: left;">The thermal module shall control specimen temperature from ambient to <span class="info-needed-badge">INFO NEEDED: e.g., 150 °C</span> within <code>± <span class="info-needed-badge">INFO NEEDED: e.g., 1.0 °C</span></code> steady-state error.</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: left;"><a href="strs.html#str-03"><code>STR-03</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="sys-int-01"></a><span class="id-badge">SYS-INT-01</span></td>
+<td style="text-align: left;">Interface</td>
+<td style="text-align: left;">The controller PCB shall provide a single USB-C (or USB-B) interface to the Host PC for all motion, force, thermal, and diagnostic communications.</td>
+<td style="text-align: center;">I, D</td>
+<td style="text-align: left;"><a href="strs.html#str-05"><code>STR-05</code></a>, <a href="strs.html#str-08"><code>STR-08</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="sys-int-02"></a><span class="id-badge">SYS-INT-02</span></td>
+<td style="text-align: left;">Interface</td>
+<td style="text-align: left;">The controller PCB shall integrate a Dynamixel bus transceiver (<span class="info-needed-badge">INFO NEEDED: TTL/RS-485</span>) with keyed locking connectors (e.g., Molex/JST) directly on-board.</td>
+<td style="text-align: center;">I, T</td>
+<td style="text-align: left;"><a href="strs.html#str-05"><code>STR-05</code></a>, <a href="#sys-const-01"><code>SYS-CONST-01</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="sys-int-03"></a><span class="id-badge">SYS-INT-03</span></td>
+<td style="text-align: left;">Interface</td>
+<td style="text-align: left;">All external sensors (load cell, limit switches, temperature sensor) and actuators (motors, heater) shall connect via keyed, strain-relieved connectors preventing reverse/mismated insertion.</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: left;"><a href="strs.html#str-05"><code>STR-05</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="sys-int-04"></a><span class="id-badge">SYS-INT-04</span></td>
+<td style="text-align: left;">Interface</td>
+<td style="text-align: left;">The system shall expose an auxiliary sync/expansion header (<span class="info-needed-badge">INFO NEEDED: e.g., 3.3V/5V I2C/SPI + digital trigger</span>) for external SUTs such as 3-axis magnetic sensors.</td>
+<td style="text-align: center;">I, D</td>
+<td style="text-align: left;"><a href="strs.html#str-08"><code>STR-08</code></a>, <a href="strs.html#stk-01"><code>STK-01</code></a>, <a href="strs.html#stk-03"><code>STK-03</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="sys-qual-01"></a><span class="id-badge">SYS-QUAL-01</span></td>
+<td style="text-align: left;">Safety</td>
+<td style="text-align: left;">Pressing the physical E-Stop shall hardware-disconnect actuator and heater power within <code>≤ 100 ms</code> without relying on firmware execution.</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: left;"><a href="strs.html#str-06"><code>STR-06</code></a>, <a href="strs.html#str-07"><code>STR-07</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="sys-qual-02"></a><span class="id-badge">SYS-QUAL-02</span></td>
+<td style="text-align: left;">Safety</td>
+<td style="text-align: left;">The controller shall halt motion within <code>≤ 50 ms</code> if any travel limit switch is triggered or measured force exceeds <span class="info-needed-badge">INFO NEEDED: e.g., 110% of configured load cell limit</span>.</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: left;"><a href="strs.html#str-06"><code>STR-06</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="sys-qual-03"></a><span class="id-badge">SYS-QUAL-03</span></td>
+<td style="text-align: left;">Safety</td>
+<td style="text-align: left;">The thermal subsystem shall include a hardware thermal cutoff (or independent comparator/fuse) and firmware open-sensor/watchdog fault logic that defaults the heater OFF upon any fault or host disconnect.</td>
+<td style="text-align: center;">I, T</td>
+<td style="text-align: left;"><a href="strs.html#str-07"><code>STR-07</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="sys-qual-04"></a><span class="id-badge">SYS-QUAL-04</span></td>
+<td style="text-align: left;">Safety/Elec</td>
+<td style="text-align: left;">All power rails shall include overcurrent protection (fuses/eFuses) and reverse-polarity protection, and the PCB shall be housed in a finger-safe enclosure (IP20 minimum).</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: left;"><a href="strs.html#str-07"><code>STR-07</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="sys-qual-05"></a><span class="id-badge">SYS-QUAL-05</span></td>
+<td style="text-align: left;">Reliability</td>
+<td style="text-align: left;">The system shall complete continuous <span class="info-needed-badge">INFO NEEDED: e.g., 8-hour</span> automated cycling tests with zero communication drops or corrupted data packets.</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: left;"><a href="strs.html#str-05"><code>STR-05</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="6-technical-performance-measures-tpms-mops">6. Technical Performance Measures (TPMs / MOPs)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">TPM ID</th>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Target</th>
+<th style="text-align: left;">Current Prototype Baseline</th>
+<th style="text-align: left;">Linked Sys Req</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a id="tpm-01"></a><span class="id-badge">TPM-01</span></td>
+<td style="text-align: left;">Load cell noise floor (RMS)</td>
+<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: e.g., ≤ 0.005 N</span></td>
+<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: measure current</span></td>
+<td style="text-align: left;"><a href="#sys-perf-03"><code>SYS-PERF-03</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="tpm-02"></a><span class="id-badge">TPM-02</span></td>
+<td style="text-align: left;">Force-position timestamp skew</td>
+<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: e.g., ≤ 5 ms</span></td>
+<td style="text-align: left;"><code>[INFO NEEDED]</code></td>
+<td style="text-align: left;"><a href="#sys-func-02"><code>SYS-FUNC-02</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="tpm-03"></a><span class="id-badge">TPM-03</span></td>
+<td style="text-align: left;">Frame structural stiffness (N/mm)</td>
+<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: e.g., ≥ 500 N/mm</span></td>
+<td style="text-align: left;"><code>[INFO NEEDED]</code></td>
+<td style="text-align: left;"><a href="#sys-perf-04"><code>SYS-PERF-04</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="tpm-04"></a><span class="id-badge">TPM-04</span></td>
+<td style="text-align: left;">Thermal steady-state ripple</td>
+<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: e.g., ±1.0 °C</span></td>
+<td style="text-align: left;"><code>[INFO NEEDED]</code></td>
+<td style="text-align: left;"><a href="#sys-perf-05"><code>SYS-PERF-05</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="tpm-05"></a><span class="id-badge">TPM-05</span></td>
+<td style="text-align: left;">E-Stop cut-off latency</td>
+<td style="text-align: left;"><code>≤ 100 ms</code></td>
+<td style="text-align: left;">N/A (not present)</td>
+<td style="text-align: left;"><a href="#sys-qual-01"><code>SYS-QUAL-01</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="7-requirements-analysis-decisions-verification-strategy">7. Requirements Analysis, Decisions &amp; Verification Strategy</h2>
+<h3 id="71-verification-definition-strategy">7.1 Verification &amp; Definition Strategy</h3>
+<ul>
+<li>Derive technical requirements top-down from <a href="strs.html#str-01"><code>STR-01</code></a>–<a href="strs.html#str-10"><code>STR-10</code></a> and <a href="strs.html#sc-01"><code>SC-01</code></a>–<a href="strs.html#sc-07"><code>SC-07</code></a>, categorized into Functional (<code>SYS-FUNC</code>), Performance (<code>SYS-PERF</code>), Interface (<code>SYS-INT</code>), Quality/Safety (<code>SYS-QUAL</code>), and Constraints (<code>SYS-CONST</code>).</li>
+<li>Assign a Verification Method (<code>I</code> = Inspection, <code>A</code> = Analysis, <code>D</code> = Demonstration, <code>T</code> = Test) to every requirement at definition time.</li>
+</ul>
+<h3 id="72-coupling-conflict-analysis">7.2 Coupling &amp; Conflict Analysis</h3>
+<ul>
+<li><em>Conflict / Coupling Check:</em> High-current heater PWM switching (<a href="#sys-func-04"><code>SYS-FUNC-04</code></a>) can inject electrical noise into microvolt-level load cell bridge measurements (<a href="#sys-perf-03"><code>SYS-PERF-03</code></a>) and magnetic SUTs (<a href="#sys-int-04"><code>SYS-INT-04</code></a>). <strong>Action:</strong> Allocate analog/digital ground partitioning, shielding, and low-frequency/zero-crossing heater switching to Architecture &amp; Design.</li>
+<li><em>Completeness Check:</em> Quantitative targets marked <code>[INFO NEEDED]</code> in <a href="#sys-perf-01"><code>SYS-PERF-01</code></a>–<code>05</code> and <a href="#sys-qual-05"><code>SYS-QUAL-05</code></a> must be finalized with stakeholders before architecture lock.</li>
+</ul>
+<h3 id="73-key-technical-decisions">7.3 Key Technical Decisions</h3>
+<ul>
+<li><a id="sys-dec-01"></a><code>SYS-DEC-01</code>: Hardware-enforced E-Stop (<a href="#sys-qual-01"><code>SYS-QUAL-01</code></a>) chosen over software-only stop to ensure safety even if MCU or Host PC hangs.</li>
+<li><a id="sys-dec-02"></a><code>SYS-DEC-02</code>: Single USB host connection (<a href="#sys-int-01"><code>SYS-INT-01</code></a>) required to eliminate multi-cable clutter and external UTD2 adapter.</li>
+</ul>
+<hr>
+<h2 id="8-preliminary-architecture-design-allocation-iso-15288-644645">8. Preliminary Architecture &amp; Design Allocation (ISO 15288 §6.4.4–6.4.5)</h2>
+<h3 id="81-logical-physical-architecture-block-diagram">8.1 Logical / Physical Architecture Block Diagram</h3>
+<div class="mermaid">
+flowchart LR
+  subgraph External["External Entities"]
+      AC["Lab Mains (220VAC)"]
+      PC["Host PC (Control & Logging SW)"]
+      OP["Human Operator"]
+      SUT["Specimen / SUT (e.g., 3-Axis Mag Sensor)"]
+  end
+
+  subgraph SoI["Configurable Force Bench (SoI)"]
+      PSU["Power & Safety Interlock\n(DC PSU + E-Stop + Fuses)"]
+      MB["Core Controller PCB\n(MCU + USB + Dynamixel Bus + Interlocks)"]
+      MOT["Kinematic Subsystem\n(2x Linear + 1x Rot Dynamixel + Limits)"]
+      AFE["Force Sensing Subsystem\n(Single-Axis Load Cell + AFE/ADC)"]
+      THM["Modular Thermal Subsystem\n(Heater + Temp Sensor + Cutoff)"]
+      MECH["Modular Mechanical Frame\n(Alu Extrusion + 3D-Printed Fixtures)"]
+  end
+
+  AC --> PSU
+  OP -->|"E-Stop / Setup"| PSU
+  OP -->|"Scripts / GUI"| PC
+  PC <-->|"USB (Single Cable)"| MB
+  PSU -->|"Protected Power"| MB
+  PSU -->|"Switched Actuator/Heater Power"| MOT
+  PSU -->|"Switched Heater Power"| THM
+  MB <-->|"Integrated TTL/RS-485 + Limits"| MOT
+  MB <-->|"Digital/Shielded Force Data"| AFE
+  MB <-->|"PID Control + Temp Feedback"| THM
+  MB <-.->|"Optional Sync/Aux Bus"| SUT
+  MOT --- MECH
+  AFE --- MECH
+  THM --- MECH
+  MECH ---|"Mechanical Load & Mounting"| SUT
+
+</div>
+<ul>
+<li><strong>Architectural Entities &amp; Requirement Allocation:</strong></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Entity ID</th>
+<th style="text-align: left;">Architectural Entity</th>
+<th style="text-align: left;">Allocated System Requirements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a id="arch-ent-01"></a><span class="id-badge">ARCH-ENT-01</span></td>
+<td style="text-align: left;">Modular Mechanical Frame &amp; Fixtures</td>
+<td style="text-align: left;"><a href="#sys-perf-04"><code>SYS-PERF-04</code></a>, <a href="#sys-const-02"><code>SYS-CONST-02</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="arch-ent-02"></a><span class="id-badge">ARCH-ENT-02</span></td>
+<td style="text-align: left;">3-DOF Kinematic Actuation Subsystem</td>
+<td style="text-align: left;"><a href="#sys-func-01"><code>SYS-FUNC-01</code></a>, <a href="#sys-func-02"><code>SYS-FUNC-02</code></a>, <a href="#sys-perf-01"><code>SYS-PERF-01</code></a>, <a href="#sys-perf-02"><code>SYS-PERF-02</code></a>, <a href="#sys-const-01"><code>SYS-CONST-01</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="arch-ent-03"></a><span class="id-badge">ARCH-ENT-03</span></td>
+<td style="text-align: left;">Force Sensing &amp; AFE Subsystem</td>
+<td style="text-align: left;"><a href="#sys-func-03"><code>SYS-FUNC-03</code></a>, <a href="#sys-perf-03"><code>SYS-PERF-03</code></a>, <a href="#sys-const-03"><code>SYS-CONST-03</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="arch-ent-04"></a><span class="id-badge">ARCH-ENT-04</span></td>
+<td style="text-align: left;">Core Controller PCB &amp; Firmware</td>
+<td style="text-align: left;"><a href="#sys-func-01"><code>SYS-FUNC-01</code></a>–<code>04</code>, <a href="#sys-int-01"><code>SYS-INT-01</code></a>–<code>04</code>, <a href="#sys-qual-02"><code>SYS-QUAL-02</code></a>, <a href="#sys-qual-05"><code>SYS-QUAL-05</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="arch-ent-05"></a><span class="id-badge">ARCH-ENT-05</span></td>
+<td style="text-align: left;">Modular Thermal Control Subsystem</td>
+<td style="text-align: left;"><a href="#sys-func-04"><code>SYS-FUNC-04</code></a>, <a href="#sys-perf-05"><code>SYS-PERF-05</code></a>, <a href="#sys-qual-03"><code>SYS-QUAL-03</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="arch-ent-06"></a><span class="id-badge">ARCH-ENT-06</span></td>
+<td style="text-align: left;">Power Distribution &amp; Hardware Safety Interlock</td>
+<td style="text-align: left;"><a href="#sys-qual-01"><code>SYS-QUAL-01</code></a>, <a href="#sys-qual-03"><code>SYS-QUAL-03</code></a>, <a href="#sys-qual-04"><code>SYS-QUAL-04</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="arch-ent-07"></a><span class="id-badge">ARCH-ENT-07</span></td>
+<td style="text-align: left;">Host Control &amp; Data Logging Software</td>
+<td style="text-align: left;"><a href="#sys-func-02"><code>SYS-FUNC-02</code></a>, <a href="#sys-func-03"><code>SYS-FUNC-03</code></a>, <a href="#sys-int-01"><code>SYS-INT-01</code></a>, <a href="#sys-qual-05"><code>SYS-QUAL-05</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="82-preliminary-design-element-breakdown">8.2 Preliminary Design Element Breakdown</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Design ID</th>
+<th style="text-align: left;">Design Element</th>
+<th style="text-align: left;">Parent Arch Entity</th>
+<th style="text-align: left;">Key Design Characteristics &amp; Margins (<code>[INFO NEEDED]</code> to be finalized)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a id="des-elm-01"></a><span class="id-badge">DES-ELM-01</span></td>
+<td style="text-align: left;">Core Controller PCB (<code>CFB-MAIN-v1</code>)</td>
+<td style="text-align: left;"><a href="#arch-ent-04"><code>ARCH-ENT-04</code></a>, <code>06</code></td>
+<td style="text-align: left;">4-layer FR-4 PCB (dedicated GND/PWR planes); USB-C w/ ESD protection; MCU; integrated Dynamixel transceiver; opto/RC-filtered limit switch inputs; E-Stop relay coil circuit; reverse-polarity &amp; fuse protection (≥ 25% current margin).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="des-elm-02"></a><span class="id-badge">DES-ELM-02</span></td>
+<td style="text-align: left;">Load Cell AFE Module (<code>CFB-AFE-v1</code>)</td>
+<td style="text-align: left;"><a href="#arch-ent-03"><code>ARCH-ENT-03</code></a></td>
+<td style="text-align: left;">24-bit PGA ADC + low-noise LDO excitation reference; differential RC anti-aliasing filter; shielded 4/6-pin aviation or JST-XH locking connector; SPI/I2C digital link to <a href="#des-elm-01"><code>DES-ELM-01</code></a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="des-elm-03"></a><span class="id-badge">DES-ELM-03</span></td>
+<td style="text-align: left;">Modular Thermal Controller (<code>CFB-THM-v1</code>)</td>
+<td style="text-align: left;"><a href="#arch-ent-05"><code>ARCH-ENT-05</code></a></td>
+<td style="text-align: left;">Isolated heater driver (MOSFET/SSR rated ≥ 2× max heater current); RTD/thermocouple amplifier; hardware thermal cutoff switch; hot-surface LED indicator; thermal barrier spacer (PEEK/PTFE/mica) isolating frame &amp; load cell.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="des-elm-04"></a><span class="id-badge">DES-ELM-04</span></td>
+<td style="text-align: left;">Aluminum Frame, Stages &amp; Enclosure</td>
+<td style="text-align: left;"><a href="#arch-ent-01"><code>ARCH-ENT-01</code></a>, <code>02</code></td>
+<td style="text-align: left;">Aluminum extrusion frame; 2x linear stages + 1x rotary stage with Dynamixel actuators; optical/mechanical endstops; 3D-printed/laser-cut IP20 electronics enclosure with panel-mount USB-C, power switch, and E-Stop.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="des-elm-05"></a><span class="id-badge">DES-ELM-05</span></td>
+<td style="text-align: left;">Embedded Firmware (<code>cfb-fw</code>)</td>
+<td style="text-align: left;"><a href="#arch-ent-04"><code>ARCH-ENT-04</code></a></td>
+<td style="text-align: left;">Deterministic control/sampling loop; Dynamixel Protocol 2.0/1.0 packet handler; hardware watchdog (timeout <span class="info-needed-badge">INFO NEEDED: e.g., 500 ms</span>); safety state machine; binary/JSON framed USB protocol.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="des-elm-06"></a><span class="id-badge">DES-ELM-06</span></td>
+<td style="text-align: left;">Host Software (<code>cfb-host</code>)</td>
+<td style="text-align: left;"><a href="#arch-ent-07"><code>ARCH-ENT-07</code></a></td>
+<td style="text-align: left;">Python package + optional GUI; trajectory/thermal profile runner; live plotting; CSV/HDF5 logger with metadata header (calibration factors, timestamp, user, fixture ID).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="83-preliminary-interface-control-definitions-icds">8.3 Preliminary Interface Control Definitions (ICDs)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">ICD ID</th>
+<th style="text-align: left;">Source Element</th>
+<th style="text-align: left;">Target Element</th>
+<th style="text-align: left;">Physical / Connector</th>
+<th style="text-align: left;">Protocol / Signal</th>
+<th style="text-align: left;">Electrical / Mechanical Spec</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a id="des-icd-01"></a><span class="id-badge">DES-ICD-01</span></td>
+<td style="text-align: left;">Host PC</td>
+<td style="text-align: left;"><a href="#des-elm-01"><code>DES-ELM-01</code></a> (Main PCB)</td>
+<td style="text-align: left;">Panel-mount USB-C</td>
+<td style="text-align: left;">USB-CDC Serial</td>
+<td style="text-align: left;">5V logic/VBUS sense; ESD protected</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="des-icd-02"></a><span class="id-badge">DES-ICD-02</span></td>
+<td style="text-align: left;"><a href="#des-elm-01"><code>DES-ELM-01</code></a></td>
+<td style="text-align: left;">Dynamixel Motors (<a href="#des-elm-04"><code>DES-ELM-04</code></a>)</td>
+<td style="text-align: left;">Keyed Molex/JST 3- or 4-pin</td>
+<td style="text-align: left;">Half-duplex TTL or RS-485</td>
+<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: 12V or 24V, max A, baud</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="des-icd-03"></a><span class="id-badge">DES-ICD-03</span></td>
+<td style="text-align: left;"><a href="#des-elm-01"><code>DES-ELM-01</code></a></td>
+<td style="text-align: left;"><a href="#des-elm-02"><code>DES-ELM-02</code></a> (Load Cell AFE)</td>
+<td style="text-align: left;">Shielded keyed 6-pin</td>
+<td style="text-align: left;">SPI / I2C + DRDY</td>
+<td style="text-align: left;">3.3V/5V low-noise rail</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="des-icd-04"></a><span class="id-badge">DES-ICD-04</span></td>
+<td style="text-align: left;"><a href="#des-elm-01"><code>DES-ELM-01</code></a></td>
+<td style="text-align: left;"><a href="#des-elm-03"><code>DES-ELM-03</code></a> (Thermal Mod)</td>
+<td style="text-align: left;">Keyed power + signal conn</td>
+<td style="text-align: left;">PWM/Enable + SPI/Analog + Fault</td>
+<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: 24V DC, max A</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="des-icd-05"></a><span class="id-badge">DES-ICD-05</span></td>
+<td style="text-align: left;">Limit Switches</td>
+<td style="text-align: left;"><a href="#des-elm-01"><code>DES-ELM-01</code></a></td>
+<td style="text-align: left;">Keyed JST-XH 3-pin</td>
+<td style="text-align: left;">Digital NC (Normally Closed)</td>
+<td style="text-align: left;">Fail-safe open-wire detection</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="des-icd-06"></a><span class="id-badge">DES-ICD-06</span></td>
+<td style="text-align: left;">E-Stop Switch</td>
+<td style="text-align: left;">Power Rail (<a href="#des-elm-01"><code>DES-ELM-01</code></a>)</td>
+<td style="text-align: left;">Panel-mount latching NC</td>
+<td style="text-align: left;">Hardwired relay coil interrupt</td>
+<td style="text-align: left;">Cuts motor &amp; heater power directly</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="des-icd-07"></a><span class="id-badge">DES-ICD-07</span></td>
+<td style="text-align: left;"><a href="#des-elm-01"><code>DES-ELM-01</code></a></td>
+<td style="text-align: left;">External SUT (Aux)</td>
+<td style="text-align: left;">Keyed 6-pin header</td>
+<td style="text-align: left;">I2C/SPI + Sync Trigger</td>
+<td style="text-align: left;">3.3V logic, ESD protected</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="des-icd-08"></a><span class="id-badge">DES-ICD-08</span></td>
+<td style="text-align: left;"><a href="#des-elm-04"><code>DES-ELM-04</code></a></td>
+<td style="text-align: left;">Custom 3D-Printed Fixtures</td>
+<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: M4/M5 bolt grid</span></td>
+<td style="text-align: left;">Mechanical datum</td>
+<td style="text-align: left;">Documented CAD template</td>
+</tr>
+</tbody>
+</table></div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <button id="back-to-top" class="back-to-top no-print" type="button" aria-label="Back to top">↑</button>
+  <script src="assets/doc-viewer.js?v=0.1.0"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+  </script>
+</body>
+</html>
