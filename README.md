@@ -35,7 +35,17 @@ This runs:
 
 > **Copyright Note:** `System_Process_Design_Worksheet.md` contains verbatim ISO/IEC/IEEE 15288:2023 text for internal exercise and must not be published publicly. The generator intentionally excludes verbatim ISO text from `docs/`, `*.html`, and `pdf/`. If this GitHub repository itself is public, keep `System_Process_Design_Worksheet.md` out of the public branch (e.g., via `.gitignore` or a private repo).
 
-## Local Preview
+## Local Question Sheet & To-Do Web Interface
+
+Answer missing `[INFO NEEDED]` questions and track project problems/to-dos in your browser:
+
+```bash
+python scripts/question_server.py
+```
+
+Then open `http://127.0.0.1:8080/` (your answers and to-do list auto-save to `question_answers.json` and sync directly to [Question_Sheet_Missing_Info.md](Question_Sheet_Missing_Info.md)). The documentation portal preview is also available at `http://127.0.0.1:8080/portal/index.html`.
+
+## Local Preview (Docs Portal Only)
 
 ```bash
 python -m http.server 8000

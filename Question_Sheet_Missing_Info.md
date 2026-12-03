@@ -18,21 +18,21 @@
 - Who will be the primary hardware/firmware developer(s) and maintainer(s) (`STK-05`)?
 
 **Answer:**
-- Author(s) & Role(s): 
-- Lab PI / Approver: 
-- Developer(s) / Maintainer(s): 
+- Author(s) & Role(s): Dhamdhawach Horsuwan, PhD student, Project owner
+- Lab PI / Approver: Prof. Poramate Manoonpong
+- Developer(s) / Maintainer(s): Dhamdhawach Horsuwan
 
 ### Q-02 — Organizational Mission & Priority
 *Unlocks: 6.4.1 a.1, 6.4.1 b.3*
 - Is there an official lab mission/grant objective this bench supports, and how does this project rank in priority against other lab tasks (e.g., High / Medium / Core Infrastructure)?
 
-**Answer:** 
+**Answer:** Medium, support tools. there is no official lab mission defined  yet.
 
 ### Q-03 — Budget Cap & Cost Target
 *Unlocks: 6.4.1 b.1, 6.4.1 b.2, `CON-05`, `STR-10`*
 - What is the maximum total incremental budget (in THB or USD) for custom PCB fabrication/assembly, connectors, enclosure, and thermal/sensor electronics?
 
-**Answer:** 
+**Answer:** aim for 10,000 per set.
 
 ### Q-04 — Target Schedule & Milestones
 *Unlocks: 6.4.1 b.1, 6.4.1 b.2, `CON-06`, 6.4.4 a.1*
@@ -43,17 +43,17 @@
   4. Adoption target across the 4+ projects (e.g., within 6 months):
 
 **Answer:**
-- PDR: 
-- CDR: 
-- Working Bench: 
-- Adoption Target: 
+- PDR: 1 week
+- CDR: 1 week
+- Working Bench: 1 month
+- Adoption Target: within 6 months
 
 ### Q-05 — Enabling Systems & Baseline Convention
 *Unlocks: 6.4.1 a.3, 6.4.1 e.3, 6.4.2 a.3*
 - Besides GitHub, what lab tools/repositories do you use for procurement, documentation, or stakeholder feedback (e.g., VISTEC procurement portal, Google Drive, Notion, Slack/Line)?
 - Preferred Git baseline tag format (e.g., `v0.2-BMA-StRS-Baseline` or `rev-0.2`)?
 
-**Answer:** 
+**Answer:** only  stakeholder feedback
 
 ---
 
@@ -67,9 +67,9 @@
 - Bus type (`Half-duplex TTL 5V` vs. `RS-485`), Protocol (`1.0` vs. `2.0`), and target baud rate (e.g., `1 Mbps` or `57600 bps`)?
 
 **Answer:**
-- Motor model(s): 
-- Voltage & max current: 
-- Bus type, Protocol & baud rate: 
+- Motor model(s): any
+- Voltage & max current: 12V
+- Bus type, Protocol & baud rate: both RS-485, TTL
 
 ### Q-07 — Linear Stage Specifications
 *Unlocks: `SYS-PERF-01`*
@@ -237,4 +237,15 @@
 *Unlocks: 6.4.1 d.1*
 - Are the draft solution-class trade-off weights acceptable (`Affordability 30%`, `Reliability 25%`, `Modularity 20%`, `Lead Time 15%`, `Feasibility 10%`), or would you like to adjust them?
 
-**Answer:** 
+**Answer:**
+
+---
+
+## Open Problems & To-Do List
+*Last updated via Local Web Interface: 2026-12-04 00:45:00*
+
+| Status | ID | Priority | Category | Item | Notes |
+| :---: | :--- | :---: | :--- | :--- | :--- |
+| ⬜ Open | `TODO-01` | High | Hardware | Confirm Dynamixel motor model, voltage (12V/24V), and TTL/RS-485 bus type | Needed before schematic capture (Q-06) |
+| ⬜ Open | `TODO-02` | High | Stakeholder | Collect Pizza's thermal range, heater wattage, and test duration requirements | Blocks thermal module power/safety design (Q-12, Q-13) |
+| ⬜ Open | `TODO-03` | Medium | Architecture | Decide between Single All-in-One PCB (ARCH-CAND-01) vs. Mainboard + Remote AFE (ARCH-CAND-02) | Key PDR decision (Q-17) |

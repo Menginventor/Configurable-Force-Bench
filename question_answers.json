@@ -1,0 +1,105 @@
+{
+  "updated_at": "2026-12-04 00:45:00",
+  "worksheet": "System_Process_Design_Worksheet.md",
+  "answers": {
+    "Q-01": {
+      "Author(s) & Role(s)": "Dhamdhawach Horsuwan, PhD student, Project owner",
+      "Lab PI / Approver": "Prof. Poramate Manoonpong",
+      "Developer(s) / Maintainer(s)": "Dhamdhawach Horsuwan"
+    },
+    "Q-02": "Medium, support tools. there is no official lab mission defined  yet.",
+    "Q-03": "aim for 10,000 per set.",
+    "Q-04": {
+      "PDR": "1 week",
+      "CDR": "1 week",
+      "Working Bench": "1 month",
+      "Adoption Target": " within 6 months"
+    },
+    "Q-05": "only  stakeholder feedback ",
+    "Q-06": {
+      "Motor model(s)": "any",
+      "Voltage & max current": "12V",
+      "Bus type, Protocol & baud rate": "both RS-485, TTL "
+    },
+    "Q-07": {
+      "Travel range (Axis 1 / Axis 2)": "",
+      "Drive mechanism & repeatability": "",
+      "Speed range": ""
+    },
+    "Q-08": "",
+    "Q-09": {
+      "Profile size": "",
+      "Max dimensions & weight": "",
+      "Max deflection / stiffness": "",
+      "Fixture bolt pattern": ""
+    },
+    "Q-10": {
+      "Load cell model(s) & capacity": "",
+      "Accuracy, resolution & noise floor": "",
+      "Sampling rate": "",
+      "Overload halt threshold": ""
+    },
+    "Q-11": "",
+    "Q-12": {
+      "Temperature range": "",
+      "Steady-state accuracy": "",
+      "Ramp rate & cooling preference": ""
+    },
+    "Q-13": {
+      "Heater type, voltage & power (W)": "",
+      "Temperature sensor type": "",
+      "Typical run duration & reliability target": ""
+    },
+    "Q-14": {
+      "Connection method (Direct PCB I2C/SPI vs. Separate PC + Sync Trigger)": "",
+      "Magnetic/EMI clearance needs": "",
+      "Max timestamp skew": ""
+    },
+    "Q-15": "",
+    "Q-16": "",
+    "Q-17": "",
+    "Q-18": {
+      "MCU": "",
+      "Load Cell ADC": "",
+      "Connectors": "",
+      "Watchdog timeout": ""
+    },
+    "Q-19": {
+      "ECAD": "",
+      "MCAD": "",
+      "PCB Fab": "",
+      "Test Equipment": ""
+    },
+    "Q-20": {
+      "Fixture swap time": "",
+      "Fault recovery time": ""
+    },
+    "Q-21": ""
+  },
+  "todos": [
+    {
+      "id": "TODO-01",
+      "title": "Confirm Dynamixel motor model, voltage (12V/24V), and TTL/RS-485 bus type",
+      "category": "Hardware",
+      "priority": "High",
+      "done": false,
+      "notes": "Needed before schematic capture (Q-06)"
+    },
+    {
+      "id": "TODO-02",
+      "title": "Collect Pizza's thermal range, heater wattage, and test duration requirements",
+      "category": "Stakeholder",
+      "priority": "High",
+      "done": false,
+      "notes": "Blocks thermal module power/safety design (Q-12, Q-13)"
+    },
+    {
+      "id": "TODO-03",
+      "title": "Decide between Single All-in-One PCB (ARCH-CAND-01) vs. Mainboard + Remote AFE (ARCH-CAND-02)",
+      "category": "Architecture",
+      "priority": "Medium",
+      "done": false,
+      "notes": "Key PDR decision (Q-17)"
+    }
+  ]
+}
