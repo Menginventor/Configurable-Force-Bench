@@ -556,7 +556,7 @@ def render_index_page(
       </div>
       <div class="kpi-card">
         <div class="kpi-val">2+2 AFE</div>
-        <div class="kpi-lbl">2× HX711 + 2× Ext (STR-02)</div>
+        <div class="kpi-lbl">Uniform ≥HX711→100Hz (STR-02)</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-val">DXL+Step</div>

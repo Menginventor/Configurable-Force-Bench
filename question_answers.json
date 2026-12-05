@@ -91,11 +91,11 @@
   "todos": [
     {
       "id": "TODO-08",
-      "title": "Draft CFB-MAIN-v1 schematic in EasyEDA (ESP32-S3, XT30 12V, dual TTL/RS-485, 3x A4988 sockets, 3x NC limits, 2x HX711 + 2x Ext, 30W heater MOSFET, microSD, E-Stop)",
+      "title": "Draft CFB-MAIN-v1 & CFB-AFE-v1 schematics in EasyEDA (ESP32-S3, XT30 12V, dual TTL/RS-485, 3x A4988 sockets, 3x NC limits, 2 onboard + 2 external uniform load-cell AFEs [≥ HX711 baseline, ≥ 100 Hz target], 30W heater MOSFET, microSD, E-Stop)",
       "category": "Hardware",
       "priority": "High",
       "done": false,
-      "notes": "Target CDR in Week 2 (DES-ELM-01)"
+      "notes": "Target CDR in Week 2 (DES-ELM-01, DES-ELM-02)"
     },
     {
       "id": "TODO-09",
@@ -127,7 +127,7 @@
       "category": "Architecture",
       "priority": "High",
       "done": true,
-      "notes": "Resolved in Rev 0.3: 2 onboard HX711 + 2 ext modules; 3× A4988 sockets + 3× axis limits (Q-22)"
+      "notes": "Resolved in Rev 0.3: 2 onboard + 2 external identical-capability load-cell AFEs; 3× A4988 sockets + 3× axis limits (Q-22)"
     },
     {
       "id": "TODO-05",
@@ -143,7 +143,7 @@
       "category": "Hardware",
       "priority": "High",
       "done": true,
-      "notes": "Resolved in Rev 0.3: XT30 12V 5A inlet (+ barrel adapter); HX711 10/80Hz baseline + ≥100Hz ext (Q-24, Q-25)"
+      "notes": "Resolved in Rev 0.3: XT30 12V 5A inlet; ≥HX711-equiv. (≥10Hz) baseline & ≥100Hz target on all 4 channels (Q-24, Q-25)"
     },
     {
       "id": "TODO-07",

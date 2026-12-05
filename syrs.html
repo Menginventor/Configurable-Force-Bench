@@ -169,7 +169,7 @@
 <hr>
 <h2 id="2-system-functional-boundary-external-flows">2. System Functional Boundary &amp; External Flows</h2>
 <ul>
-<li><strong>Inside SoI (Configurable Force Bench):</strong> Portable <code>2060</code> aluminum extrusion frame (<code>≤ 400 × 400 × 400 mm</code>), 2-axis linear leadscrew stages (<code>150 mm</code>, <code>1 mm/rev</code>, <code>≤ 10 mm/s</code>) + 1-axis rotational stage (<code>±180°</code>) + 3 axis limit switches, interchangeable single-axis load cell assembly (<code>2×</code> onboard <code>HX711</code> + <code>2×</code> external module ports), modular <strong><code>Ambient–120 °C</code> (<code>≤ 30 W</code>)</strong> PCB heating stage with thermal standoffs, custom <code>ESP32-S3</code> Controller PCB (<code>XT30</code> <code>12 V</code> inlet, dual <code>TTL</code>/<code>RS-485</code>, <code>3× A4988</code> StepStick sockets, onboard <code>microSD</code> logger), enclosure, E-Stop, <code>JST</code> harnesses, firmware, and multi-persona host suite (Python API, Python GUI, Zero-Install WebSerial/WebBLE UI).</li>
+<li><strong>Inside SoI (Configurable Force Bench):</strong> Portable <code>2060</code> aluminum extrusion frame (<code>≤ 400 × 400 × 400 mm</code>), 2-axis linear leadscrew stages (<code>150 mm</code>, <code>1 mm/rev</code>, <code>≤ 10 mm/s</code>) + 1-axis rotational stage (<code>±180°</code>) + 3 axis limit switches, interchangeable single-axis load cell assembly (<code>2</code> onboard + <code>2</code> external load-cell amplifier channels of identical <code>≥ HX711</code>-equivalent capability), modular <strong><code>Ambient–120 °C</code> (<code>≤ 30 W</code>)</strong> PCB heating stage with thermal standoffs, custom <code>ESP32-S3</code> Controller PCB (<code>XT30</code> <code>12 V</code> inlet, dual <code>TTL</code>/<code>RS-485</code>, <code>3× A4988</code> StepStick sockets, onboard <code>microSD</code> logger), enclosure, E-Stop, <code>JST</code> harnesses, firmware, and multi-persona host suite (Python API, Python GUI, Zero-Install WebSerial/WebBLE UI).</li>
 <li><strong>Outside SoI (External Entities):</strong> External <code>12 V DC</code> (<code>5 A</code> nominal) adapter / SMPSU (connected to <code>220 VAC 50 Hz</code> mains), Host PC / browser client, Specimen / Sensor Under Test (e.g., <code>STM32</code>-based <code>TLV</code> 3-axis magnetic sensor), user-specific 3D-printed custom fixtures (<code>M3</code>/<code>M5</code> interface defined by SoI), human operator (<code>20–40 °C</code> ambient lab environment).</li>
 <li><strong>Boundary Flows:</strong></li>
 <li><em>Electrical:</em> Regulated <code>12 V DC</code> (<code>5 A</code> nominal) input via polarized <strong><code>XT30</code></strong> power connector (with optional <code>XT30</code>-to-DC-barrel-jack adapter cable).</li>
@@ -182,7 +182,7 @@
 <h2 id="3-system-modes-core-functions">3. System Modes &amp; Core Functions</h2>
 <ul>
 <li><strong>F1 — Multi-Axis Motion Control:</strong> Home (via 3 dedicated limit-switch channels), jog, and execute coordinated 2-axis linear (<code>150 mm</code>, <code>≤ 10 mm/s</code>) and 1-axis rotational (<code>±180°</code>) trajectories across <code>12 V</code> Dynamixel (<code>TTL</code>/<code>RS-485</code>) or <code>3-ch</code> stepper (<code>A4988</code> StepStick) actuators.</li>
-<li><strong>F2 — Force Acquisition &amp; Conditioning:</strong> Excite, amplify, digitize, tare, and scale interchangeable single-axis load cells across 2 onboard <code>HX711</code> (<code>10/80 Hz</code>) channels and 2 external <code>≥ 100 Hz</code>-capable module ports, including adhesive pull-off/failure detection.</li>
+<li><strong>F2 — Force Acquisition &amp; Conditioning:</strong> Excite, amplify, digitize, tare, and scale interchangeable single-axis load cells across 2 onboard and 2 external load-cell amplifier channels of identical capability (<code>≥ HX711</code>-equivalent <code>10 Hz</code> baseline, targeting <code>≥ 100 Hz</code>), including adhesive pull-off/failure detection.</li>
 <li><strong>F3 — Thermal &amp; Repetitive Fatigue Control (Modular):</strong> Regulate Pizza's <code>≤ 30 W</code> PCB heater from <strong>ambient (<code>20–40 °C</code>) up to <code>120 °C</code></strong> and execute autonomous multi-hour (<code>≤ 24 h</code>) heat-up / cool-down / mechanical loading cycles until specimen failure.</li>
 <li><strong>F4 — Non-Volatile Logging &amp; Multi-Modal Comms:</strong> Stream live telemetry over USB-C (<code>USB-CDC</code> / <code>WebSerial</code>) and BLE (<code>WebBLE</code>), while logging timestamped cycle data to onboard <code>microSD</code>/flash so <code>24-hour</code> runs survive host disconnects.</li>
 <li><strong>F5 — Safety Monitoring &amp; Interlock:</strong> Continuously monitor hardware E-Stop, 3 axis travel limit switches, <code>100%</code> load-cell overload threshold, <code>&gt; 125–135 °C</code> over-temperature/open thermistor, and watchdog; transition to Safe/Fault state immediately upon violation.</li>
@@ -193,7 +193,7 @@
 <ul>
 <li><a id="sys-const-01"></a><code>SYS-CONST-01</code>: Custom PCB shall natively integrate <code>12 V</code> Dynamixel Protocol 2.0/1.0 (<strong>both <code>Half-Duplex TTL</code> and <code>RS-485</code></strong> without external UTD2), <strong><code>3×</code> StepStick (<code>A4988</code>-compatible) stepper driver sockets</strong>, and <strong><code>3</code> dedicated limit-switch input channels</strong> (1 per axis).</li>
 <li><a id="sys-const-02"></a><code>SYS-CONST-02</code>: Structural frame shall use <strong><code>2060</code> aluminum extrusion</strong> within a portable <strong><code>≤ 400 × 400 × 400 mm</code></strong> cube footprint, with documented <strong><code>M3</code> and <code>M5</code></strong> mounting interfaces for 3D-printed custom fixtures.</li>
-<li><a id="sys-const-03"></a><code>SYS-CONST-03</code>: Load cell conditioning architecture shall provide <strong>2 onboard <code>HX711</code> load-cell amplifiers</strong> (<code>10 Hz</code> baseline / <code>80 Hz</code> fast mode) plus <strong>2 external module ports</strong> supporting higher-speed (<code>≥ 100 Hz</code>) AFE modules or auxiliary sensors.</li>
+<li><a id="sys-const-03"></a><code>SYS-CONST-03</code>: Load cell conditioning architecture shall provide <strong>2 onboard and 2 external load-cell amplifier channels with identical specification</strong> — meeting at least <strong><code>HX711</code>-equivalent (<code>≥ 10 Hz</code>) baseline capability</strong> and targeting <strong><code>≥ 100 Hz</code></strong> sampling across all 4 channels.</li>
 </ul>
 <hr>
 <h2 id="5-technical-system-requirements">5. Technical System Requirements</h2>
@@ -256,7 +256,7 @@
 <tr>
 <td style="text-align: left;"><a id="sys-perf-03"></a><span class="id-badge">SYS-PERF-03</span></td>
 <td style="text-align: left;">Performance</td>
-<td style="text-align: left;">The force measurement subsystem shall provide 2 onboard <code>HX711</code> load-cell amplifier channels (<code>10 Hz</code> baseline / <code>80 Hz</code> selectable) and 2 external module channels supporting up to <code>≥ 100 Hz</code> external AFE sampling.</td>
+<td style="text-align: left;">The force measurement subsystem shall provide <strong>2 onboard and 2 external load-cell amplifier channels</strong> of identical capability, each delivering <strong>at least <code>HX711</code>-equivalent (<code>≥ 10 Hz</code>) baseline performance</strong> and targeting <strong><code>≥ 100 Hz</code> sampling</strong> with user-calibrated full-scale scaling.</td>
 <td style="text-align: center;">T</td>
 <td style="text-align: left;"><a href="strs.html#str-02"><code>STR-02</code></a></td>
 </tr>
@@ -354,8 +354,8 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><a id="tpm-01"></a><span class="id-badge">TPM-01</span></td>
-<td style="text-align: left;">Load cell sampling rate (Int / Ext)</td>
-<td style="text-align: left;"><code>10/80 Hz</code> onboard (<code>2× HX711</code>); <code>≥ 100 Hz</code> capable (<code>2× Ext</code>)</td>
+<td style="text-align: left;">Load cell AFE capability (<code>2</code> Onboard + <code>2</code> External, identical)</td>
+<td style="text-align: left;"><code>≥ HX711</code>-equiv. (<code>≥ 10 Hz</code> min baseline); <code>≥ 100 Hz</code> target</td>
 <td style="text-align: left;">Unshielded breakout</td>
 <td style="text-align: left;"><a href="#sys-perf-03"><code>SYS-PERF-03</code></a></td>
 </tr>
@@ -398,7 +398,7 @@
 </ul>
 <h3 id="72-coupling-conflict-analysis">7.2 Coupling &amp; Conflict Analysis</h3>
 <ul>
-<li><em>Power &amp; Noise Coupling Check:</em> High mechanical reduction keeps actuator current within a <code>12 V, 5 A</code> (<code>60 W</code>) nominal supply alongside the <code>≤ 30 W</code> (<code>2.5 A</code>) PCB heater; using an <strong><code>XT30</code></strong> power inlet (<code>≥ 15 A</code> rated) eliminates DC barrel-jack contact heating while allowing a passive barrel-jack adapter when needed. Analog ground partitioning protects the 2 onboard <code>HX711</code> load-cell amplifiers from stepper/<code>RS-485</code>/heater switching noise.</li>
+<li><em>Power &amp; Noise Coupling Check:</em> High mechanical reduction keeps actuator current within a <code>12 V, 5 A</code> (<code>60 W</code>) nominal supply alongside the <code>≤ 30 W</code> (<code>2.5 A</code>) PCB heater; using an <strong><code>XT30</code></strong> power inlet (<code>≥ 15 A</code> rated) eliminates DC barrel-jack contact heating while allowing a passive barrel-jack adapter when needed. Analog ground partitioning protects the 2 onboard load-cell amplifiers from stepper/<code>RS-485</code>/heater switching noise, while the 2 identical-capability external load-cell amplifier modules allow placing the AFE right beside remote stage load cells.</li>
 <li><em>Long-Duration Reliability Check:</em> Running <code>24-hour</code> heat/cool adhesive fatigue tests (<a href="#sys-qual-05"><code>SYS-QUAL-05</code></a>) purely over browser <code>WebSerial</code>/<code>WebBLE</code> would be vulnerable to laptop sleep; executing the repetitive state machine natively on <code>ESP32-S3</code> with onboard <code>microSD</code>/flash CSV logging decouples test survival from host PC uptime.</li>
 </ul>
 <h3 id="73-key-technical-decisions">7.3 Key Technical Decisions</h3>
@@ -422,7 +422,7 @@ flowchart LR
       PSU["XT30 Power & Hardware E-Stop\n(12V Rail + Fuses + Relay Interlock)"]
       MB["ESP32-S3 Core Mainboard\n(USB-C/BLE + microSD 24h Logger + 3x A4988)"]
       MOT["3-DOF Stages & 3x Limits\n(2x 150mm ≤10mm/s Linear + ±180° Rotary)"]
-      AFE["Hybrid Force & Expansion\n(2x Onboard HX711 + 2x External Modules)"]
+      AFE["Uniform Load-Cell AFE (2 Int + 2 Ext)\n(≥ HX711-Equiv. 10Hz Min · ≥100Hz Target)"]
       THM["Modular Thermal Fatigue Stage\n(≤ 30W 12V PCB Heater · Amb–120 °C · ≤24h)"]
       MECH["Portable 2060 Alu Frame\n(M3/M5 3D-Printed Fixture Mounts)"]
   end
@@ -435,7 +435,7 @@ flowchart LR
   PSU -->|"E-Stop Switched 12V"| MOT
   PSU -->|"E-Stop Switched 12V (≤30W)"| THM
   MB <-->|"TTL/RS-485 + 3x Stepper + 3x Limits"| MOT
-  MB <-->|"2x HX711 (10/80Hz) + 2x Ext (≥100Hz)"| AFE
+  MB <-->|"2x Onboard + 2x External Uniform AFEs"| AFE
   MB <-->|"PWM + Thermistor (Heat/Cool Cycles)"| THM
   MB <-->|"Dynamixel 2.0 (TTL & RS-485)"| SUT
   MOT --- MECH
@@ -468,7 +468,7 @@ flowchart LR
 </tr>
 <tr>
 <td style="text-align: left;"><a id="arch-ent-03"></a><span class="id-badge">ARCH-ENT-03</span></td>
-<td style="text-align: left;">Hybrid Force Sensing (<code>2×</code> Onboard <code>HX711</code> + <code>2×</code> Ext Module Ports)</td>
+<td style="text-align: left;">Uniform Force Sensing (<code>2</code> Onboard + <code>2</code> External Load-Cell AFEs)</td>
 <td style="text-align: left;"><a href="#sys-func-03"><code>SYS-FUNC-03</code></a>, <a href="#sys-perf-03"><code>SYS-PERF-03</code></a>, <a href="#sys-const-03"><code>SYS-CONST-03</code></a></td>
 </tr>
 <tr>
@@ -508,13 +508,13 @@ flowchart LR
 <td style="text-align: left;"><a id="des-elm-01"></a><span class="id-badge">DES-ELM-01</span></td>
 <td style="text-align: left;">Core Controller PCB (<code>CFB-MAIN-v1</code>)</td>
 <td style="text-align: left;"><a href="#arch-ent-04"><code>ARCH-ENT-04</code></a>, <code>06</code></td>
-<td style="text-align: left;"><code>EasyEDA</code> 4-layer FR-4 PCB (<code>JLCPCB</code>); <code>ESP32-S3</code> (USB-C + BLE); <code>XT30</code> <code>12 V</code> (<code>5 A</code> nom.) inlet + E-Stop relay + fuses; dual <code>TTL</code>/<code>RS-485</code> Dynamixel transceivers; <code>3× A4988</code> StepStick sockets + bulk caps; <code>3×</code> NC limit inputs; <code>2×</code> onboard <code>HX711</code> AFEs + <code>2×</code> external module headers; <code>30 W</code> (<code>2.5 A</code>) heater MOSFET; onboard <code>microSD</code> slot; <code>JST</code> headers.</td>
+<td style="text-align: left;"><code>EasyEDA</code> 4-layer FR-4 PCB (<code>JLCPCB</code>); <code>ESP32-S3</code> (USB-C + BLE); <code>XT30</code> <code>12 V</code> (<code>5 A</code> nom.) inlet + E-Stop relay + fuses; dual <code>TTL</code>/<code>RS-485</code> Dynamixel transceivers; <code>3× A4988</code> StepStick sockets + bulk caps; <code>3×</code> NC limit inputs; <code>2×</code> onboard load-cell AFEs + <code>2×</code> external AFE module headers (identical capability); <code>30 W</code> (<code>2.5 A</code>) heater MOSFET; onboard <code>microSD</code> slot; <code>JST</code> headers.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="des-elm-02"></a><span class="id-badge">DES-ELM-02</span></td>
-<td style="text-align: left;">Hybrid Load-Cell AFE (<code>2× HX711 + 2× Ext</code>)</td>
+<td style="text-align: left;">Uniform Load-Cell AFEs (<code>2 Onboard + 2 External</code>)</td>
 <td style="text-align: left;"><a href="#arch-ent-03"><code>ARCH-ENT-03</code></a></td>
-<td style="text-align: left;">2× onboard <code>HX711</code> 24-bit load-cell amplifiers (<code>10 Hz</code> baseline / <code>80 Hz</code> fast mode via <code>RATE</code> jumper/GPIO) w/ filtered excitation + 2× external module ports (<code>JST</code>) supporting <code>≥ 100 Hz</code> remote AFE boards (<code>CS1237</code>/<code>ADS1220</code>).</td>
+<td style="text-align: left;">Identical 24-bit bridge PGA/ADC load-cell amplifier topology on both the 2 onboard channels (<code>CFB-MAIN-v1</code>) and 2 external remote modules (<code>CFB-AFE-v1</code>), providing <strong>at least <code>HX711</code>-equivalent (<code>≥ 10 Hz</code>) baseline capability</strong> and targeting <strong><code>≥ 100 Hz</code></strong> (<code>CS1237</code>/<code>ADS1220</code>/<code>HX711</code>-class) w/ filtered excitation and keyed <code>JST</code> headers.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="des-elm-03"></a><span class="id-badge">DES-ELM-03</span></td>
@@ -574,10 +574,10 @@ flowchart LR
 <tr>
 <td style="text-align: left;"><a id="des-icd-03"></a><span class="id-badge">DES-ICD-03</span></td>
 <td style="text-align: left;"><a href="#des-elm-01"><code>DES-ELM-01</code></a></td>
-<td style="text-align: left;">Load Cells &amp; Ext Modules (<a href="#des-elm-02"><code>DES-ELM-02</code></a>)</td>
-<td style="text-align: left;">2× <code>JST</code> 4P (Onboard <code>HX711</code>) + 2× <code>JST</code> 5/6P (Ext)</td>
-<td style="text-align: left;">Analog Bridge (<code>10/80 Hz</code>) + Digital Ext (<code>≥ 100 Hz</code>)</td>
-<td style="text-align: left;">Filtered <code>HX711</code> excitation + <code>3.3 V</code>/<code>5 V</code> expansion power</td>
+<td style="text-align: left;">Onboard &amp; External AFEs (<a href="#des-elm-02"><code>DES-ELM-02</code></a>)</td>
+<td style="text-align: left;">2× <code>JST</code> 4P (Onboard AFE) + 2× <code>JST</code> 4/5P (Ext AFE Module)</td>
+<td style="text-align: left;">Uniform 24-bit Load-Cell AFE (<code>≥ HX711</code> <code>10 Hz</code> min · <code>≥ 100 Hz</code> target)</td>
+<td style="text-align: left;">Identical capability across 2 onboard &amp; 2 external channels; filtered excitation</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="des-icd-04"></a><span class="id-badge">DES-ICD-04</span></td>

@@ -19,7 +19,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | `Rev 0.1` | 2026-12-03 | Dhamdhawach Horsuwan | Working Draft | Initial ISO/IEC/IEEE 15288:2023 worksheet draft from System Introduction; established traceability scheme and `[INFO NEEDED]` placeholders; enabled linked BRS/StRS/SyRS generation. |
 | `Rev 0.2` | 2026-12-05 | Dhamdhawach Horsuwan | Pre-PDR Draft | Integrated Round 1 stakeholder & engineering answers (`Q-01`–`Q-21`): governance (`Prof. Poramate Manoonpong`), `10,000 THB/set` budget target, 1-wk PDR / 1-mo build schedule, portable `2060` frame (`≤ 400×400×400 mm`, `M3`/`M5`), `150 mm` (`1 mm/rev`) linear & `±180°` rotary specs, `12 V` dual `TTL`/`RS-485` Dynamixel 2.0 bus (with `STM32` `TLV` magnetic SUT), `≥ 100 Hz` flexible load-cell architecture (`2` internal + `2` external channels), `30 W` PCB heater, `ESP32-S3` + `JST` + `EasyEDA`/`Onshape`/`JLCPCB` stack, and multi-persona host software (Python API, Python GUI, Zero-Install Web UI). |
-| `Rev 0.3` | 2026-12-06 | Dhamdhawach Horsuwan | PDR Baseline Candidate | Integrated Round 2 clarifications (`Q-22`–`Q-27`) & thermal update: confirmed `10,000 THB/set` budget, `20–40 °C` ambient operating range, Pizza's (MSE PhD student) `Ambient–120 °C` (`≤ 30 W`, `12 V`) PCB heater stage, `XT30` `12 V` (`5 A` nom.) inlet, `≤ 10 mm/s` linear speed, `2×` onboard `HX711` (`10/80 Hz`) + `2×` external `≥ 100 Hz`-capable ports, `3× A4988` StepStick sockets + `3×` axis limit channels, `WebSerial` + `WebBLE` UI, and `≤ 24-hour` autonomous repetitive fatigue mode with onboard `microSD` logging. |
+| `Rev 0.3` | 2026-12-06 | Dhamdhawach Horsuwan | PDR Baseline Candidate | Integrated Round 2 clarifications (`Q-22`–`Q-27`) & thermal/AFE updates: confirmed `10,000 THB/set` budget, `20–40 °C` ambient operating range, Pizza's (MSE PhD student) `Ambient–120 °C` (`≤ 30 W`, `12 V`) PCB heater stage, `XT30` `12 V` (`5 A` nom.) inlet, `≤ 10 mm/s` linear speed, `2` onboard + `2` external load-cell amplifier channels of identical capability (`≥ HX711`-equivalent `10 Hz` minimum baseline, `≥ 100 Hz` target), `3× A4988` StepStick sockets + `3×` axis limit channels, `WebSerial` + `WebBLE` UI, and `≤ 24-hour` autonomous repetitive fatigue mode with onboard `microSD` logging. |
 
 ### Linked Generated Specifications (Single Source of Truth)
 
@@ -305,7 +305,7 @@ As an early-stage working prototype, the physical system currently relies on off
   * **SC-01 (Normal — 2D/3D Force Sensor Calibration):** Operator (`STK-01` / `STK-03`) mounts an `STM32`-based `TLV` 3-axis magnetic force sensor (connected via `Dynamixel 2.0` `TTL` or `RS-485`) and probe fixture, homes the 2 linear stages (`150 mm`, `≤ 10 mm/s`) and 1 rotational axis (`±180°`) via the 3 dedicated limit-switch channels, runs an automated 3D grid indentation/loading script, and logs synchronized position, angle, reference load cell force (`10–100 Hz`), and SUT readings to CSV/file.
   * **SC-02 (Normal — Rotational Stiffness Testing):** Operator (`STK-01`, P'Harn) swaps in a custom 3D-printed double-spiral fixture (`≤ 15 min` swap using `M3`/`M5` mounts) onto the `2060` aluminum profile base, runs controlled displacement/rotation sweeps (via `12 V` Dynamixel or `A4988` StepStick stepper stage), and records force-displacement curves.
   * **SC-03 (Normal — Autonomous 24-Hour Repetitive Thermal-Adhesive Fatigue Test):** Operator (`STK-02`, Pizza — PhD student, MSE) attaches the `≤ 30 W` PCB heating module and adhesive specimen, connects via the zero-install **WebSerial (USB-C) or WebBLE** browser UI, configures a repetitive heat-up (**`Ambient (20–40 °C) to 120 °C`**), cool-down, and pull/shear loading cycle **until adhesive failure (up to `24 hours` per sample)**, and starts autonomous execution on the `ESP32-S3` with continuous non-volatile cycle logging to onboard `microSD`/flash.
-  * **SC-04 (Support — Fixture Reconfiguration & Calibration):** Operator swaps an interchangeable single-axis load cell (onboard `HX711` or external module port) or 3D-printed fixture and performs software zero/tare and known-weight calibration check.
+  * **SC-04 (Support — Fixture Reconfiguration & Calibration):** Operator swaps an interchangeable single-axis load cell (on any of the 2 onboard or 2 external load-cell amplifier channels) or 3D-printed fixture and performs software zero/tare and known-weight calibration check.
   * **SC-05 (Failure/Abuse — Over-Force / Collision):** Misconfigured script commands stage beyond mechanical limit or reaches `100%` of the configured load cell rated capacity → system detects one of the 3 axis limit switches or force threshold, immediately halts motion, and protects load cell and specimen.
   * **SC-06 (Failure/Abuse — Thermal Runaway / Sensor Disconnect):** Thermistor/active-thermistor detaches or exceeds the **`> 125–135 °C` over-temperature safety threshold** during `120 °C` adhesive heating → system detects out-of-range temperature or open sensor, cuts `30 W` PCB heater power immediately, illuminates fault/hot warning, and raises an alert.
   * **SC-07 (Failure/Abuse — Host PC Disconnect / Power Loss During Long Run):** If a browser tab closes or USB/BLE disconnects mid-way through a `24-hour` autonomous repetitive test, `ESP32-S3` continues safe autonomous execution and logs to onboard `microSD`/flash; if `12 V` power is lost or interactive jog connection drops, actuators stop safely, heater defaults OFF, and all previously completed cycle logs remain preserved in non-volatile storage.
@@ -332,7 +332,7 @@ As an early-stage working prototype, the physical system currently relies on off
   2. **Host Computer / Client Data Boundary:** Single USB-C cable (`USB-CDC` / `WebSerial`) and **`ESP32-S3` Bluetooth Low Energy (`WebBLE`)** wireless link between CFB Controller PCB and Host PC/browser.
   3. **Specimen / Sensor Under Test (SUT) Boundary:**
      * *Mechanical:* Standardized `M3` / `M5` mounting pattern on the `2060` aluminum extrusion frame and stage carriages.
-     * *Electrical/Data:* Onboard **dual `TTL` and `RS-485` Dynamixel 2.0 buses** directly interface with `STM32`-based `TLV` 3-axis magnetic sensor SUTs alongside actuators, supplemented by **2 external module expansion channels**.
+     * *Electrical/Data:* Onboard **dual `TTL` and `RS-485` Dynamixel 2.0 buses** directly interface with `STM32`-based `TLV` 3-axis magnetic sensor SUTs alongside actuators, supplemented by **2 external load-cell amplifier module ports** matching the 2 onboard channels.
   4. **Human-Machine Interface (HMI) Boundary:** Physical E-Stop, status/hot-surface indicators, `microSD` non-volatile log media, and multi-persona Host Software (Python API, Python GUI, Zero-Install WebSerial/WebBLE UI).
   5. **Thermal / Environmental Boundary:** **`20–40 °C` ambient operating range**; localized **`Ambient–120 °C` (`≤ 30 W`)** conductive heating and ambient cool-down cycles at Pizza's adhesive test stage over up to `24 hours` per sample.
 
@@ -342,7 +342,7 @@ As an early-stage working prototype, the physical system currently relies on off
 * **Draft Entry (Constraints):**
   * `CON-01`: Must retain a modular **`2060` aluminum extrusion** frame and support 3D-printed custom fixtures using **`M3` and `M5`** fasteners.
   * `CON-02`: Must support **both `12 V` Dynamixel** actuators (**`Half-Duplex TTL` and `RS-485`**, eliminating external UTD2) **and `3-channel` stepper motors** (**`3× A4988`-compatible StepStick sockets**) plus **`3` dedicated limit-switch channels (1 per axis)** on the custom PCB.
-  * `CON-03`: Must use interchangeable single-axis load cells via **2 onboard load-cell amplifiers (`HX711` `10/80 Hz` baseline)** plus **2 external module channels** (`≥ 100 Hz` capable) rather than expensive commercial 6-axis F/T sensors.
+  * `CON-03`: Must use interchangeable single-axis load cells across **2 onboard and 2 external load-cell amplifier channels** of identical specification (**at least `HX711`-equivalent `≥ 10 Hz` minimum baseline, aiming for `≥ 100 Hz`**) rather than expensive commercial 6-axis F/T sensors.
   * `CON-04`: Must replace loose jumper wires and off-the-shelf breakout boards with dedicated custom PCB(s) (`EasyEDA` / `JLCPCB`), **`XT30`** `12 V` power inlet, and hand-crimpable **`JST`** signal/motor connectors.
   * `CON-05`: Budget constraint: Confirmed target **`≤ 10,000 THB per bench set`** for custom PCB fabrication, electronics, connectors, and enclosure.
   * `CON-06`: Schedule constraint: **PDR in 1 week**, **CDR in +1 week (Week 2)**, **working bench in 1 month**, and **adoption across 4+ projects within 6 months**.
@@ -391,7 +391,7 @@ As an early-stage working prototype, the physical system currently relies on off
 | Req ID | Category | Stakeholder Requirement ("The system shall...") | Rationale / Critical Quality | Traces To |
 | :--- | :--- | :--- | :--- | :--- |
 | `STR-01` | Operational / Kinematic | The system shall provide programmable 2-axis linear translation (`150 mm` per axis, `≤ 10 mm/s`) and 1-axis rotational positioning (`±180°`) supporting `12 V` Dynamixel and `3-axis` stepper actuation with 3 dedicated limit-switch channels. | Core measurement kinematics | `STN-01`, `CON-02` |
-| `STR-02` | Force Measurement | The system shall measure applied force using interchangeable, user-calibrated single-axis load cells across **2 onboard load-cell amplifiers (`HX711` `10/80 Hz` baseline)** and **2 external module ports (`≥ 100 Hz` capable)**. | Cost-effective, expandable sensing | `STN-02`, `CON-03` |
+| `STR-02` | Force Measurement | The system shall measure applied force using interchangeable, user-calibrated single-axis load cells across **2 onboard and 2 external load-cell amplifier channels** of identical capability, providing **at least `HX711`-equivalent (`≥ 10 Hz`) baseline performance** and targeting **`≥ 100 Hz` sampling** on all channels. | Cost-effective, modular sensing | `STN-02`, `CON-03` |
 | `STR-03` | Thermal & Fatigue Cycling | The system shall support a modular **`Ambient (20–40 °C) to 120 °C`** (`≤ 30 W` PCB heater + high-temperature thermistor) stage synchronized with autonomous repetitive heat/cool/force-displacement cycles **up to `24 hours` per sample until adhesive failure**. | Adhesive fatigue testing (Pizza, MSE) | `STN-05`, `SC-03` |
 | `STR-04` | Modularity & Portability | The system shall preserve a portable `2060` aluminum-profile structural frame (`≤ 400 × 400 × 400 mm`) with standardized `M3`/`M5` mounting interfaces allowing users to swap 3D-printed custom fixtures in `≤ 15 minutes`. | Multi-project adaptability | `STN-04`, `CON-01`, `CON-07` |
 | `STR-05` | Reliability & Integration | The system shall integrate `12 V` (`XT30`) power, dual `TTL`/`RS-485` Dynamixel 2.0, `3×` StepStick (`A4988`) sockets, `2×` onboard load-cell AFEs, and `ESP32-S3` control electronics onto dedicated PCB(s) with hand-crimpable `JST` connectors. | Eliminates prototype fragility | `STN-03`, `CON-02`, `CON-04` |
@@ -409,7 +409,7 @@ As an early-stage working prototype, the physical system currently relies on off
 *NOTE 26–27: Check ISO/IEC/IEEE 29148 individual characteristics (necessary, implementation-independent, unambiguous, complete, singular, achievable, verifiable, conforming) and set characteristics (complete, consistent, feasible/affordable, bounded).*
 
 * **Draft Entry (Quality Audit):**
-  * *Completeness / Ambiguity Check:* All 10 stakeholder requirements (`STR-01`–`STR-10`) are fully quantified and bounded in `Rev 0.3` (`20–40 °C` ambient operating range, `150 mm` / `≤ 10 mm/s` / `±180°` kinematics, `3×` limit switches, `2` onboard `HX711` + `2` external `≥ 100 Hz`-capable channels, `Ambient–120 °C` `30 W` heater up to `24 h` per sample, `≤ 15 min` fixture swap, `≤ 30 min` fault recovery, `10,000 THB/set` budget).
+  * *Completeness / Ambiguity Check:* All 10 stakeholder requirements (`STR-01`–`STR-10`) are fully quantified and bounded in `Rev 0.3` (`20–40 °C` ambient operating range, `150 mm` / `≤ 10 mm/s` / `±180°` kinematics, `3×` limit switches, `2` onboard + `2` external uniform load-cell AFE channels with `≥ HX711` `10 Hz` baseline and `≥ 100 Hz` target, `Ambient–120 °C` `30 W` heater up to `24 h` per sample, `≤ 15 min` fixture swap, `≤ 30 min` fault recovery, `10,000 THB/set` budget).
   * *Implementation Independence:* `STR-05`, `STR-08`, and `STR-09` capture explicit stakeholder-imposed platform constraints (`ESP32-S3`, `TTL`/`RS-485` + `A4988` sockets, `XT30`/`JST`, `WebSerial`/`WebBLE`) traced to `CON-02`–`CON-04`.
   * *Thermal & Mechanical Consistency Check:* Because Pizza's PCB heater reaches **`120 °C`** (`STR-03`), standard 3D-printed **`PLA` (`T_g ≈ 60 °C`) and `PETG` (`T_g ≈ 80 °C`)** fixtures (`STR-04`) would soften if directly contacting the heater, and heat conduction would cause load-cell zero-drift (`STR-02`). **Mandatory Design Allocation:** `DES-ELM-03` must use high-temperature thermal-insulating standoffs (`PEEK`, `PTFE`, `FR-4` fiberglass, ceramic, or mica) between the `120 °C` PCB heater and any 3D-printed mounts or load cells, plus a `≥ 150 °C`-rated temperature sensor.
 
@@ -435,7 +435,7 @@ As an early-stage working prototype, the physical system currently relies on off
 *NOTE 29: Resolve requirements violating individual or set characteristics.*
 
 * **Draft Entry:**
-  * *All Technical Issues Resolved (`Rev 0.3`):* Clarified `20–40 °C` ambient operating range vs. `Ambient–120 °C` (`≤ 30 W`) PCB heater for Pizza (MSE PhD student), `2` onboard `HX711` load-cell amplifiers + `2` external module ports (`Q-22`), `3× A4988` StepStick sockets + `3×` axis limit channels (`Q-22`), `≤ 10 mm/s` linear speed (`Q-23`), `XT30` `12 V` (`5 A` nom.) inlet (`Q-24`), `WebSerial` + `WebBLE` + `≤ 24 h` autonomous `microSD` logging (`Q-26`), and `10,000 THB` budget (`Q-27`).
+  * *All Technical Issues Resolved (`Rev 0.3`):* Clarified `20–40 °C` ambient operating range vs. `Ambient–120 °C` (`≤ 30 W`) PCB heater for Pizza (MSE PhD student), `2` onboard + `2` external identical-capability load-cell amplifier channels (`≥ HX711` `10 Hz` baseline, `≥ 100 Hz` target; `Q-22`, `Q-25`), `3× A4988` StepStick sockets + `3×` axis limit channels (`Q-22`), `≤ 10 mm/s` linear speed (`Q-23`), `XT30` `12 V` (`5 A` nom.) inlet (`Q-24`), `WebSerial` + `WebBLE` + `≤ 24 h` autonomous `microSD` logging (`Q-26`), and `10,000 THB` budget (`Q-27`).
 
 ---
 
@@ -484,7 +484,7 @@ As an early-stage working prototype, the physical system currently relies on off
 *NOTE 1–2: Mechanical, electrical, mass, thermal, data, and procedural flows at the SoI boundary; evaluation of alternative boundaries.*
 
 * **Draft Entry (SoI Boundary Definition):**
-  * **Inside SoI (Configurable Force Bench):** Portable `2060` aluminum extrusion frame (`≤ 400 × 400 × 400 mm`), 2-axis linear leadscrew stages (`150 mm`, `1 mm/rev`, `≤ 10 mm/s`) + 1-axis rotational stage (`±180°`) + 3 axis limit switches, interchangeable single-axis load cell assembly (`2×` onboard `HX711` + `2×` external module ports), modular **`Ambient–120 °C` (`≤ 30 W`)** PCB heating stage with thermal standoffs, custom `ESP32-S3` Controller PCB (`XT30` `12 V` inlet, dual `TTL`/`RS-485`, `3× A4988` StepStick sockets, onboard `microSD` logger), enclosure, E-Stop, `JST` harnesses, firmware, and multi-persona host suite (Python API, Python GUI, Zero-Install WebSerial/WebBLE UI).
+  * **Inside SoI (Configurable Force Bench):** Portable `2060` aluminum extrusion frame (`≤ 400 × 400 × 400 mm`), 2-axis linear leadscrew stages (`150 mm`, `1 mm/rev`, `≤ 10 mm/s`) + 1-axis rotational stage (`±180°`) + 3 axis limit switches, interchangeable single-axis load cell assembly (`2` onboard + `2` external load-cell amplifier channels of identical `≥ HX711`-equivalent capability), modular **`Ambient–120 °C` (`≤ 30 W`)** PCB heating stage with thermal standoffs, custom `ESP32-S3` Controller PCB (`XT30` `12 V` inlet, dual `TTL`/`RS-485`, `3× A4988` StepStick sockets, onboard `microSD` logger), enclosure, E-Stop, `JST` harnesses, firmware, and multi-persona host suite (Python API, Python GUI, Zero-Install WebSerial/WebBLE UI).
   * **Outside SoI (External Entities):** External `12 V DC` (`5 A` nominal) adapter / SMPSU (connected to `220 VAC 50 Hz` mains), Host PC / browser client, Specimen / Sensor Under Test (e.g., `STM32`-based `TLV` 3-axis magnetic sensor), user-specific 3D-printed custom fixtures (`M3`/`M5` interface defined by SoI), human operator (`20–40 °C` ambient lab environment).
   * **Boundary Flows:**
     * *Electrical:* Regulated `12 V DC` (`5 A` nominal) input via polarized **`XT30`** power connector (with optional `XT30`-to-DC-barrel-jack adapter cable).
@@ -519,7 +519,7 @@ As an early-stage working prototype, the physical system currently relies on off
 
 * **Draft Entry (Core System Functions & Modes):**
   * **F1 — Multi-Axis Motion Control:** Home (via 3 dedicated limit-switch channels), jog, and execute coordinated 2-axis linear (`150 mm`, `≤ 10 mm/s`) and 1-axis rotational (`±180°`) trajectories across `12 V` Dynamixel (`TTL`/`RS-485`) or `3-ch` stepper (`A4988` StepStick) actuators.
-  * **F2 — Force Acquisition & Conditioning:** Excite, amplify, digitize, tare, and scale interchangeable single-axis load cells across 2 onboard `HX711` (`10/80 Hz`) channels and 2 external `≥ 100 Hz`-capable module ports, including adhesive pull-off/failure detection.
+  * **F2 — Force Acquisition & Conditioning:** Excite, amplify, digitize, tare, and scale interchangeable single-axis load cells across 2 onboard and 2 external load-cell amplifier channels of identical capability (`≥ HX711`-equivalent `10 Hz` baseline, targeting `≥ 100 Hz`), including adhesive pull-off/failure detection.
   * **F3 — Thermal & Repetitive Fatigue Control (Modular):** Regulate Pizza's `≤ 30 W` PCB heater from **ambient (`20–40 °C`) up to `120 °C`** and execute autonomous multi-hour (`≤ 24 h`) heat-up / cool-down / mechanical loading cycles until specimen failure.
   * **F4 — Non-Volatile Logging & Multi-Modal Comms:** Stream live telemetry over USB-C (`USB-CDC` / `WebSerial`) and BLE (`WebBLE`), while logging timestamped cycle data to onboard `microSD`/flash so `24-hour` runs survive host disconnects.
   * **F5 — Safety Monitoring & Interlock:** Continuously monitor hardware E-Stop, 3 axis travel limit switches, `100%` load-cell overload threshold, `> 125–135 °C` over-temperature/open thermistor, and watchdog; transition to Safe/Fault state immediately upon violation.
@@ -531,7 +531,7 @@ As an early-stage working prototype, the physical system currently relies on off
 * **Draft Entry:**
   * `SYS-CONST-01`: Custom PCB shall natively integrate `12 V` Dynamixel Protocol 2.0/1.0 (**both `Half-Duplex TTL` and `RS-485`** without external UTD2), **`3×` StepStick (`A4988`-compatible) stepper driver sockets**, and **`3` dedicated limit-switch input channels** (1 per axis).
   * `SYS-CONST-02`: Structural frame shall use **`2060` aluminum extrusion** within a portable **`≤ 400 × 400 × 400 mm`** cube footprint, with documented **`M3` and `M5`** mounting interfaces for 3D-printed custom fixtures.
-  * `SYS-CONST-03`: Load cell conditioning architecture shall provide **2 onboard `HX711` load-cell amplifiers** (`10 Hz` baseline / `80 Hz` fast mode) plus **2 external module ports** supporting higher-speed (`≥ 100 Hz`) AFE modules or auxiliary sensors.
+  * `SYS-CONST-03`: Load cell conditioning architecture shall provide **2 onboard and 2 external load-cell amplifier channels with identical specification** — meeting at least **`HX711`-equivalent (`≥ 10 Hz`) baseline capability** and targeting **`≥ 100 Hz`** sampling across all 4 channels.
 
 ### 3) Identify system requirements that relate to risks, criticality of the system, or critical quality characteristics.
 *NOTE 11: Safety (IEC 61508, ISO 14001), security, external quality factors (ISO/IEC 25030), human-factors/ergonomics (ISO 9241-210).*
@@ -549,7 +549,7 @@ As an early-stage working prototype, the physical system currently relies on off
 | `SYS-FUNC-04` | Functional | When Pizza's PCB heater module is attached, the system shall execute closed-loop `Ambient (20–40 °C) to 120 °C` heating and passive ambient cool-down cycles coordinated with repetitive force loading until adhesive failure or cycle completion. | T | `STR-03` |
 | `SYS-PERF-01` | Performance | Each linear translation stage shall provide a usable travel range of `150 mm` via a `1 mm/rev` leadscrew at configurable speeds up to `10 mm/s` (or the installed actuator's speed limit), with actuator-governed positioning resolution. | T | `STR-01` |
 | `SYS-PERF-02` | Performance | The rotational stage shall provide an angular range of `±180°` with angular resolution and repeatability governed by the installed actuator (`12 V` Dynamixel servo or stepper motor). | T | `STR-01` |
-| `SYS-PERF-03` | Performance | The force measurement subsystem shall provide 2 onboard `HX711` load-cell amplifier channels (`10 Hz` baseline / `80 Hz` selectable) and 2 external module channels supporting up to `≥ 100 Hz` external AFE sampling. | T | `STR-02` |
+| `SYS-PERF-03` | Performance | The force measurement subsystem shall provide **2 onboard and 2 external load-cell amplifier channels** of identical capability, each delivering **at least `HX711`-equivalent (`≥ 10 Hz`) baseline performance** and targeting **`≥ 100 Hz` sampling** with user-calibrated full-scale scaling. | T | `STR-02` |
 | `SYS-PERF-04` | Performance | The structural frame shall be constructed from `2060` aluminum extrusion within a portable `≤ 400 × 400 × 400 mm` envelope providing rigid `M3`/`M5` fixture mounting interfaces across a `20–40 °C` ambient operating range. | I, A | `STR-02`, `STR-04` |
 | `SYS-PERF-05` | Performance | The thermal module shall regulate a `≤ 30 W` (`12 V DC`) custom PCB heater from ambient (`20–40 °C`) up to `120 °C` using `≥ 150 °C`-rated NTC thermistor or active thermistor IC feedback. | T | `STR-03` |
 | `SYS-INT-01` | Interface | The `ESP32-S3` controller PCB shall provide USB-C (`USB-CDC` / `WebSerial`) and Bluetooth Low Energy (`WebBLE`) host interfaces supporting Python API, Python GUI, and zero-install Web UI clients. | I, D | `STR-05`, `STR-08` |
@@ -570,7 +570,7 @@ As an early-stage working prototype, the physical system currently relies on off
 *NOTE 15–16: Check ISO/IEC/IEEE 29148 quality attributes; identify conflicts/deficiencies.*
 
 * **Draft Entry:**
-  * *Power & Noise Coupling Check:* High mechanical reduction keeps actuator current within a `12 V, 5 A` (`60 W`) nominal supply alongside the `≤ 30 W` (`2.5 A`) PCB heater; using an **`XT30`** power inlet (`≥ 15 A` rated) eliminates DC barrel-jack contact heating while allowing a passive barrel-jack adapter when needed. Analog ground partitioning protects the 2 onboard `HX711` load-cell amplifiers from stepper/`RS-485`/heater switching noise.
+  * *Power & Noise Coupling Check:* High mechanical reduction keeps actuator current within a `12 V, 5 A` (`60 W`) nominal supply alongside the `≤ 30 W` (`2.5 A`) PCB heater; using an **`XT30`** power inlet (`≥ 15 A` rated) eliminates DC barrel-jack contact heating while allowing a passive barrel-jack adapter when needed. Analog ground partitioning protects the 2 onboard load-cell amplifiers from stepper/`RS-485`/heater switching noise, while the 2 identical-capability external load-cell amplifier modules allow placing the AFE right beside remote stage load cells.
   * *Long-Duration Reliability Check:* Running `24-hour` heat/cool adhesive fatigue tests (`SYS-QUAL-05`) purely over browser `WebSerial`/`WebBLE` would be vulnerable to laptop sleep; executing the repetitive state machine natively on `ESP32-S3` with onboard `microSD`/flash CSV logging decouples test survival from host PC uptime.
 
 ### 2) Define critical performance measures that enable the assessment of technical achievement.
@@ -580,7 +580,7 @@ As an early-stage working prototype, the physical system currently relies on off
 
 | TPM ID | Parameter | Target | Current Prototype Baseline | Linked Sys Req |
 | :--- | :--- | :--- | :--- | :--- |
-| `TPM-01` | Load cell sampling rate (Int / Ext) | `10/80 Hz` onboard (`2× HX711`); `≥ 100 Hz` capable (`2× Ext`) | Unshielded breakout | `SYS-PERF-03` |
+| `TPM-01` | Load cell AFE capability (`2` Onboard + `2` External, identical) | `≥ HX711`-equiv. (`≥ 10 Hz` min baseline); `≥ 100 Hz` target | Unshielded breakout | `SYS-PERF-03` |
 | `TPM-02` | Autonomous repetitive run endurance | `≥ 24 hours` continuous w/ `microSD` non-volatile log | Host-tethered only | `SYS-FUNC-02`, `SYS-QUAL-05` |
 | `TPM-03` | Portable envelope & linear speed | `≤ 400 × 400 × 400 mm` (`2060`); `150 mm` @ `≤ 10 mm/s` | Unbounded prototype | `SYS-PERF-01`, `SYS-PERF-04` |
 | `TPM-04` | Heater range, ambient & power | `Ambient (20–40 °C) to 120 °C`, `≤ 30 W` (`12 V` via `XT30` `5 A` rail) | Ad-hoc / manual | `SYS-PERF-05` |
@@ -594,7 +594,7 @@ As an early-stage working prototype, the physical system currently relies on off
 ### 4) Resolve system requirements issues.
 *NOTE 19: Resolve violations of requirement characteristics.*
 
-* **Draft Entry:** All technical requirement ambiguities resolved in `Rev 0.3` (linear speed `≤ 10 mm/s`, `XT30` `12 V` `5 A` inlet, `2× HX711` + `2×` external ports, `3× A4988` sockets + `3×` limit switches, `WebSerial`/`WebBLE` + `24 h` `microSD` logging).
+* **Draft Entry:** All technical requirement ambiguities resolved in `Rev 0.3` (linear speed `≤ 10 mm/s`, `XT30` `12 V` `5 A` inlet, `2` onboard + `2` external identical-capability load-cell amplifiers with `≥ HX711` `10 Hz` baseline / `≥ 100 Hz` target, `3× A4988` sockets + `3×` limit switches, `WebSerial`/`WebBLE` + `24 h` `microSD` logging).
 
 ---
 
@@ -675,7 +675,7 @@ As an early-stage working prototype, the physical system currently relies on off
   * **`ARCH-CAND-01` (Single-Board All-in-One Controller PCB + Host PC):** One custom `ESP32-S3` PCB integrates USB-C, dual `TTL`/`RS-485` Dynamixel bus, onboard load-cell AFEs, limit-switch inputs, `30 W` PCB heater MOSFET driver + thermistor input, and E-Stop relay.
   * **`ARCH-CAND-02` (Partitioned Mainboard + Remote Expansion Daughterboards):** Core `ESP32-S3` Mainboard handles USB-C, dual `TTL`/`RS-485` Dynamixel bus, limit switches, E-Stop, and power distribution, while external daughterboards handle remote Load-Cell AFEs and modular thermal stages.
   * **`ARCH-CAND-03` (Embedded SBC / Raspberry Pi + Custom HAT):** Runs Linux locally on an embedded SBC with a custom HAT; higher cost and OS maintenance overhead.
-  * **`ARCH-HYB-01` (Selected Hybrid Synthesis of `CAND-01` + `CAND-02`):** Core `ESP32-S3` Mainboard integrates **2 onboard `HX711` load-cell amplifiers** (`10/80 Hz`), **3× StepStick (`A4988`-compatible) stepper driver sockets**, **3× axis limit-switch inputs**, **onboard `microSD` non-volatile logger** (for `≤ 24 h` autonomous runs), **`XT30` `12 V` (`5 A` nom.) inlet**, `30 W` heater driver, and dual `TTL`/`RS-485` Dynamixel 2.0 buses, while exposing **2 external module ports** (`≥ 100 Hz` AFE / auxiliary expansion).
+  * **`ARCH-HYB-01` (Selected Hybrid Synthesis of `CAND-01` + `CAND-02`):** Core `ESP32-S3` Mainboard integrates **2 onboard load-cell amplifiers**, **3× StepStick (`A4988`-compatible) stepper driver sockets**, **3× axis limit-switch inputs**, **onboard `microSD` non-volatile logger** (for `≤ 24 h` autonomous runs), **`XT30` `12 V` (`5 A` nom.) inlet**, `30 W` heater driver, and dual `TTL`/`RS-485` Dynamixel 2.0 buses, while exposing **2 identical-capability external load-cell amplifier module ports** (all 4 channels meeting `≥ HX711`-equivalent `10 Hz` baseline, targeting `≥ 100 Hz`).
 
 ### 7) Relate the architecture to other architectures and to relevant affected entities to help ensure consistency.
 * **Draft Entry:** Directly compatible with Dynamixel Protocol 2.0 (`TTL` and `RS-485`) used by both actuators and the lab's `STM32`-based `TLV` 3-axis magnetic sensor, standard `A4988`/StepStick 3-axis stepper stages, `Onshape` `M3`/`M5` fixture CAD templates, and multi-persona host software (`Python API` for Aon, `Python GUI` for Lian, and zero-install **`WebSerial` (USB-C) + `WebBLE`** browser UI for Pizza).
@@ -695,11 +695,11 @@ As an early-stage working prototype, the physical system currently relies on off
 
 * **Draft Entry (Architecture Trade-Off Evaluation — Tasks c.1–c.5):**
 
-| Evaluation Criterion | Weight | `ARCH-CAND-01` (Internal Only) | `ARCH-CAND-02` (External Only) | `ARCH-HYB-01` (Hybrid: 2 Onboard HX711 + 2 Ext Modules) | `ARCH-CAND-03` (SBC + HAT) |
+| Evaluation Criterion | Weight | `ARCH-CAND-01` (Internal Only) | `ARCH-CAND-02` (External Only) | `ARCH-HYB-01` (Hybrid: 2 Onboard + 2 External Uniform AFEs) | `ARCH-CAND-03` (SBC + HAT) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Analog Signal Integrity (Noise Immunity) | 25% | 3 (Long analog wires) | 5 (Remote AFE near sensor) | 5 (Isolated onboard `HX711` + 2 remote `≥100Hz` ports) | 3 (SBC noise) |
-| Modularity & Maintainability | 25% | 3 (Fixed onboard channels) | 4 (Requires daughterboards always) | 5 (Dynamixel + `3× A4988` + 2 Int + 2 Ext modules) | 4 (Complex OS maintenance) |
-| Development Effort & Simplicity | 20% | 5 (1 PCB) | 4 (Multiple PCBs) | 4 (Main PCB works out-of-the-box; optional ext modules) | 2 (Linux + HAT) |
+| Analog Signal Integrity (Noise Immunity) | 25% | 3 (Long analog wires) | 5 (Remote AFE near sensor) | 5 (Isolated onboard AFEs + 2 identical remote AFE modules) | 3 (SBC noise) |
+| Modularity & Maintainability | 25% | 3 (Fixed onboard channels) | 4 (Requires daughterboards always) | 5 (Dynamixel + `3× A4988` + 2 Int + 2 Ext AFEs) | 4 (Complex OS maintenance) |
+| Development Effort & Simplicity | 20% | 5 (1 PCB) | 4 (Multiple PCBs) | 4 (Same AFE circuit replicated onboard & on remote module) | 2 (Linux + HAT) |
 | Reliability & Deterministic Safety | 20% | 4 (`ESP32-S3` RT loop) | 4 (`ESP32-S3` RT loop) | 5 (`ESP32-S3` `24h` standalone + `microSD` + HW E-Stop) | 3 (Non-RT OS risks) |
 | Cost (`≤ 10,000 THB/set`) | 10% | 5 (Lowest) | 4 (Extra cables/boards) | 5 (Fits `10,000 THB` `JLCPCB` budget) | 3 (SBC adds cost) |
 | **Weighted Score (out of 5.0)** | **100%** | **3.80** | **4.30** | **4.80 (Selected)** | **3.05** |
@@ -708,7 +708,7 @@ As an early-stage working prototype, the physical system currently relies on off
 ### 7) Formulate findings and recommendations.
 ### 8) Capture and communicate evaluation results.
 * **Draft Entry (Tasks c.6–c.8):**
-  * **Selected Architecture (`ARCH-DEC-01`):** **`ARCH-HYB-01` — Hybrid `ESP32-S3` Mainboard Architecture** integrating **2 onboard `HX711` load-cell amplifiers**, **2 external module expansion ports**, **dual `TTL`/`RS-485` `12 V` Dynamixel 2.0 buses**, **`3×` StepStick (`A4988`) stepper sockets**, **`3×` axis limit-switch inputs**, **`XT30` `12 V` inlet**, and **onboard `microSD` autonomous `24-hour` logging**.
+  * **Selected Architecture (`ARCH-DEC-01`):** **`ARCH-HYB-01` — Hybrid `ESP32-S3` Mainboard Architecture** integrating **2 onboard and 2 external load-cell amplifier channels of identical capability** (`≥ HX711`-equivalent `10 Hz` baseline, targeting `≥ 100 Hz`), **dual `TTL`/`RS-485` `12 V` Dynamixel 2.0 buses**, **`3×` StepStick (`A4988`) stepper sockets**, **`3×` axis limit-switch inputs**, **`XT30` `12 V` inlet**, and **onboard `microSD` autonomous `24-hour` logging**.
 
 ---
 
@@ -717,7 +717,7 @@ As an early-stage working prototype, the physical system currently relies on off
 ### 1) Identify or develop architecture viewpoints and model kinds and legends that are governed by these architecture viewpoints.
 * **Draft Entry (ISO/IEC/IEEE 42010 Viewpoints):**
   1. **Context & Boundary Viewpoint** — addresses `STK-04`, `STK-06` (`XT30` `12 V` `5 A` power, safety boundaries, `400³ mm` portable envelope).
-  2. **Logical / Physical Subsystem Viewpoint** — addresses `STK-05` (`ESP32-S3` PCB partitioning, `2` onboard `HX711` + `2` external modules, dual `TTL`/`RS-485` + `3× A4988` steppers + `3×` limits, `microSD` logger, `2060` frame).
+  2. **Logical / Physical Subsystem Viewpoint** — addresses `STK-05` (`ESP32-S3` PCB partitioning, `2` onboard + `2` external uniform load-cell AFEs, dual `TTL`/`RS-485` + `3× A4988` steppers + `3×` limits, `microSD` logger, `2060` frame).
   3. **Operational / Human Interaction Viewpoint** — addresses `STK-01`–`STK-03` (`≤ 15 min` fixture swap, Python API / Python GUI / Zero-Install `WebSerial` & `WebBLE` UI, `≤ 24 h` autonomous fatigue runs, E-Stop).
 
 ### 2) Develop models and views of the architecture(s).
@@ -738,7 +738,7 @@ flowchart LR
         PSU["XT30 Power & Hardware E-Stop\n(12V Rail + Fuses + Relay Interlock)"]
         MB["ESP32-S3 Core Mainboard\n(USB-C/BLE + microSD 24h Logger + 3x A4988)"]
         MOT["3-DOF Stages & 3x Limits\n(2x 150mm ≤10mm/s Linear + ±180° Rotary)"]
-        AFE["Hybrid Force & Expansion\n(2x Onboard HX711 + 2x External Modules)"]
+        AFE["Uniform Load-Cell AFE (2 Int + 2 Ext)\n(≥ HX711-Equiv. 10Hz Min · ≥100Hz Target)"]
         THM["Modular Thermal Fatigue Stage\n(≤ 30W 12V PCB Heater · Amb–120 °C · ≤24h)"]
         MECH["Portable 2060 Alu Frame\n(M3/M5 3D-Printed Fixture Mounts)"]
     end
@@ -751,7 +751,7 @@ flowchart LR
     PSU -->|"E-Stop Switched 12V"| MOT
     PSU -->|"E-Stop Switched 12V (≤30W)"| THM
     MB <-->|"TTL/RS-485 + 3x Stepper + 3x Limits"| MOT
-    MB <-->|"2x HX711 (10/80Hz) + 2x Ext (≥100Hz)"| AFE
+    MB <-->|"2x Onboard + 2x External Uniform AFEs"| AFE
     MB <-->|"PWM + Thermistor (Heat/Cool Cycles)"| THM
     MB <-->|"Dynamixel 2.0 (TTL & RS-485)"| SUT
     MOT --- MECH
@@ -766,7 +766,7 @@ flowchart LR
 | :--- | :--- | :--- |
 | `ARCH-ENT-01` | Portable `2060` Aluminum Frame & `M3`/`M5` Fixtures | `SYS-PERF-04`, `SYS-CONST-02` |
 | `ARCH-ENT-02` | 3-DOF Kinematic Subsystem (Dynamixel + `3×` Stepper + `3×` Limits) | `SYS-FUNC-01`, `SYS-FUNC-02`, `SYS-PERF-01`, `SYS-PERF-02`, `SYS-CONST-01` |
-| `ARCH-ENT-03` | Hybrid Force Sensing (`2×` Onboard `HX711` + `2×` Ext Module Ports) | `SYS-FUNC-03`, `SYS-PERF-03`, `SYS-CONST-03` |
+| `ARCH-ENT-03` | Uniform Force Sensing (`2` Onboard + `2` External Load-Cell AFEs) | `SYS-FUNC-03`, `SYS-PERF-03`, `SYS-CONST-03` |
 | `ARCH-ENT-04` | `ESP32-S3` Core PCB, `microSD` Logger & Autonomous Firmware | `SYS-FUNC-01`–`04`, `SYS-INT-01`–`04`, `SYS-QUAL-02`, `SYS-QUAL-05` |
 | `ARCH-ENT-05` | Modular `Ambient–120 °C` (`≤ 30 W`) Repetitive Thermal Subsystem | `SYS-FUNC-04`, `SYS-PERF-05`, `SYS-QUAL-03` |
 | `ARCH-ENT-06` | `XT30` `12 V` Power Distribution & Hardware E-Stop Interlock | `SYS-INT-03`, `SYS-QUAL-01`, `SYS-QUAL-03`, `SYS-QUAL-04` |
@@ -824,7 +824,7 @@ flowchart LR
 ## a) Prepare for design definition. This activity consists of the following tasks.
 
 ### 1) Define the design definition strategy.
-* **Draft Entry:** Parallelize detailed design across 4 domains: (1) ECAD/PCB in **`EasyEDA`** for **`JLCPCB`** manufacturing (`XT30` `12 V` inlet, `ESP32-S3`, dual `TTL`/`RS-485`, `3× A4988` StepStick sockets, `3×` limit-switch channels, `2×` onboard `HX711` + `2×` external module headers, `30 W` heater MOSFET, `microSD` slot), (2) MCAD in **`Onshape`** (`2060` aluminum frame within `400 × 400 × 400 mm` cube, enclosure, `M3`/`M5` fixture datum templates), (3) Embedded Firmware on **`ESP32-S3`** (autonomous `≤ 24 h` repetitive test engine, `microSD` logger, `Dynamixel 2.0` + stepper pulse generator, safety state machine), and (4) Multi-Persona Host Software (Python API, Python Desktop GUI, and Zero-Install **`WebSerial` / `WebBLE`** Web UI). Conduct CDR within 1 week of PDR prior to `JLCPCB` fabrication order.
+* **Draft Entry:** Parallelize detailed design across 4 domains: (1) ECAD/PCB in **`EasyEDA`** for **`JLCPCB`** manufacturing (`XT30` `12 V` inlet, `ESP32-S3`, dual `TTL`/`RS-485`, `3× A4988` StepStick sockets, `3×` limit-switch channels, `2` onboard + `2` external uniform load-cell AFE channels, `30 W` heater MOSFET, `microSD` slot), (2) MCAD in **`Onshape`** (`2060` aluminum frame within `400 × 400 × 400 mm` cube, enclosure, `M3`/`M5` fixture datum templates), (3) Embedded Firmware on **`ESP32-S3`** (autonomous `≤ 24 h` repetitive test engine, `microSD` logger, `Dynamixel 2.0` + stepper pulse generator, safety state machine), and (4) Multi-Persona Host Software (Python API, Python Desktop GUI, and Zero-Install **`WebSerial` / `WebBLE`** Web UI). Conduct CDR within 1 week of PDR prior to `JLCPCB` fabrication order.
 
 ### 2) Determine technologies required for each system element comprising the system.
 * **Draft Entry:**
@@ -832,21 +832,21 @@ flowchart LR
   * **Dual Actuation Interfaces:**
     1. **Dynamixel Bus:** Onboard Half-Duplex `TTL` (`74LVC2G241` / `74HC126`) and `RS-485` (`MAX485` / `THVD1450`) transceivers on a `12 V` rail (eliminating UTD2 and polling `STM32` `TLV` SUTs).
     2. **Stepper Drivers & Homing:** **`3×` StepStick (`A4988`-compatible) sockets** for 3-axis stepper actuation + **`3×` filtered NC limit-switch channels** (1 per axis).
-  * **Load Cell Conditioning (`2` Onboard + `2` External):** **2× onboard `HX711`** 24-bit load-cell amplifiers (`10 Hz` low-noise baseline / `80 Hz` `RATE`-pin mode) + **2× external module expansion ports** supporting `≥ 100 Hz` external AFE modules (e.g., `CS1237` / `ADS1220`) or auxiliary sensors.
+  * **Uniform Load-Cell Conditioning (`2` Onboard + `2` External):** Identical 24-bit bridge PGA/ADC circuit used for **both** the **2 onboard load-cell channels** and the **2 external load-cell amplifier modules** (`CFB-AFE-v1`), with minimum baseline capability **at least equivalent to `HX711` (`≥ 10 Hz`)** and targeting **`≥ 100 Hz`** (e.g., `CS1237` / `ADS1220` or `HX711`-class 24-bit AFE across all 4 channels).
   * **Thermal Control (`Pizza` Module):** `12 V DC` low-side MOSFET PWM driver for **`≤ 30 W` (`2.5 A`) custom PCB heater** (**`Ambient (20–40 °C) to 120 °C`**) + **`≥ 150 °C`-rated NTC thermistor (`100k` glass-bead) or high-temperature active thermistor IC (`MCP9700A` / `TMP235`)** + hardware thermal fuse/cutoff (`~135–150 °C`) + `PEEK`/`PTFE`/`FR-4` thermal-barrier standoffs.
   * **Power, Mechanical & Connectors:** **`XT30`** `12 V` (`5 A` nominal) power inlet (with optional barrel-jack adapter), **`2060` aluminum extrusion** (`≤ 400 × 400 × 400 mm` cube, `20–40 °C` ambient operation), `150 mm` (`1 mm/rev`, `≤ 10 mm/s`) linear stages, `±180°` rotary stage, `M3`/`M5` fixture mounts, and hand-crimpable **`JST`** connectors.
 
 ### 3) Determine the necessary categories of system characteristics represented in the design.
 *NOTE 1: Affordability, agility, assurance, autonomy, availability, complexity, flexibility, interoperability, maintainability, modularity, reliability, resilience, security, usability.*
 
-* **Draft Entry:** Priority design characteristic categories: **Reliability & Autonomy** (`≤ 24 h` standalone repetitive cycling + `microSD` logging + `XT30`/`JST` connectors), **Modularity & Portability** (`≤ 400³ mm` `2060` frame + Dynamixel/`3× A4988` steppers + `2` onboard `HX711` / `2` external modules), **Safety/Assurance** (hardware E-Stop, `3×` NC limits, `100%` load & `> 125–135 °C` thermal cutoffs + hot-surface LED), **Maintainability** (socketed `A4988` drivers, hand-crimped `JST`, `≤ 30 min` fault recovery), **Affordability** (`≤ 10,000 THB/set`), **Usability** (`≤ 15 min` fixture swap; Python API, GUI, and `WebSerial`/`WebBLE` UI).
+* **Draft Entry:** Priority design characteristic categories: **Reliability & Autonomy** (`≤ 24 h` standalone repetitive cycling + `microSD` logging + `XT30`/`JST` connectors), **Modularity & Portability** (`≤ 400³ mm` `2060` frame + Dynamixel/`3× A4988` steppers + `2` onboard / `2` external uniform load-cell AFEs), **Safety/Assurance** (hardware E-Stop, `3×` NC limits, `100%` load & `> 125–135 °C` thermal cutoffs + hot-surface LED), **Maintainability** (socketed `A4988` drivers, hand-crimped `JST`, `≤ 30 min` fault recovery), **Affordability** (`≤ 10,000 THB/set`), **Usability** (`≤ 15 min` fixture swap; Python API, GUI, and `WebSerial`/`WebBLE` UI).
 
 ### 4) Define principles for evolution of the design.
 *NOTE 2: Periodic assessment, forecasting obsolescence, replacement over life cycle.*
 
 * **Draft Entry:**
   * Use socketed StepStick (`A4988`) headers so stepper drivers can be swapped or upgraded (`TMC2209`, `DRV8825`) in seconds without desoldering.
-  * Provide 2 onboard `HX711` channels for immediate `10/80 Hz` plug-and-play while exposing 2 digital external module ports for `≥ 100 Hz` 24-bit AFEs (`CS1237` / `ADS1220`) or future sensors.
+  * Replicate the exact same load-cell AFE architecture across the 2 onboard channels and 2 external modules (`≥ HX711` `10 Hz` baseline, targeting `≥ 100 Hz`) so firmware drivers, calibration routines, and spare parts are 100% interchangeable.
   * Follow semantic versioning (`vMAJOR.MINOR.PATCH`) across PCB revisions, `ESP32-S3` firmware, and host packages.
 
 ### 5) Identify and plan for the necessary enabling systems or services needed to support design definition efforts.
@@ -868,8 +868,8 @@ flowchart LR
 
 | Design ID | Design Element | Parent Arch Entity | Key Design Characteristics & Margins |
 | :--- | :--- | :--- | :--- |
-| `DES-ELM-01` | Core Controller PCB (`CFB-MAIN-v1`) | `ARCH-ENT-04`, `06` | `EasyEDA` 4-layer FR-4 PCB (`JLCPCB`); `ESP32-S3` (USB-C + BLE); `XT30` `12 V` (`5 A` nom.) inlet + E-Stop relay + fuses; dual `TTL`/`RS-485` Dynamixel transceivers; `3× A4988` StepStick sockets + bulk caps; `3×` NC limit inputs; `2×` onboard `HX711` AFEs + `2×` external module headers; `30 W` (`2.5 A`) heater MOSFET; onboard `microSD` slot; `JST` headers. |
-| `DES-ELM-02` | Hybrid Load-Cell AFE (`2× HX711 + 2× Ext`) | `ARCH-ENT-03` | 2× onboard `HX711` 24-bit load-cell amplifiers (`10 Hz` baseline / `80 Hz` fast mode via `RATE` jumper/GPIO) w/ filtered excitation + 2× external module ports (`JST`) supporting `≥ 100 Hz` remote AFE boards (`CS1237`/`ADS1220`). |
+| `DES-ELM-01` | Core Controller PCB (`CFB-MAIN-v1`) | `ARCH-ENT-04`, `06` | `EasyEDA` 4-layer FR-4 PCB (`JLCPCB`); `ESP32-S3` (USB-C + BLE); `XT30` `12 V` (`5 A` nom.) inlet + E-Stop relay + fuses; dual `TTL`/`RS-485` Dynamixel transceivers; `3× A4988` StepStick sockets + bulk caps; `3×` NC limit inputs; `2×` onboard load-cell AFEs + `2×` external AFE module headers (identical capability); `30 W` (`2.5 A`) heater MOSFET; onboard `microSD` slot; `JST` headers. |
+| `DES-ELM-02` | Uniform Load-Cell AFEs (`2 Onboard + 2 External`) | `ARCH-ENT-03` | Identical 24-bit bridge PGA/ADC load-cell amplifier topology on both the 2 onboard channels (`CFB-MAIN-v1`) and 2 external remote modules (`CFB-AFE-v1`), providing **at least `HX711`-equivalent (`≥ 10 Hz`) baseline capability** and targeting **`≥ 100 Hz`** (`CS1237`/`ADS1220`/`HX711`-class) w/ filtered excitation and keyed `JST` headers. |
 | `DES-ELM-03` | Modular PCB Heater Stage (`CFB-THM-v1`) | `ARCH-ENT-05` | Pizza's `≤ 30 W` (`12 V DC`) custom PCB heater (**`Ambient–120 °C`** repetitive heat/cool cycles) + `≥ 150 °C` NTC/active thermistor + `~135–150 °C` hardware thermal cutoff + hot-surface LED (`> 50 °C`) + **`PEEK`/`PTFE`/`FR-4` thermal-barrier standoffs** isolating `PLA`/`PETG` fixtures and load cell. |
 | `DES-ELM-04` | Portable `2060` Frame, Stages & Enclosure | `ARCH-ENT-01`, `02` | `Onshape` `2060` aluminum extrusion cube (`≤ 400 × 400 × 400 mm`); 2× `150 mm` (`1 mm/rev`, `≤ 10 mm/s`) linear stages + 1× `±180°` rotary stage + 3× axis limit switches; `M3`/`M5` fixture mounts; IP20 enclosure with `XT30`, USB-C, `microSD` access, and E-Stop. |
 | `DES-ELM-05` | `ESP32-S3` Autonomous Firmware (`cfb-fw`) | `ARCH-ENT-04` | Dual-core RTOS: Core 1 runs deterministic stepper/Dynamixel trajectory, `3×` limit/force (`100%`) safety halt, and `10–100 Hz` sampling; Core 0 runs `≤ 24 h` autonomous repetitive thermal/fatigue state machine, flushed `microSD` CSV logging, and `USB-CDC` / `WebSerial` / `WebBLE` comms (`500 ms` watchdog). |
@@ -886,7 +886,7 @@ flowchart LR
 *NOTE 8–9: Trade-offs and NDI/COTS reuse.*
 
 * **Draft Entry (Key Element-Level Trade-Offs — Finalized in `Rev 0.3`):**
-  * *Load Cell ADC:* Selected **2× onboard `HX711`** (`10 Hz` low-noise baseline / `80 Hz` selectable) for ultra-low BOM cost and simplicity, paired with **2× external digital module ports** so `≥ 100 Hz` 24-bit AFEs (`CS1237` / `ADS1220`) can plug in whenever higher bandwidth is needed.
+  * *Load Cell ADC (`2` Onboard + `2` External, Uniform Spec):* Both the 2 onboard load-cell amplifiers and the 2 external remote AFE modules share the same specification: **minimum baseline capability at least equivalent to `HX711` (`≥ 10 Hz`)**, aiming for **`≥ 100 Hz`** across all 4 channels (realizable via `≥ 100 SPS` `HX711`-pinout/2-wire 24-bit bridge ADCs such as `CS1237` or SPI `ADS1220`, with `HX711` `10/80 Hz` satisfying the minimum baseline).
   * *Power Connector:* Selected polarized **`XT30`** (`12 V, 5 A` nominal supply; connector rated `≥ 15 A`) with an optional `XT30`-to-barrel-jack adapter cable for lab convenience.
   * *Actuation Flexibility:* Integrated **both** `12 V` `TTL`/`RS-485` Dynamixel 2.0 buses **and** `3×` socketed `A4988` StepStick headers + `3×` axis limit inputs on `CFB-MAIN-v1`.
   * *Zero-Install Web & 24-Hour Endurance:* Selected **`WebSerial` (USB-C) + `WebBLE`** static browser UI backed by **autonomous `ESP32-S3` repetitive test execution and onboard `microSD` CSV logging**.
@@ -900,7 +900,7 @@ flowchart LR
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `DES-ICD-01` | Host Client | `DES-ELM-01` (`ESP32-S3`) | Panel-mount USB-C & BLE 5.0 | `USB-CDC` / `WebSerial` / `WebBLE` | 5V VBUS ESD protected; attach/detach safe during `24 h` runs |
 | `DES-ICD-02` | `DES-ELM-01` | Dynamixel Actuators (`DES-ELM-04`) | Keyed `JST` / Dynamixel 3P & 4P | Dual `Half-Duplex TTL` & `RS-485` (`Dynamixel 2.0`) | `12 V DC` E-Stop switched rail; supports any `12 V` Dynamixel |
-| `DES-ICD-03` | `DES-ELM-01` | Load Cells & Ext Modules (`DES-ELM-02`) | 2× `JST` 4P (Onboard `HX711`) + 2× `JST` 5/6P (Ext) | Analog Bridge (`10/80 Hz`) + Digital Ext (`≥ 100 Hz`) | Filtered `HX711` excitation + `3.3 V`/`5 V` expansion power |
+| `DES-ICD-03` | `DES-ELM-01` | Onboard & External AFEs (`DES-ELM-02`) | 2× `JST` 4P (Onboard AFE) + 2× `JST` 4/5P (Ext AFE Module) | Uniform 24-bit Load-Cell AFE (`≥ HX711` `10 Hz` min · `≥ 100 Hz` target) | Identical capability across 2 onboard & 2 external channels; filtered excitation |
 | `DES-ICD-04` | `DES-ELM-01` | PCB Heater (`DES-ELM-03`) | Keyed `JST` 2P power + 2/3P sensor | Low-side MOSFET PWM + `≥ 150 °C` NTC/Active Thermistor | `12 V DC`, `≤ 30 W` (`2.5 A` max), **`Ambient–120 °C`** repetitive cycling |
 | `DES-ICD-05` | 3-Axis Limit Switches | `DES-ELM-01` | 3× Keyed `JST` 3-pin (Axis 1, 2, 3) | Digital NC (Normally Closed) w/ RC filter | 1 channel per axis; fail-safe open-wire halt (`≤ 50 ms`) |
 | `DES-ICD-06` | `12 V` PSU & E-Stop | Power Rail (`DES-ELM-01`) | **`XT30`** Inlet (+ Barrel Adapter) & NC E-Stop | Hardwired power relay interrupt | `12 V, 5 A` nominal input; E-Stop cuts motor & heater rails in `≤ 100 ms` |
@@ -933,7 +933,7 @@ flowchart LR
 ### 3) Combine the analyses and assessments into an overall evaluation to select a preferred system design solution.
 
 * **Draft Entry (CDR Design Evaluation Plan — Tasks c.1–c.3):**
-  * Perform `EasyEDA` DRC + ERC focusing on `XT30` `12 V` (`5 A` nom.) rail routing, `3× A4988` VMOT decoupling, `2.5 A` (`30 W`) heater MOSFET thermal copper pour, `HX711` analog separation, and hardware E-Stop fail-safe behavior.
+  * Perform `EasyEDA` DRC + ERC focusing on `XT30` `12 V` (`5 A` nom.) rail routing, `3× A4988` VMOT decoupling, `2.5 A` (`30 W`) heater MOSFET thermal copper pour, load-cell AFE analog ground separation, and hardware E-Stop fail-safe behavior.
   * Verify `Onshape` `400 × 400 × 400 mm` envelope clearances, `150 mm` (`≤ 10 mm/s`) linear travel & 3-axis limit switch mounts, and **`PEEK`/`PTFE`/`FR-4` thermal standoff isolation** ensuring 3D-printed `PLA`/`PETG` mounts stay below `T_g` and the load cell is isolated from the **`120 °C`** PCB heater.
   * Check `JLCPCB` DFM/PCBA BOM against the confirmed **`10,000 THB/set`** budget target.
   * Conduct FMEA covering `SC-05` (`100%` load-cell overload / 3-axis limits), `SC-06` (thermistor fault), and `SC-07` (host disconnect or power loss during `24-hour` `microSD`-logged fatigue run).
@@ -954,7 +954,7 @@ flowchart LR
 ### 3) Record key design decisions and the rationale.
 * **Draft Entry:**
   * `DES-DEC-01`: Use 3 Normally-Closed (NC) axis limit switches (`DES-ICD-05`) with `JST` connectors so a broken wire or unplugged harness triggers an immediate safe halt.
-  * `DES-DEC-02`: Selected **`ESP32-S3`** MCU (`WebSerial` + `WebBLE`), **`XT30`** `12 V` (`5 A` nom.) inlet, **dual `TTL` + `RS-485` `12 V` Dynamixel 2.0** transceivers + **`3× A4988` StepStick sockets**, **2× onboard `HX711` (`10/80 Hz`)** + **2× external `≥ 100 Hz`-capable module ports**, **`12 V` / `≤ 30 W` PCB heater** (**`Ambient (20–40 °C) to 120 °C`** with thermal-barrier standoffs), **onboard `microSD` slot** for `≤ 24-hour` autonomous repetitive tests, hand-crimpable **`JST`** connectors, and **`EasyEDA` + `Onshape` + `JLCPCB`** (`≤ 10,000 THB/set`).
+  * `DES-DEC-02`: Selected **`ESP32-S3`** MCU (`WebSerial` + `WebBLE`), **`XT30`** `12 V` (`5 A` nom.) inlet, **dual `TTL` + `RS-485` `12 V` Dynamixel 2.0** transceivers + **`3× A4988` StepStick sockets**, **2 onboard + 2 external load-cell amplifier channels of identical capability** (`≥ HX711`-equivalent `10 Hz` minimum baseline, `≥ 100 Hz` target), **`12 V` / `≤ 30 W` PCB heater** (**`Ambient (20–40 °C) to 120 °C`** with thermal-barrier standoffs), **onboard `microSD` slot** for `≤ 24-hour` autonomous repetitive tests, hand-crimpable **`JST`** connectors, and **`EasyEDA` + `Onshape` + `JLCPCB`** (`≤ 10,000 THB/set`).
 
 ### 4) Maintain traceability of the system design.
 * **Draft Entry:** End-to-end bi-directional traceability chain: `BMA-*` ↔ `STK-*` ↔ `STN-*` ↔ `STR-*` ↔ `SYS-*` ↔ `ARCH-ENT-*` ↔ `DES-ELM-*` / `DES-ICD-*`.
