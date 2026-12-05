@@ -1,7 +1,7 @@
 # Configurable Force Bench (CFB)
 
 **Organization:** BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC  
-**Current Revision:** `Rev 0.1` (`v0.1.0-draft`)
+**Current Revision:** `Rev 0.3` (`v0.3.0-pdr-candidate`)
 
 ## Systems Engineering Documentation Portal (Single Source of Truth)
 
@@ -10,10 +10,10 @@ This repository uses the **ISO/IEC/IEEE 15288:2023** master worksheet to automat
 | Artifact | Web View | A4 PDF | Source Markdown |
 | :--- | :--- | :--- | :--- |
 | **Documentation Portal** | [index.html](index.html) | — | — |
-| **01 — Business Requirements (BRS)** | [brs.html](brs.html) | [01-brs-rev0.1.pdf](pdf/01-brs-rev0.1.pdf) | [docs/BRS.md](docs/BRS.md) |
-| **02 — Stakeholder Requirements (StRS)** | [strs.html](strs.html) | [02-strs-rev0.1.pdf](pdf/02-strs-rev0.1.pdf) | [docs/StRS.md](docs/StRS.md) |
-| **03 — System Requirements (SyRS)** | [syrs.html](syrs.html) | [03-syrs-rev0.1.pdf](pdf/03-syrs-rev0.1.pdf) | [docs/SyRS.md](docs/SyRS.md) |
-| **04 — Traceability Matrix (RTM)** | [rtm.html](rtm.html) | [04-rtm-rev0.1.pdf](pdf/04-rtm-rev0.1.pdf) | [docs/RTM.md](docs/RTM.md) |
+| **01 — Business Requirements (BRS)** | [brs.html](brs.html) | [01-brs-rev0.3.pdf](pdf/01-brs-rev0.3.pdf) | [docs/BRS.md](docs/BRS.md) |
+| **02 — Stakeholder Requirements (StRS)** | [strs.html](strs.html) | [02-strs-rev0.3.pdf](pdf/02-strs-rev0.3.pdf) | [docs/StRS.md](docs/StRS.md) |
+| **03 — System Requirements (SyRS)** | [syrs.html](syrs.html) | [03-syrs-rev0.3.pdf](pdf/03-syrs-rev0.3.pdf) | [docs/SyRS.md](docs/SyRS.md) |
+| **04 — Traceability Matrix (RTM)** | [rtm.html](rtm.html) | [04-rtm-rev0.3.pdf](pdf/04-rtm-rev0.3.pdf) | [docs/RTM.md](docs/RTM.md) |
 
 ## Rebuilding Everything (One Command)
 

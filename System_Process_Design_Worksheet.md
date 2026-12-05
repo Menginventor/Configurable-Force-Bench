@@ -7,17 +7,19 @@
 | **Document ID** | `CFB-SE-WKS-001` |
 | **System of Interest (SoI)** | Configurable Force Bench (CFB) |
 | **Organization** | BRAIN Robotics Lab, School of Information Science and Technology (IST), VISTEC |
-| **Revision** | `Rev 0.1` (`v0.1.0-draft`) |
-| **Baseline Status** | Working Draft (Pre-Baseline) |
-| **Author(s)** | `[INFO NEEDED: Author name(s) and role(s)]` |
-| **Date** | 2026-12-03 |
+| **Revision** | `Rev 0.3` (`v0.3.0-pdr-candidate`) |
+| **Baseline Status** | PDR Baseline Candidate (All 27 Q&A Inputs Integrated) |
+| **Author(s)** | Dhamdhawach Horsuwan (PhD Student, Project Owner) |
+| **Date** | 2026-12-06 |
 | **Applicable Standards** | ISO/IEC/IEEE 15288:2023 (Clauses 6.4.1–6.4.5); ISO/IEC/IEEE 29148:2018 |
 
 ### Revision History
 
 | Revision | Date | Author(s) | Baseline / Status | Summary of Changes |
 | :--- | :--- | :--- | :--- | :--- |
-| `Rev 0.1` | 2026-12-03 | `[INFO NEEDED: Author]` | Working Draft | Initial ISO/IEC/IEEE 15288:2023 worksheet draft from System Introduction; established traceability scheme and `[INFO NEEDED]` placeholders; enabled linked BRS/StRS/SyRS generation. |
+| `Rev 0.1` | 2026-12-03 | Dhamdhawach Horsuwan | Working Draft | Initial ISO/IEC/IEEE 15288:2023 worksheet draft from System Introduction; established traceability scheme and `[INFO NEEDED]` placeholders; enabled linked BRS/StRS/SyRS generation. |
+| `Rev 0.2` | 2026-12-05 | Dhamdhawach Horsuwan | Pre-PDR Draft | Integrated Round 1 stakeholder & engineering answers (`Q-01`–`Q-21`): governance (`Prof. Poramate Manoonpong`), `10,000 THB/set` budget target, 1-wk PDR / 1-mo build schedule, portable `2060` frame (`≤ 400×400×400 mm`, `M3`/`M5`), `150 mm` (`1 mm/rev`) linear & `±180°` rotary specs, `12 V` dual `TTL`/`RS-485` Dynamixel 2.0 bus (with `STM32` `TLV` magnetic SUT), `≥ 100 Hz` flexible load-cell architecture (`2` internal + `2` external channels), `30 W` PCB heater, `ESP32-S3` + `JST` + `EasyEDA`/`Onshape`/`JLCPCB` stack, and multi-persona host software (Python API, Python GUI, Zero-Install Web UI). |
+| `Rev 0.3` | 2026-12-06 | Dhamdhawach Horsuwan | PDR Baseline Candidate | Integrated Round 2 clarifications (`Q-22`–`Q-27`) & thermal update: confirmed `10,000 THB/set` budget, `20–40 °C` ambient operating range, Pizza's (MSE PhD student) `Ambient–120 °C` (`≤ 30 W`, `12 V`) PCB heater stage, `XT30` `12 V` (`5 A` nom.) inlet, `≤ 10 mm/s` linear speed, `2×` onboard `HX711` (`10/80 Hz`) + `2×` external `≥ 100 Hz`-capable ports, `3× A4988` StepStick sockets + `3×` axis limit channels, `WebSerial` + `WebBLE` UI, and `≤ 24-hour` autonomous repetitive fatigue mode with onboard `microSD` logging. |
 
 ### Linked Generated Specifications (Single Source of Truth)
 
@@ -50,7 +52,7 @@ This worksheet acts as the **master generator source** via [`scripts/generate_sp
 Our laboratory frequently conducts force and displacement measurements across various research initiatives, including the characterization of compliant mechanisms. The platform supports several current users and scheduled applications:
 
 * **Sensor Calibration:** P'Harn (Postdoc), Meng (Master's student), and Gem (Intern) employ the bench to calibrate non-linear compliant force sensors using a 3-axis magnetic sensor.
-* **Adhesive Evaluation:** Pizza, a researcher at VISTEC's School of Materials Science and Engineering, uses the apparatus to test heat-activated adhesives.
+* **Adhesive Evaluation:** Pizza (PhD student at VISTEC's School of Materials Science and Engineering — MSE) uses the apparatus to test heat-activated adhesives up to `120 °C`.
 * **Upcoming Projects:** The system is planned for Aon’s 3-axis magnetic force sensor characterization and offers strong potential for soft robotics testing.
 
 The demonstrated reusability of this apparatus across various projects underscores its broad utility. While specific applications demand base-module modifications—such as P’Harn’s custom fixture for evaluating the 3-axis rotational stiffness of a double spiral mechanism—the core functional requirements remain consistent:
@@ -84,7 +86,7 @@ As an early-stage working prototype, the physical system currently relies on off
 *NOTE 1 This includes identified deficiencies or gaps in existing capabilities, systems, products, or services.*
 
 * **Draft Entry:**
-  * **Organizational Mission & Vision:** BRAIN Robotics Lab (IST, VISTEC) conducts experimental robotics research—including compliant mechanisms, soft robotics, and tactile/force sensing—and collaborates across VISTEC schools (e.g., School of Materials Science and Engineering). `[INFO NEEDED: Confirm official lab mission statement or grant/project strategic goals]`
+  * **Organizational Mission & Vision:** BRAIN Robotics Lab (IST, VISTEC), led by Prof. Poramate Manoonpong, conducts experimental robotics research—including compliant mechanisms, soft robotics, and tactile/force sensing—and collaborates across VISTEC schools (e.g., School of Materials Science and Engineering). While no formal standalone lab mission statement is defined specifically for support instrumentation, the Configurable Force Bench serves as shared, cross-project research infrastructure.
   * **Identified Capability Gaps:**
     1. Current force-displacement characterization relies on an ad-hoc prototype using loose jumper wires, breakout boards, and an external Dynamixel U2D2 (UTD2) adapter, causing intermittent failures, setup friction, and low repeatability across users.
     2. Multiple concurrent and upcoming research projects (sensor calibration, heat-activated adhesive testing, 3-axis magnetic sensor characterization, soft robotics) need reliable, shared, reconfigurable mechanical testing without buying separate single-purpose commercial machines.
@@ -94,22 +96,20 @@ As an early-stage working prototype, the physical system currently relies on off
 
 * **Draft Entry:**
   * **Approach:** Conduct an internal capability-gap review and SWOT/trade-space analysis based on active and planned VISTEC research use cases. Characterize life cycle concepts (acquisition, deployment, operation, support, retirement), enumerate candidate solution classes (commercial purchase, prototype hardening/redesign, external testing service, etc.), and evaluate them using a weighted multi-criteria decision matrix (cost, modularity, reliability, lead time, multi-user usability).
-  * **Governance / Approval:** `[INFO NEEDED: Who approves the business analysis and budget? e.g., Lab PI / Advisor]`
+  * **Governance / Approval:** Project owned and led by **Dhamdhawach Horsuwan** (PhD Student); business analysis, budget target, and milestone baselines reviewed and approved by BRAIN Robotics Lab PI **Prof. Poramate Manoonpong**.
 
 ### 3) Identify and plan for the necessary enabling systems or services needed to support business or mission analysis.
 *NOTE 3 This includes identification of requirements and interfaces for enabling systems. Enabling systems for business or mission analysis include the business systems and repositories of the Organization.*
 
 * **Draft Entry:**
-  * GitHub repository (`Configurable Force Bench`) for version-controlled engineering documents and decision records.
-  * Lab project tracking / budget records (`[INFO NEEDED: e.g., VISTEC procurement portal, lab Notion/Google Drive, vendor catalogs]`).
-  * Stakeholder interview/meeting channels (lab meetings, direct consultations with P'Harn, Meng, Gem, Pizza, Aon).
+  * GitHub repository (`Configurable-Force-Bench`) for version-controlled engineering documents, generated HTML/PDF specifications, and decision records.
+  * Local interactive Question Sheet & To-Do web tool (`scripts/question_server.py`) and direct stakeholder feedback consultations (P'Harn, Meng, Gem, Pizza, Aon, Lian) — no separate external project-management portal required.
 
 ### 4) Obtain or acquire access to the enabling systems or services to be used.
 *NOTE 4 The validation process is used to objectively confirm that the enabling system achieves its intended use for its enabling functions.*
 
 * **Draft Entry:**
-  * GitHub repository initialized and accessible to the project team.
-  * `[INFO NEEDED: Confirm access to lab budget/procurement records and stakeholder scheduling]`
+  * GitHub repository initialized and direct stakeholder feedback channels active across BRAIN Robotics Lab (IST) and MSE collaborators.
 
 ---
 
@@ -120,30 +120,30 @@ As an early-stage working prototype, the physical system currently relies on off
 *NOTE 6 The outputs of the analysis are considered as part of the portfolio management Decisions.*
 
 * **Draft Entry (SWOT Analysis):**
-  * **Strengths:** Existing working prototype validates the 2D linear + 1D rotational kinematic concept and single-axis load cell cost-saving strategy; aluminum extrusion frame and 3D-printed fixtures already prove mechanical modularity; strong in-house robotics/electronics expertise.
+  * **Strengths:** Existing working prototype validates the 2D linear + 1D rotational kinematic concept and single-axis load cell cost-saving strategy; `2060` aluminum extrusion frame and 3D-printed fixtures already prove mechanical modularity; strong in-house robotics/electronics expertise.
   * **Weaknesses:** Fragile wiring (loose jumpers and breakout boards), external UTD2/U2D2 dependency, lack of standardized documentation/UI for cross-disciplinary users, unverified thermal/electrical safety during unattended automated temperature cycling.
-  * **Opportunities:** Serve as a shared multi-school VISTEC characterization asset (IST + MSE); accelerate publications for 4+ ongoing/planned projects; potential open-source hardware publication or replication for other labs.
-  * **Threats:** Downtime delaying thesis/paper deadlines; component obsolescence or long procurement lead times; safety hazards (pinch points, thermal burns/fire from heated adhesive stage) if not engineered properly.
-  * **Trade-Space Drivers (Cost, Effectiveness, Safety, Usability):** `[INFO NEEDED: Target budget cap in THB/USD and target completion date/semester]`
+  * **Opportunities:** Serve as a compact, portable (`≤ 400 × 400 × 400 mm`), replicable multi-school VISTEC characterization asset (IST + MSE); accelerate publications for 4+ ongoing/planned projects at low unit cost (`~10,000 THB/set`).
+  * **Threats:** Downtime delaying thesis/paper deadlines; component lead times; mechanical/electrical overload hazards if limit interlocks and power connectors are not engineered properly.
+  * **Trade-Space Drivers (Cost, Effectiveness, Safety, Usability):** Confirmed incremental hardware/PCB/enclosure budget target of **`10,000 THB` per bench set**; rapid delivery milestones (**PDR: 1 week**, **CDR: +1 week**, **Working Bench: 1 month**, **4+ Project Adoption: within 6 months**).
 
 ### 2) Define the mission, business, or operational problem or opportunity to be addressed by a solution.
 *NOTE 7 This definition includes the context, any key parameters, and critical business success measures without regard to a specific solution, since the solution can be an operational change, a change to an existing product or service, or a new system.*
 
 * **Draft Entry (Solution-Agnostic Statement):**
-  * **`BMA-PROB-01` (Operational Problem):** Researchers across BRAIN Robotics Lab and collaborating VISTEC groups lack a reliable, safe, and easily reconfigurable benchtop capability for automated multi-axis (2D/3D) force-displacement and temperature-cycled characterization. Existing prototype hardware suffers from electrical unreliability, complex setup, and maintenance overhead that impede repeatable experimental data collection.
-  * **`BMA-OPP-01` (Strategic Opportunity):** Establish a cost-effective, modular, multi-user characterization capability that accommodates diverse specimen geometries and environmental conditions (including automated thermal cycling), reducing per-project test-rig engineering time and enabling higher-throughput experimental research.
+  * **`BMA-PROB-01` (Operational Problem):** Researchers across BRAIN Robotics Lab and collaborating VISTEC groups lack a reliable, safe, portable, and easily reconfigurable benchtop capability for automated multi-axis (2D/3D) force-displacement and long-duration (up to `24-hour`) temperature-cycled characterization. Existing prototype hardware suffers from electrical unreliability, complex setup, and maintenance overhead that impede repeatable experimental data collection.
+  * **`BMA-OPP-01` (Strategic Opportunity):** Establish a cost-effective, modular, multi-user characterization capability that accommodates diverse specimen geometries and environmental conditions (including `20–40 °C` ambient operation and autonomous `Ambient–120 °C` repetitive heat/cool-to-failure cycling), reducing per-project test-rig engineering time and enabling higher-throughput experimental research.
   * **Critical Business Success Measures:**
-    1. Reduction in experiment setup/troubleshooting time per user (`[INFO NEEDED: target metric, e.g., < 15 min fixture swap]`).
-    2. Hardware/electrical uptime during automated test runs (`[INFO NEEDED: e.g., > 99% run completion without connection drop]`).
-    3. Total acquisition/development cost significantly lower than commercial 3-axis testing systems (`[INFO NEEDED: budget target]`).
-    4. Adoption by at least 4 distinct research projects within `[INFO NEEDED: timeframe, e.g., 6 months]`.
+    1. Reduction in experiment setup and custom fixture swap time per user to **`≤ 15 min`**.
+    2. Continuous standalone reliability and non-volatile data retention across **up to `24-hour`** repetitive automated test runs (fault diagnosis/recovery **`≤ 30 min`**).
+    3. Total acquisition/development cost targeting **`≤ 10,000 THB per bench set`**—orders of magnitude below commercial multi-axis testing machines.
+    4. Adoption by **at least 4 distinct research projects within 6 months**.
 
 ### 3) Prioritise the potential problem or opportunity against other business needs.
 *NOTE 8 This task attempts to develop an understanding of the relative importance of addressing this new business need (the problem or opportunity) versus other business needs that are not part of the new solution. This is especially important when there is a limited amount of resources available.*
 
 * **Draft Entry:**
-  * **Priority Level:** High (foundational lab infrastructure supporting 4 active/upcoming researchers: P'Harn, Meng, Gem, Pizza, and Aon).
-  * **Comparison Against Competing Lab Needs:** `[INFO NEEDED: How does this rank against other lab equipment/research priorities in terms of funding and engineering hours?]`
+  * **Priority Level:** **Medium (Shared Research Support Tool)** — supports 5+ active/upcoming researchers (P'Harn, Meng, Gem, Pizza, Aon, Lian) across IST and MSE.
+  * **Comparison Against Competing Lab Needs:** Positioned as an enabling laboratory support tool rather than a primary core-research grant deliverable; therefore, engineering scope prioritizes lean cost (`~10,000 THB/set`), fast turnaround (`1 month` to working bench), and COTS/JLCPCB manufacturability without diverting excessive resources from primary robotics research.
 
 ---
 
@@ -155,14 +155,14 @@ As an early-stage working prototype, the physical system currently relies on off
 *NOTE 11 The operating environment can have vulnerabilities associated with specific security threats and safety hazards. These vulnerabilities are reviewed in association with the product under development. The system and human interfaces are an element of the system assurance context and related vulnerabilities are examined in the context of mission critical threads.*
 
 * **Draft Entry:**
-  * **Major Stakeholder Groups (Preliminary):** Lab PI / System Owner, Internal Researchers (P'Harn, Meng, Gem, Aon), External VISTEC Collaborators (Pizza / MSE), Developers/Maintainers, Lab Safety Officer.
+  * **Major Stakeholder Groups (Preliminary):** Lab PI / System Owner (Prof. Poramate Manoonpong), Internal Researchers (P'Harn, Meng, Gem, Aon, Lian), External VISTEC Collaborators (Pizza — PhD Student, MSE), Project Owner / Developer / Maintainer (Dhamdhawach Horsuwan), Lab Safety Officer.
   * **Preliminary Life Cycle Concepts:**
-    * *Acquisition Concept:* In-house engineering and assembly using COTS mechanical/actuator/sensor parts combined with outsourced PCB fabrication/assembly (`[INFO NEEDED: e.g., JLCPCB/PCBWay]`) and in-house 3D printing.
-    * *Deployment Concept:* Benchtop installation in BRAIN Robotics Lab; shared workstation PC or user-laptop USB connection; standard lab AC power.
-    * *Operational Concept (High-Level Modes):* Idle/Standby, Homing/Calibration, Manual Jog/Setup, Automated 2D/3D Force-Displacement Sweep, Automated Thermal-Cycled Adhesive Test, Fault/E-Stop.
-    * *Support Concept:* Maintained by designated lab engineer/student; spare fuses, load cells, and modular 3D-printed fixtures kept on hand; versioned CAD/ECAD/software in GitHub.
-    * *Retirement Concept:* Disassembly into reusable aluminum profiles, motors, and sensors; e-waste disposal of PCBs per VISTEC environmental/safety guidelines.
-  * **Preliminary Hazards & Vulnerabilities:** Mechanical pinch/crush hazards from motorized stages; thermal burn/fire hazard from heated adhesive stage; electrical short/overcurrent; data loss or corrupted calibration files during long runs.
+    * *Acquisition Concept:* In-house ECAD (`EasyEDA`) and MCAD (`Onshape`) design combined with outsourced PCB fabrication/assembly via **`JLCPCB`**, COTS mechanical/actuator/sensor parts, and in-house 3D printing.
+    * *Deployment Concept:* Portable **`≤ 400 × 400 × 400 mm`** benchtop unit operating in `20–40 °C` lab ambient conditions; powered via **`XT30` `12 V DC` (`5 A` nom.)** inlet; single USB-C / BLE browser connection to user laptop or lab PC.
+    * *Operational Concept (High-Level Modes):* Idle/Standby, Homing/Calibration, Manual Jog/Setup, Automated 2D/3D Force-Displacement Sweep, Autonomous Thermal-Cycled Adhesive Fatigue Test (`Ambient–120 °C`, `≤ 24 h`), Fault/E-Stop.
+    * *Support Concept:* Maintained by Dhamdhawach Horsuwan and lab contributors; hand-crimpable **`JST`** harnesses, socketed `A4988` stepper drivers, spare fuses, interchangeable load cells, and modular 3D-printed fixtures (`M3`/`M5`) kept on hand; versioned CAD/ECAD/software in GitHub.
+    * *Retirement Concept:* Disassembly into reusable `2060` aluminum profiles, motors, and sensors; e-waste disposal of PCBs per VISTEC environmental/safety guidelines.
+  * **Preliminary Hazards & Vulnerabilities:** Mechanical pinch/crush or load-cell overload hazards from motorized stages; **`120 °C` hot-surface contact burn, thermal runaway, or adjacent 3D-printed fixture softening** from the `30 W` PCB heater; electrical short/overcurrent; data loss during `24-hour` unattended runs.
 
 ### 2) Identify alternative solution classes that span the potential solution space.
 *NOTE 12 These classes can range from simple operational changes to various system developments or modifications. The solution space can include the identification of existing assets, systems, and software products suitable for reuse, and changes in services that can address the need for operational or functional modifications. This includes deducing what potential expected services will be needed. The solution space characterization often invokes the system architecture definition process for a user architecture viewpoint resulting in architecture views (e.g. capability views, programme views, operational views, and user or human views) as proposed by ISO/IEC/IEEE 42010.*
@@ -184,7 +184,7 @@ As an early-stage working prototype, the physical system currently relies on off
 *NOTE 15 Each alternative solution class is assessed against defined criteria that are established based on the organization's strategy. Feasibility of the solution class and its capability to meet the strategic needs and requirements are key decision criteria. The portfolio management process provides some criteria to be considered.*  
 *NOTE 16 The system analysis process is used to assess the value of each criterion for each alternative solution class. Structured affordability trade-offs are recommended. Including cost as a criterion aids affordability decisions. The assessment of alternatives can include modelling, simulation, analytical techniques, or expert judgement to understand the risks, feasibility, and value of the alternative solution classes.*
 
-* **Draft Entry (Trade-Off Matrix — `[INFO NEEDED: Confirm weights & refine scores]`):**
+* **Draft Entry (Trade-Off Matrix — `[INFO NEEDED: Finalize solution-class trade-off weights at PDR; provisional weights retained]`):**
 
 | Criterion | Weight | `BMA-SOL-01` (SOP Only) | `BMA-SOL-02` (COTS UTM) | `BMA-SOL-03` (Custom PCB + Modular Frame) | `BMA-SOL-04` (Clean-Sheet Industrial) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -227,7 +227,7 @@ As an early-stage working prototype, the physical system currently relies on off
 *NOTE 20 The configuration management process is used to establish and maintain configuration items and baselines. The business or mission analysis process identifies candidates for the baseline, and then provides the artefacts to configuration management.*
 
 * **Draft Entry:**
-  * Baseline Candidate Artefacts: (1) Problem/Opportunity Statement, (2) Preliminary Life Cycle Concepts, (3) Solution Class Trade-Off Matrix & Selection Record (`BMA-DEC-01`), stored under Git version control (`[INFO NEEDED: Define Git tag/baseline naming convention, e.g., v0.1-BMA-Baseline]`).
+  * Baseline Candidate Artefacts: (1) Problem/Opportunity Statement, (2) Preliminary Life Cycle Concepts, (3) Solution Class Trade-Off Matrix & Selection Record (`BMA-DEC-01`), stored under Git version control using semantic revision tags (`v0.2.0-draft`, `v0.3.0-pdr`, `v1.0.0-cdr`).
 
 ---
 
@@ -258,33 +258,32 @@ As an early-stage working prototype, the physical system currently relies on off
 | ID | Stakeholder / Class | Specific Representative(s) | Life Cycle Role(s) | Primary Interest |
 | :--- | :--- | :--- | :--- | :--- |
 | `STK-01` | Primary Users (Sensor Calibration) | P'Harn (Postdoc), Meng (MS), Gem (Intern) | Operator, End User | Accurate 2D/3D force & rotational stiffness calibration; custom fixture mounting |
-| `STK-02` | Collaborating User (Materials/Adhesives) | Pizza (VISTEC MSE) | Operator, End User | Automated repetitive measurements synchronized with programmable temperature control |
-| `STK-03` | Upcoming Users | Aon, Soft Robotics Researchers | Future End User | 3-axis magnetic force sensor & soft actuator characterization; easy onboarding |
-| `STK-04` | System Owner / Acquirer | BRAIN Robotics Lab PI (`[INFO NEEDED: Name]`) | Acquirer, Sponsor | Budget compliance, research output, lab asset longevity, safety |
-| `STK-05` | Developers & Maintainers | `[INFO NEEDED: Engineer/Student name(s)]` | Developer, Producer, Maintainer, Trainer | Clean PCB/CAD design, easy debugging, spare-parts availability, documentation |
+| `STK-02` | Collaborating User (Materials/Adhesives) | Pizza (PhD Student, VISTEC MSE) | Operator, End User | Autonomous `≤ 24h` repetitive adhesive measurements synchronized with `Ambient–120 °C` temperature control via zero-install Web UI |
+| `STK-03` | Upcoming & Additional Lab Users | Aon, Lian, Soft Robotics Researchers | End User | 3-axis magnetic force sensor (`TLV`/`STM32`) & soft actuator characterization; Python API (Aon) & Python GUI (Lian) |
+| `STK-04` | System Owner / Acquirer | Prof. Poramate Manoonpong (BRAIN Robotics Lab PI) | Acquirer, Sponsor | Budget compliance (`~10,000 THB/set`), research output, lab asset longevity, safety |
+| `STK-05` | Project Owner, Developer & Maintainer | Dhamdhawach Horsuwan (PhD Student) | Project Owner, Developer, Producer, Maintainer, Trainer | Clean `EasyEDA`/`Onshape` design, `JST` hand-crimp serviceability, fast 1-month build, documentation |
 | `STK-06` | Lab Safety & Facilities | VISTEC Lab Safety Officer / Admin | Regulator, Disposer | Electrical/thermal/mechanical safety compliance; e-waste disposal |
-| `STK-07` | External Suppliers | PCB fab house, Dynamixel/sensor vendors | Supplier | Standard manufacturable designs (DFM), COTS availability |
+| `STK-07` | External Suppliers | `JLCPCB` (PCB fab), Dynamixel & sensor vendors | Supplier | Standard manufacturable designs (DFM), COTS availability |
 
 ### 2) Define the stakeholder needs and requirements definition strategy.
 *NOTE 2 Some stakeholders have interests that oppose the system or oppose each other. When the stakeholder interests oppose each other, but do not oppose the system, this process is intended to gain consensus among the stakeholder classes to establish a common set of acceptable requirements. The intent or desires of those that oppose the system, or detractors of the system, are addressed through the risk management process, threat analyses of the system analysis process, or the system requirements for security, adaptability, or resilience. In this case, the stakeholder needs are not satisfied, but rather addressed in a manner to help ensure system assurance and integrity if actions from the detractors are encountered.*
 
 * **Draft Entry:**
-  * **Elicitation Methods:** Structured interviews with `STK-01`–`STK-04`, observation of existing prototype test runs, and review of past experimental failures (wiring disconnects, UTD2 setup issues, thermal drift).
-  * **Conflict Resolution:** Prioritize shared core capabilities (kinematics, force sensing, reliability) over single-user-only features; accommodate specialized needs (rotational stiffness fixture, heating module) via modular mechanical and electrical expansion interfaces.
-  * **Validation Approach:** Joint stakeholder review walkthrough of scenarios and requirements table prior to baseline sign-off.
+  * **Elicitation Methods:** Direct stakeholder consultations and structured Q&A with `STK-01`–`STK-05`, observation of existing prototype test runs, and review of past experimental friction (loose jumper disconnects, UTD2 setup overhead, software setup preferences).
+  * **Conflict Resolution:** Prioritize shared core capabilities (kinematics, flexible force sensing, electrical reliability) over single-user-only hardware; accommodate specialized needs (rotational stiffness fixture, `30 W` PCB heating module, Python API vs. Python GUI vs. zero-install Web UI) via modular hardware interfaces and a multi-tier software stack.
+  * **Validation Approach:** Joint stakeholder walkthrough of scenarios, requirements, and generated web/PDF specifications prior to PDR baseline sign-off.
 
 ### 3) Identify and plan for the necessary enabling systems or services needed to support stakeholder needs and requirements definition.
 *NOTE 3 This includes identification of requirements and interfaces for the enabling systems. Enabling systems for stakeholder needs and requirements definition include tools for facilitation and requirements Management.*
 
 * **Draft Entry:**
-  * Markdown/GitHub-based requirements repository (this worksheet + version control).
-  * `[INFO NEEDED: Any additional tools, e.g., Google Forms for user survey, spreadsheets for RTM]`
+  * Markdown/GitHub-based requirements repository (`System_Process_Design_Worksheet.md`), automated specification portal (`BRS`, `StRS`, `SyRS`, `RTM`), and local Question Sheet web server (`scripts/question_server.py`) for direct stakeholder feedback.
 
 ### 4) Obtain or acquire access to the enabling systems or services to be used.
 *NOTE 4 The validation process is used to objectively confirm that the enabling system achieves its intended use for its enabling functions.*
 
 * **Draft Entry:**
-  * Repository and documentation templates established; `[INFO NEEDED: Confirm stakeholder access to review drafts]`.
+  * Repository, web documentation portal, and direct stakeholder feedback workflow active and accessible to all participating lab members.
 
 ---
 
@@ -296,58 +295,58 @@ As an early-stage working prototype, the physical system currently relies on off
 *NOTE 6 Context of use is often captured using a context of use description (ISO/IEC 25063). Preliminary life cycle concepts and preferred alternative solution class(es) are developed by the business or mission analysis process.*
 
 * **Draft Entry:**
-  * The Configurable Force Bench (`BMA-SOL-03`) operates as a benchtop laboratory instrument in an indoor, climate-controlled university research laboratory (BRAIN Robotics Lab, VISTEC). Users mount a specimen or sensor under test (SUT) using either standard or 3D-printed fixtures onto the aluminum profile frame, connect the bench to a host computer via a single data interface (eliminating the external UTD2), execute manual or scripted multi-axis force/displacement/temperature profiles, and export time-synchronized data for offline analysis.
+  * The Configurable Force Bench (`BMA-SOL-03`) operates as a compact, portable (`≤ 400 × 400 × 400 mm`) benchtop laboratory instrument in an indoor, climate-controlled university research laboratory (BRAIN Robotics Lab, VISTEC). Users mount a specimen or sensor under test (SUT) using standard or 3D-printed fixtures (`M3`/`M5` fasteners) onto the `2060` aluminum profile frame, connect the bench to a host computer via USB-C (or browser Web UI, eliminating the external UTD2), execute manual or scripted multi-axis force/displacement/temperature profiles via Python API, Python GUI, or Web UI, and export time-synchronized data for offline analysis.
 
 ### 2) Define the context of use and a set of scenarios (or use cases) to identify all required capabilities that correspond to anticipated operational concepts and other life cycle concepts.
 *NOTE 7 Scenarios are used to analyse the operation of the system in its intended environment to identify additional needs or requirements that possibly have not been explicitly identified by any of the stakeholders, e.g. legal, regulatory, and social obligations. The context of use of the system is identified and analysed, including the activities that users perform to achieve system objectives, the relevant characteristics of the end users of the system (e.g. expected training, degree of fatigue), the physical environment (e.g. available light, temperature), and any equipment to be used (e.g. protective or communication equipment).*  
 *NOTE 8 These scenarios often motivate updates to the operational or other life cycle concepts. Abuse and failure scenarios highlight the need for additional functional requirements (or more specific derived requirements) to mitigate risks that are identified in the abuse or failure scenarios.*
 
 * **Draft Entry (Operational, Support, and Failure/Abuse Scenarios):**
-  * **SC-01 (Normal — 2D/3D Force Sensor Calibration):** Operator (`STK-01` / `STK-03`) mounts a 3-axis magnetic force sensor and probe fixture, homes the 2 linear stages and 1 rotational axis, runs an automated 3D grid indentation/loading script, and logs synchronized position, angle, reference load cell force, and SUT readings to CSV/file.
-  * **SC-02 (Normal — Rotational Stiffness Testing):** Operator (`STK-01`, P'Harn) swaps in a custom 3D-printed double-spiral fixture onto the aluminum profile base, runs controlled displacement/rotation sweeps, and records force-displacement curves.
-  * **SC-03 (Normal — Automated Thermal-Cycled Adhesive Evaluation):** Operator (`STK-02`, Pizza) attaches the heating module and adhesive sample, configures a programmable temperature profile + repetitive pull/shear measurement cycles, and runs the test automatically over an extended period (`[INFO NEEDED: typical test duration, e.g., 1–8 hours]`).
-  * **SC-04 (Support — Fixture Reconfiguration & Calibration):** Operator swaps load cell or 3D-printed fixture and performs zero/tare and known-weight calibration check.
-  * **SC-05 (Failure/Abuse — Over-Force / Collision):** Misconfigured script commands stage beyond mechanical limit or exceeds load cell rated capacity → system must detect limit switch / force threshold, immediately halt motion, and protect load cell and specimen.
-  * **SC-06 (Failure/Abuse — Thermal Runaway / Sensor Disconnect):** Thermocouple/thermistor detaches during adhesive heating → system must detect out-of-range temperature or open sensor, cut heater power immediately, and raise an alert.
-  * **SC-07 (Failure/Abuse — Host PC Disconnect / Power Loss):** USB cable unplugged or power lost mid-run → actuators stop safely, heater defaults OFF, and partial data logged up to failure is preserved.
+  * **SC-01 (Normal — 2D/3D Force Sensor Calibration):** Operator (`STK-01` / `STK-03`) mounts an `STM32`-based `TLV` 3-axis magnetic force sensor (connected via `Dynamixel 2.0` `TTL` or `RS-485`) and probe fixture, homes the 2 linear stages (`150 mm`, `≤ 10 mm/s`) and 1 rotational axis (`±180°`) via the 3 dedicated limit-switch channels, runs an automated 3D grid indentation/loading script, and logs synchronized position, angle, reference load cell force (`10–100 Hz`), and SUT readings to CSV/file.
+  * **SC-02 (Normal — Rotational Stiffness Testing):** Operator (`STK-01`, P'Harn) swaps in a custom 3D-printed double-spiral fixture (`≤ 15 min` swap using `M3`/`M5` mounts) onto the `2060` aluminum profile base, runs controlled displacement/rotation sweeps (via `12 V` Dynamixel or `A4988` StepStick stepper stage), and records force-displacement curves.
+  * **SC-03 (Normal — Autonomous 24-Hour Repetitive Thermal-Adhesive Fatigue Test):** Operator (`STK-02`, Pizza — PhD student, MSE) attaches the `≤ 30 W` PCB heating module and adhesive specimen, connects via the zero-install **WebSerial (USB-C) or WebBLE** browser UI, configures a repetitive heat-up (**`Ambient (20–40 °C) to 120 °C`**), cool-down, and pull/shear loading cycle **until adhesive failure (up to `24 hours` per sample)**, and starts autonomous execution on the `ESP32-S3` with continuous non-volatile cycle logging to onboard `microSD`/flash.
+  * **SC-04 (Support — Fixture Reconfiguration & Calibration):** Operator swaps an interchangeable single-axis load cell (onboard `HX711` or external module port) or 3D-printed fixture and performs software zero/tare and known-weight calibration check.
+  * **SC-05 (Failure/Abuse — Over-Force / Collision):** Misconfigured script commands stage beyond mechanical limit or reaches `100%` of the configured load cell rated capacity → system detects one of the 3 axis limit switches or force threshold, immediately halts motion, and protects load cell and specimen.
+  * **SC-06 (Failure/Abuse — Thermal Runaway / Sensor Disconnect):** Thermistor/active-thermistor detaches or exceeds the **`> 125–135 °C` over-temperature safety threshold** during `120 °C` adhesive heating → system detects out-of-range temperature or open sensor, cuts `30 W` PCB heater power immediately, illuminates fault/hot warning, and raises an alert.
+  * **SC-07 (Failure/Abuse — Host PC Disconnect / Power Loss During Long Run):** If a browser tab closes or USB/BLE disconnects mid-way through a `24-hour` autonomous repetitive test, `ESP32-S3` continues safe autonomous execution and logs to onboard `microSD`/flash; if `12 V` power is lost or interactive jog connection drops, actuators stop safely, heater defaults OFF, and all previously completed cycle logs remain preserved in non-volatile storage.
 
 ### 3) Characterize the operational environment and the intended users.
 
 * **Draft Entry:**
-  * **Physical Environment:** Indoor robotics lab benchtop; ambient temperature ~20–28 °C, relative humidity ~40–70% (non-condensing); standard lab power (`220–240 VAC, 50 Hz` in Thailand); potential EMI from nearby motors/power supplies; magnetic sensor testing requires minimizing stray ferromagnetic/EMI interference near the SUT (`[INFO NEEDED: confirm magnetic shielding/clearance needs for 3-axis magnetic sensors]`).
-  * **Intended Users:** Graduate students, postdocs, interns, and collaborating materials-science researchers. Technical skill varies from robotics/embedded experts (`STK-01`) to non-electrical materials researchers (`STK-02`). Fatigue/unattended operation applies during long thermal cycling runs.
+  * **Physical Environment:** Indoor/tropical university laboratory benchtop with an **ambient operating temperature range of `20–40 °C`** and relative humidity ~40–70% (non-condensing); lab mains (`220–240 VAC, 50 Hz`) stepped down externally to `12 V DC` (`5 A` nominal) via **`XT30`** inlet (with optional barrel-jack adapter). The `TLV` 3-axis magnetic sensor SUT communicates digitally via `STM32` over `Dynamixel 2.0` (`TTL`/`RS-485`) with no special external EMI/magnetic shielding clearance mandated beyond standard fixture separation.
+  * **Intended Users:** PhD/Master's students, postdocs, and interns across IST and MSE (including Pizza, PhD student in MSE). Workflow preferences span Python scripting (`STK-03` Aon), Python desktop GUI (`STK-03` Lian), and zero-install **WebSerial / WebBLE** browser UI with unattended `≤ 24-hour` repetitive test operation (`STK-02` Pizza).
 
 ### 4) Identify interactions between users and the system and the factors affecting the interactions.
 *NOTE 9 Usability requirements take into account human capabilities and skills limitations. Where possible, applicable standards, e.g. ISO 9241-210, and accepted professional practices are used to define: a) physical, mental, and learned capabilities; b) workplace, environment, and facilities, including other equipment in the context of use; c) normal, unusual, and emergency conditions; d) operator and user recruitment, training, and culture.*  
 *NOTE 10 If usability is important, usability requirements are planned, specified, and implemented through the life cycle processes. Further information on human-system issues can be found in ISO TS 18152 and information on usability in ISO/IEC TR 25060.*
 
 * **Draft Entry:**
-  * **Physical Interactions:** Mounting/unmounting 3D-printed fixtures (tool-accessible fasteners, clear mounting datum), plugging/unplugging keyed/locking sensor and heater cables (mistake-proofing / Poka-Yoke), pressing Emergency Stop (E-Stop) button, observing status LEDs (Power, Ready, Heating/Hot, Fault).
-  * **Software/Cognitive Interactions:** Single-cable PC connection, intuitive GUI or documented Python API for scripting custom trajectories/thermal profiles, clear live plots and error messages, minimal onboarding time (`[INFO NEEDED: preferred host software interface — Python library, GUI, ROS2, MATLAB?]`).
+  * **Physical Interactions:** Relocating the portable `≤ 400 × 400 × 400 mm` bench; mounting/unmounting 3D-printed fixtures (`M3`/`M5` fasteners, `≤ 15 min` swap); plugging `12 V` power into the polarized **`XT30`** inlet; plugging/unplugging keyed, hand-crimpable `JST` sensor, stepper/Dynamixel actuator, 3-axis limit-switch, and `30 W` (`120 °C`) heater cables; inserting/removing `microSD` card or syncing logs; pressing the physical Emergency Stop (E-Stop) button; observing status LEDs (Power, Ready, **Hot Surface `> 50 °C`**, Fault).
+  * **Software/Cognitive Interactions:** Multi-modal host access tailored to each researcher persona: (1) **Python API** for custom scripted experiments (Aon), (2) **Python Desktop GUI** for interactive bench operation and plotting (Lian), and (3) **Zero-Install Browser Web UI over WebSerial (USB-C) or WebBLE** supporting start/monitor/download of `≤ 24-hour` autonomous repetitive tests (Pizza).
 
 ### 5) Identify all interface boundaries across which the SoI interacts with external systems.
 *NOTE 11 Identifying the interactions between the SoI and the interfacing, enabling, and interoperating systems is helpful for identifying interface boundaries (also see 5.2.3).*
 
 * **Draft Entry (External Interface Boundaries):**
-  1. **Electrical Power Boundary:** Lab AC mains (`220 VAC, 50 Hz`) → external/internal DC PSU(s) supplying logic, motors, and heater.
-  2. **Host Computer Data Boundary:** Single USB (or Ethernet) interface between CFB Controller PCB and Host PC.
+  1. **Electrical Power Boundary:** `12 V DC` (`5 A` nominal) input via polarized **`XT30`** connector (with optional `XT30`-to-barrel-jack adapter) supplying logic, `12 V` Dynamixel/stepper actuators, and `≤ 30 W` PCB heater.
+  2. **Host Computer / Client Data Boundary:** Single USB-C cable (`USB-CDC` / `WebSerial`) and **`ESP32-S3` Bluetooth Low Energy (`WebBLE`)** wireless link between CFB Controller PCB and Host PC/browser.
   3. **Specimen / Sensor Under Test (SUT) Boundary:**
-     * *Mechanical:* Standardized mounting interface on aluminum frame / stage carriage for 3D-printed fixtures.
-     * *Electrical/Data (Optional):* Auxiliary I2C/SPI/ADC or sync-trigger port for reading/synchronizing external SUTs (e.g., 3-axis magnetic sensor). `[INFO NEEDED: Does the CFB PCB read the 3-axis magnetic sensor directly, or does the SUT connect separately to the host PC?]`
-  4. **Human-Machine Interface (HMI) Boundary:** Physical E-Stop, status indicators, and Host PC control software.
-  5. **Thermal / Environmental Boundary:** Heat dissipation to lab ambient air; localized thermal contact with adhesive test specimen.
+     * *Mechanical:* Standardized `M3` / `M5` mounting pattern on the `2060` aluminum extrusion frame and stage carriages.
+     * *Electrical/Data:* Onboard **dual `TTL` and `RS-485` Dynamixel 2.0 buses** directly interface with `STM32`-based `TLV` 3-axis magnetic sensor SUTs alongside actuators, supplemented by **2 external module expansion channels**.
+  4. **Human-Machine Interface (HMI) Boundary:** Physical E-Stop, status/hot-surface indicators, `microSD` non-volatile log media, and multi-persona Host Software (Python API, Python GUI, Zero-Install WebSerial/WebBLE UI).
+  5. **Thermal / Environmental Boundary:** **`20–40 °C` ambient operating range**; localized **`Ambient–120 °C` (`≤ 30 W`)** conductive heating and ambient cool-down cycles at Pizza's adhesive test stage over up to `24 hours` per sample.
 
 ### 6) Identify the constraints on a system solution.
 *NOTE 12 These result from: — instances or areas of stakeholder-defined solution; — implementation decisions made elsewhere in the system structure; — required use of defined enabling, legacy, or interfacing systems or system elements, resources and staff; or — stakeholder defined affordability objectives. Include those that are unavoidable consequences of existing agreements, management decisions, and technical decisions.*
 
 * **Draft Entry (Constraints):**
-  * `CON-01`: Must retain the modular aluminum extrusion frame and support 3D-printed custom fixtures.
-  * `CON-02`: Must support existing Dynamixel motors **without** requiring an external UTD2/U2D2 dongle (bus transceiver integrated onto dedicated PCB). `[INFO NEEDED: Specify exact Dynamixel model(s) and protocol — TTL vs. RS-485, Protocol 1.0 vs. 2.0, voltage 12V vs. 24V]`
-  * `CON-03`: Must use cost-effective single-axis load cell(s) rather than expensive commercial 6-axis F/T sensors. `[INFO NEEDED: Specify load cell capacity/model(s) currently used]`
-  * `CON-04`: Must replace loose jumper wires and off-the-shelf breakout boards with dedicated custom PCB(s) and reliable connectors.
-  * `CON-05`: Budget constraint: `[INFO NEEDED: Maximum total BOM + PCB fabrication budget]`.
-  * `CON-06`: Schedule constraint: `[INFO NEEDED: Target delivery date / milestone dates]`.
-  * `CON-07`: Benchtop footprint constraint: `[INFO NEEDED: Maximum bench dimensions / weight]`.
+  * `CON-01`: Must retain a modular **`2060` aluminum extrusion** frame and support 3D-printed custom fixtures using **`M3` and `M5`** fasteners.
+  * `CON-02`: Must support **both `12 V` Dynamixel** actuators (**`Half-Duplex TTL` and `RS-485`**, eliminating external UTD2) **and `3-channel` stepper motors** (**`3× A4988`-compatible StepStick sockets**) plus **`3` dedicated limit-switch channels (1 per axis)** on the custom PCB.
+  * `CON-03`: Must use interchangeable single-axis load cells via **2 onboard load-cell amplifiers (`HX711` `10/80 Hz` baseline)** plus **2 external module channels** (`≥ 100 Hz` capable) rather than expensive commercial 6-axis F/T sensors.
+  * `CON-04`: Must replace loose jumper wires and off-the-shelf breakout boards with dedicated custom PCB(s) (`EasyEDA` / `JLCPCB`), **`XT30`** `12 V` power inlet, and hand-crimpable **`JST`** signal/motor connectors.
+  * `CON-05`: Budget constraint: Confirmed target **`≤ 10,000 THB per bench set`** for custom PCB fabrication, electronics, connectors, and enclosure.
+  * `CON-06`: Schedule constraint: **PDR in 1 week**, **CDR in +1 week (Week 2)**, **working bench in 1 month**, and **adoption across 4+ projects within 6 months**.
+  * `CON-07`: Portability & footprint constraint: Maximum overall dimensions **`≤ 400 × 400 × 400 mm` (`40 × 40 × 40 cm` cube)** optimized for benchtop portability.
 
 ---
 
@@ -391,16 +390,16 @@ As an early-stage working prototype, the physical system currently relies on off
 
 | Req ID | Category | Stakeholder Requirement ("The system shall...") | Rationale / Critical Quality | Traces To |
 | :--- | :--- | :--- | :--- | :--- |
-| `STR-01` | Operational / Kinematic | The system shall provide programmable 2-axis linear translation and 1-axis rotational positioning to enable 2D and 3D force-displacement characterization. | Core measurement kinematics | `STN-01` |
-| `STR-02` | Force Measurement | The system shall measure applied force using an interchangeable single-axis load cell within `[INFO NEEDED: force range, e.g., 0–50 N]` and accuracy `[INFO NEEDED: e.g., ±0.5% FS]`. | Cost-effective sensing | `STN-02`, `CON-03` |
-| `STR-03` | Thermal Cycling | The system shall support a modular, programmable temperature-controlled stage synchronized with automated repetitive force-displacement cycles over `[INFO NEEDED: temp range, e.g., Ambient–150 °C]` with stability `[INFO NEEDED: ±X °C]`. | Adhesive testing | `STN-05`, `SC-03` |
-| `STR-04` | Modularity | The system shall preserve an aluminum-profile structural frame with standardized mounting interfaces allowing users to swap 3D-printed custom fixtures in under `[INFO NEEDED: e.g., 15 minutes]`. | Multi-project adaptability | `STN-04`, `CON-01` |
-| `STR-05` | Reliability & Integration | The system shall integrate motor communication (eliminating external UTD2), sensor acquisition, and control electronics onto dedicated PCB(s) using secure, keyed connectors. | Eliminates prototype fragility | `STN-03`, `CON-02`, `CON-04` |
-| `STR-06` | Safety (Mechanical) | The system shall prevent stage over-travel and load-cell overload through hardware/software limits and provide a readily accessible physical Emergency Stop that immediately removes actuator power. | Critical Quality: Safety | `STN-06`, `SC-05` |
-| `STR-07` | Safety (Thermal/Electrical) | The system shall automatically de-energize the heating element upon over-temperature, temperature-sensor fault, or controller disconnect, and provide overcurrent protection on all power rails. | Critical Quality: Safety/Health | `STN-06`, `SC-06`, `SC-07` |
-| `STR-08` | Usability & Data | The system shall provide a single-cable host interface, intuitive experiment configuration/scripting, and time-synchronized export of position, angle, force, temperature, and optional SUT data. | Critical Quality: Usability | `STN-07`, `SC-01`–`SC-03` |
-| `STR-09` | Maintainability | The system shall be accompanied by complete assembly instructions, schematics, wiring diagrams, calibration SOP, and source code under version control. | Critical Quality: Supportability | `STN-08` |
-| `STR-10` | Affordability | The total incremental cost for PCB fabrication, electronics, and enclosure upgrades shall not exceed `[INFO NEEDED: budget limit]`. | Stakeholder constraint | `STK-04`, `CON-05` |
+| `STR-01` | Operational / Kinematic | The system shall provide programmable 2-axis linear translation (`150 mm` per axis, `≤ 10 mm/s`) and 1-axis rotational positioning (`±180°`) supporting `12 V` Dynamixel and `3-axis` stepper actuation with 3 dedicated limit-switch channels. | Core measurement kinematics | `STN-01`, `CON-02` |
+| `STR-02` | Force Measurement | The system shall measure applied force using interchangeable, user-calibrated single-axis load cells across **2 onboard load-cell amplifiers (`HX711` `10/80 Hz` baseline)** and **2 external module ports (`≥ 100 Hz` capable)**. | Cost-effective, expandable sensing | `STN-02`, `CON-03` |
+| `STR-03` | Thermal & Fatigue Cycling | The system shall support a modular **`Ambient (20–40 °C) to 120 °C`** (`≤ 30 W` PCB heater + high-temperature thermistor) stage synchronized with autonomous repetitive heat/cool/force-displacement cycles **up to `24 hours` per sample until adhesive failure**. | Adhesive fatigue testing (Pizza, MSE) | `STN-05`, `SC-03` |
+| `STR-04` | Modularity & Portability | The system shall preserve a portable `2060` aluminum-profile structural frame (`≤ 400 × 400 × 400 mm`) with standardized `M3`/`M5` mounting interfaces allowing users to swap 3D-printed custom fixtures in `≤ 15 minutes`. | Multi-project adaptability | `STN-04`, `CON-01`, `CON-07` |
+| `STR-05` | Reliability & Integration | The system shall integrate `12 V` (`XT30`) power, dual `TTL`/`RS-485` Dynamixel 2.0, `3×` StepStick (`A4988`) sockets, `2×` onboard load-cell AFEs, and `ESP32-S3` control electronics onto dedicated PCB(s) with hand-crimpable `JST` connectors. | Eliminates prototype fragility | `STN-03`, `CON-02`, `CON-04` |
+| `STR-06` | Safety (Mechanical) | The system shall prevent stage over-travel (via 3 axis limit switches) and load-cell overload (`100%` of configured rated capacity) and provide a physical Emergency Stop that immediately removes actuator power. | Critical Quality: Safety | `STN-06`, `SC-05` |
+| `STR-07` | Safety (Thermal/Electrical) | The system shall automatically de-energize the `30 W` (`120 °C`) PCB heating element upon over-temperature (`> 125–135 °C` safety cutoff), sensor fault, or power fault, provide hot-surface warning (`> 50 °C`), and protect all power rails against overcurrent. | Critical Quality: Safety/Health | `STN-06`, `SC-06`, `SC-07` |
+| `STR-08` | Usability & Data Persistence | The system shall provide Python API (Aon), Python Desktop GUI (Lian), and zero-install **WebSerial / WebBLE** Web UI (Pizza), plus onboard non-volatile logging (`microSD`/flash) ensuring zero data loss across `≤ 24-hour` repetitive runs. | Critical Quality: Usability & Reliability | `STN-07`, `SC-01`–`SC-03`, `SC-07` |
+| `STR-09` | Maintainability | The system shall be accompanied by complete assembly instructions, `EasyEDA` schematics, `Onshape` CAD templates, `JST`/`XT30` wiring diagrams, calibration SOP, and source code under version control, enabling fault recovery in `≤ 30 minutes`. | Critical Quality: Supportability | `STN-08` |
+| `STR-10` | Affordability | The total incremental cost per bench set for PCB fabrication (`JLCPCB`), electronics, connectors, and enclosure upgrades shall not exceed **`10,000 THB`**. | Stakeholder constraint | `STK-04`, `CON-05` |
 
 ---
 
@@ -410,9 +409,9 @@ As an early-stage working prototype, the physical system currently relies on off
 *NOTE 26–27: Check ISO/IEC/IEEE 29148 individual characteristics (necessary, implementation-independent, unambiguous, complete, singular, achievable, verifiable, conforming) and set characteristics (complete, consistent, feasible/affordable, bounded).*
 
 * **Draft Entry (Quality Audit):**
-  * *Completeness / Ambiguity Check:* `STR-02`, `STR-03`, `STR-04`, and `STR-10` currently contain `[INFO NEEDED]` placeholders; these must be quantified before baselining to satisfy *unambiguous* and *verifiable* criteria.
-  * *Implementation Independence:* `STR-05` references dedicated PCBs and elimination of UTD2 as explicit stakeholder-imposed constraints (`CON-02`, `CON-04`); this is acceptable under ISO 15288 when traced to documented constraints.
-  * *Consistency Check:* Verify that the thermal stage (`STR-03`) does not violate the thermal limits of adjacent 3D-printed PLA/PETG fixtures (`STR-04`) or load cell temperature drift (`STR-02`) — requires thermal isolation design.
+  * *Completeness / Ambiguity Check:* All 10 stakeholder requirements (`STR-01`–`STR-10`) are fully quantified and bounded in `Rev 0.3` (`20–40 °C` ambient operating range, `150 mm` / `≤ 10 mm/s` / `±180°` kinematics, `3×` limit switches, `2` onboard `HX711` + `2` external `≥ 100 Hz`-capable channels, `Ambient–120 °C` `30 W` heater up to `24 h` per sample, `≤ 15 min` fixture swap, `≤ 30 min` fault recovery, `10,000 THB/set` budget).
+  * *Implementation Independence:* `STR-05`, `STR-08`, and `STR-09` capture explicit stakeholder-imposed platform constraints (`ESP32-S3`, `TTL`/`RS-485` + `A4988` sockets, `XT30`/`JST`, `WebSerial`/`WebBLE`) traced to `CON-02`–`CON-04`.
+  * *Thermal & Mechanical Consistency Check:* Because Pizza's PCB heater reaches **`120 °C`** (`STR-03`), standard 3D-printed **`PLA` (`T_g ≈ 60 °C`) and `PETG` (`T_g ≈ 80 °C`)** fixtures (`STR-04`) would soften if directly contacting the heater, and heat conduction would cause load-cell zero-drift (`STR-02`). **Mandatory Design Allocation:** `DES-ELM-03` must use high-temperature thermal-insulating standoffs (`PEEK`, `PTFE`, `FR-4` fiberglass, ceramic, or mica) between the `120 °C` PCB heater and any 3D-printed mounts or load cells, plus a `≥ 150 °C`-rated temperature sensor.
 
 ### 2) Define critical performance measures and quality characteristics that enable the assessment of technical achievement.
 *NOTE 28: Measures of Effectiveness (MOEs) and Measures of Suitability (MOSs); ISO/IEC/IEEE 15939, INCOSE-TP-2003-020-01, ISO/IEC 25000.*
@@ -421,23 +420,22 @@ As an early-stage working prototype, the physical system currently relies on off
 
 | Measure ID | Type | Metric | Target Value | Linked Req |
 | :--- | :---: | :--- | :--- | :--- |
-| `MOE-01` | MOE | Multi-axis force calibration repeatability (CV or RMSE across repeated runs) | `[INFO NEEDED: e.g., < 1% FS]` | `STR-01`, `STR-02` |
-| `MOE-02` | MOE | Automated thermal-cycled test completion rate (unattended runs without fault) | `[INFO NEEDED: e.g., ≥ 99% over N cycles]` | `STR-03`, `STR-05` |
-| `MOS-01` | MOS | Mean time to reconfigure fixture & start new test | `[INFO NEEDED: e.g., ≤ 15 min]` | `STR-04`, `STR-08` |
-| `MOS-02` | MOS | Mean time to diagnose/recover from a hardware/sensor fault | `[INFO NEEDED: e.g., ≤ 30 min]` | `STR-09` |
-| `MOS-03` | MOS | Safety trip response (E-Stop / over-temp / over-force) | 100% pass on all fault injection tests | `STR-06`, `STR-07` |
+| `MOE-01` | MOE | Multi-axis force calibration repeatability (RMSE across repeated runs) | Sensor-dependent (calibrated to installed load cell & SUT) | `STR-01`, `STR-02` |
+| `MOE-02` | MOE | Autonomous `Ambient–120 °C` repetitive adhesive test completion & data retention (`≤ 24 h`/sample) | `100%` cycle-log retention over `≤ 24 h` continuous heat/cool-to-failure runs | `STR-03`, `STR-05`, `STR-08` |
+| `MOS-01` | MOS | Mean time to reconfigure 3D-printed fixture & start new test | `≤ 15 min` | `STR-04`, `STR-08` |
+| `MOS-02` | MOS | Mean time to diagnose/recover from a hardware/sensor/connector fault | `≤ 30 min` | `STR-09` |
+| `MOS-03` | MOS | Safety trip response (E-Stop / `> 125–135 °C` over-temp / `100%` load-cell overload / 3-axis limits) | 100% pass on all fault injection tests | `STR-06`, `STR-07` |
 
 ### 3) Feed back the analysed requirements to applicable stakeholders to validate that their needs and expectations have been adequately captured and expressed.
 
 * **Draft Entry:**
-  * `[INFO NEEDED: Schedule review meeting with P'Harn, Meng, Gem, Pizza, Aon, and Lab PI to confirm quantitative targets in STR-01 through STR-10]`
+  * Rounds 1 & 2 stakeholder and engineering inputs (`Q-01`–`Q-27`) completed (`2026-12-06`); `[INFO NEEDED: Conduct PDR walkthrough with Prof. Poramate, P'Harn, Pizza, Aon, and Lian to baseline StRS Rev 0.3]`.
 
 ### 4) Resolve stakeholder requirements issues.
 *NOTE 29: Resolve requirements violating individual or set characteristics.*
 
 * **Draft Entry:**
-  * Open Issue #1: Quantify force range/resolution, stage travel/resolution, temperature range, and budget (`STR-02`, `STR-03`, `STR-10`).
-  * Open Issue #2: Clarify whether 3-axis magnetic sensor (`STK-01`/`STK-03`) data acquisition is integrated into the CFB PCB or synced via trigger/PC software (`STR-08`).
+  * *All Technical Issues Resolved (`Rev 0.3`):* Clarified `20–40 °C` ambient operating range vs. `Ambient–120 °C` (`≤ 30 W`) PCB heater for Pizza (MSE PhD student), `2` onboard `HX711` load-cell amplifiers + `2` external module ports (`Q-22`), `3× A4988` StepStick sockets + `3×` axis limit channels (`Q-22`), `≤ 10 mm/s` linear speed (`Q-23`), `XT30` `12 V` (`5 A` nom.) inlet (`Q-24`), `WebSerial` + `WebBLE` + `≤ 24 h` autonomous `microSD` logging (`Q-26`), and `10,000 THB` budget (`Q-27`).
 
 ---
 
@@ -446,7 +444,7 @@ As an early-stage working prototype, the physical system currently relies on off
 ### 1) Obtain explicit agreement on the stakeholder requirements.
 *NOTE 30: Confirm requirements meet needs, are comprehensible, and conflict resolution preserved intent.*
 
-* **Draft Entry:** `[INFO NEEDED: Sign-off table — Stakeholder Name, Role, Date, Status (Pending/Approved)]`
+* **Draft Entry:** `[INFO NEEDED: PDR Sign-off — Dhamdhawach Horsuwan (Project Owner) & Prof. Poramate Manoonpong (Lab PI)]`
 
 ### 2) Record key stakeholder requirements decisions and the rationale.
 *NOTE 31: Rationale includes major alternatives and enablers.*
@@ -486,14 +484,14 @@ As an early-stage working prototype, the physical system currently relies on off
 *NOTE 1–2: Mechanical, electrical, mass, thermal, data, and procedural flows at the SoI boundary; evaluation of alternative boundaries.*
 
 * **Draft Entry (SoI Boundary Definition):**
-  * **Inside SoI (Configurable Force Bench):** Mechanical frame (aluminum profiles), 2-axis linear stages + 1-axis rotational stage (actuators + limit switches), single-axis load cell assembly, modular heating/temperature stage, custom integrated Controller/Power/AFE PCB(s), enclosure, E-Stop, internal harnesses, firmware, and host control/logging software package.
-  * **Outside SoI (External Entities):** Lab AC wall outlet, Host PC hardware/OS, Specimen / Sensor Under Test (SUT), user-specific 3D-printed custom fixtures (interface defined by SoI), human operator.
+  * **Inside SoI (Configurable Force Bench):** Portable `2060` aluminum extrusion frame (`≤ 400 × 400 × 400 mm`), 2-axis linear leadscrew stages (`150 mm`, `1 mm/rev`, `≤ 10 mm/s`) + 1-axis rotational stage (`±180°`) + 3 axis limit switches, interchangeable single-axis load cell assembly (`2×` onboard `HX711` + `2×` external module ports), modular **`Ambient–120 °C` (`≤ 30 W`)** PCB heating stage with thermal standoffs, custom `ESP32-S3` Controller PCB (`XT30` `12 V` inlet, dual `TTL`/`RS-485`, `3× A4988` StepStick sockets, onboard `microSD` logger), enclosure, E-Stop, `JST` harnesses, firmware, and multi-persona host suite (Python API, Python GUI, Zero-Install WebSerial/WebBLE UI).
+  * **Outside SoI (External Entities):** External `12 V DC` (`5 A` nominal) adapter / SMPSU (connected to `220 VAC 50 Hz` mains), Host PC / browser client, Specimen / Sensor Under Test (e.g., `STM32`-based `TLV` 3-axis magnetic sensor), user-specific 3D-printed custom fixtures (`M3`/`M5` interface defined by SoI), human operator (`20–40 °C` ambient lab environment).
   * **Boundary Flows:**
-    * *Electrical:* `220 VAC 50 Hz` input (or regulated DC brick input `[INFO NEEDED: internal vs external PSU]`).
-    * *Data:* USB (or Ethernet) bidirectional command/telemetry stream with Host PC; optional digital sync/I2C/SPI port to SUT.
-    * *Mechanical:* Standardized bolted mounting pattern on stage carriage and baseplate; reaction forces absorbed by frame.
-    * *Thermal:* Controlled conductive/convective heat transfer at adhesive test surface; passive/active heat dissipation to lab ambient.
-    * *Procedural:* Homing, tare/calibration, test profile execution, fault reset.
+    * *Electrical:* Regulated `12 V DC` (`5 A` nominal) input via polarized **`XT30`** power connector (with optional `XT30`-to-DC-barrel-jack adapter cable).
+    * *Data:* USB-C (`USB-CDC` / `WebSerial`) and **`ESP32-S3` BLE (`WebBLE`)** command/telemetry/log-download link with Host PC/browser; native `12 V` `TTL` and `RS-485` `Dynamixel 2.0` bus interfacing with external `STM32`-based SUTs (`TLV` sensor); 2 external module expansion ports; removable `microSD` CSV log media.
+    * *Mechanical:* Standardized `M3` and `M5` bolted mounting pattern on `2060` frame and stage carriages within a `400 × 400 × 400 mm` envelope; reaction forces absorbed by frame.
+    * *Thermal:* `20–40 °C` ambient operating environment; controlled **`Ambient–120 °C` (`≤ 30 W`)** conductive heat-up and passive ambient cool-down cycles at Pizza's PCB heater stage over up to `24 hours` per sample.
+    * *Procedural:* Homing (3 axis limits), tare/calibration, manual/scripted sweep or `≤ 24 h` autonomous repetitive run, fault reset (`≤ 30 min` fault recovery).
 
 ### 2) Define the system requirements definition strategy.
 *NOTE 3: Approach to identify, define, and manage system requirements through the life cycle.*
@@ -520,20 +518,20 @@ As an early-stage working prototype, the physical system currently relies on off
 *NOTE 6–9: How well, under what conditions/states/modes (Idle, Homing, Ready, Manual, Auto-2D/3D, Auto-Thermal, Fault/E-Stop), enabling functions, and evaluation of alternatives.*
 
 * **Draft Entry (Core System Functions & Modes):**
-  * **F1 — Multi-Axis Motion Control:** Home, jog, and execute coordinated 2-axis linear (`X`, `Z` or `X`, `Y`) and 1-axis rotational (`θ`) trajectories in Manual and Automated modes.
-  * **F2 — Force Acquisition & Conditioning:** Excite, amplify, digitize, filter, tare, and calibrate single-axis load cell output.
-  * **F3 — Thermal Control (Modular):** Measure stage temperature and regulate heater power via closed-loop control to follow programmable setpoints/ramps/soaks.
-  * **F4 — Time-Synchronized Logging & Host Comms:** Stream/log timestamped position, angle, force, temperature, and optional SUT sync signals over a single host link.
-  * **F5 — Safety Monitoring & Interlock:** Continuously monitor E-Stop, travel limit switches, force overload threshold, over-temperature, and watchdog heartbeat; transition to Safe/Fault state immediately upon violation.
-  * **F6 — Diagnostics & Calibration (Enabling Function):** Report subsystem health, bus status, and allow zeroing/scale-factor calibration.
+  * **F1 — Multi-Axis Motion Control:** Home (via 3 dedicated limit-switch channels), jog, and execute coordinated 2-axis linear (`150 mm`, `≤ 10 mm/s`) and 1-axis rotational (`±180°`) trajectories across `12 V` Dynamixel (`TTL`/`RS-485`) or `3-ch` stepper (`A4988` StepStick) actuators.
+  * **F2 — Force Acquisition & Conditioning:** Excite, amplify, digitize, tare, and scale interchangeable single-axis load cells across 2 onboard `HX711` (`10/80 Hz`) channels and 2 external `≥ 100 Hz`-capable module ports, including adhesive pull-off/failure detection.
+  * **F3 — Thermal & Repetitive Fatigue Control (Modular):** Regulate Pizza's `≤ 30 W` PCB heater from **ambient (`20–40 °C`) up to `120 °C`** and execute autonomous multi-hour (`≤ 24 h`) heat-up / cool-down / mechanical loading cycles until specimen failure.
+  * **F4 — Non-Volatile Logging & Multi-Modal Comms:** Stream live telemetry over USB-C (`USB-CDC` / `WebSerial`) and BLE (`WebBLE`), while logging timestamped cycle data to onboard `microSD`/flash so `24-hour` runs survive host disconnects.
+  * **F5 — Safety Monitoring & Interlock:** Continuously monitor hardware E-Stop, 3 axis travel limit switches, `100%` load-cell overload threshold, `> 125–135 °C` over-temperature/open thermistor, and watchdog; transition to Safe/Fault state immediately upon violation.
+  * **F6 — Diagnostics & Calibration (Enabling Function):** Report subsystem health, bus/storage status, and allow zeroing/scale-factor calibration.
 
 ### 2) Define necessary implementation constraints.
 *NOTE 10: Allocation from higher levels, stakeholder requirements, or solution limitations.*
 
 * **Draft Entry:**
-  * `SYS-CONST-01`: Actuator communication bus shall natively interface with Dynamixel servos (`[INFO NEEDED: TTL 5V half-duplex or RS-485, baud rate]`) on the custom PCB without external UTD2 hardware.
-  * `SYS-CONST-02`: Structural frame shall use standard aluminum extrusion (`[INFO NEEDED: profile size, e.g., 2020 or 3030]`) with documented mounting hole spacing for 3D-printed fixtures.
-  * `SYS-CONST-03`: Load cell interface shall support standard 4-wire/6-wire Wheatstone bridge single-axis load cells.
+  * `SYS-CONST-01`: Custom PCB shall natively integrate `12 V` Dynamixel Protocol 2.0/1.0 (**both `Half-Duplex TTL` and `RS-485`** without external UTD2), **`3×` StepStick (`A4988`-compatible) stepper driver sockets**, and **`3` dedicated limit-switch input channels** (1 per axis).
+  * `SYS-CONST-02`: Structural frame shall use **`2060` aluminum extrusion** within a portable **`≤ 400 × 400 × 400 mm`** cube footprint, with documented **`M3` and `M5`** mounting interfaces for 3D-printed custom fixtures.
+  * `SYS-CONST-03`: Load cell conditioning architecture shall provide **2 onboard `HX711` load-cell amplifiers** (`10 Hz` baseline / `80 Hz` fast mode) plus **2 external module ports** supporting higher-speed (`≥ 100 Hz`) AFE modules or auxiliary sensors.
 
 ### 3) Identify system requirements that relate to risks, criticality of the system, or critical quality characteristics.
 *NOTE 11: Safety (IEC 61508, ISO 14001), security, external quality factors (ISO/IEC 25030), human-factors/ergonomics (ISO 9241-210).*
@@ -545,24 +543,24 @@ As an early-stage working prototype, the physical system currently relies on off
 
 | Sys Req ID | Category | System Requirement ("The system shall...") | Verif. | Traces To |
 | :--- | :--- | :--- | :---: | :--- |
-| `SYS-FUNC-01` | Functional | The system shall perform automated homing of both linear axes and the rotational axis upon user command using hardware limit/home sensors. | D | `STR-01` |
-| `SYS-FUNC-02` | Functional | The system shall execute scripted multi-axis trajectories (position/velocity waypoints) synchronized with force and temperature acquisition. | D, T | `STR-01`, `STR-03`, `STR-08` |
-| `SYS-FUNC-03` | Functional | The system shall provide software tare (zero-offset) and linear calibration scaling for interchangeable single-axis load cells. | D, T | `STR-02` |
-| `SYS-FUNC-04` | Functional | When the thermal module is attached, the system shall execute closed-loop temperature control following programmable ramp, soak, and cool-down profiles. | T | `STR-03` |
-| `SYS-PERF-01` | Performance | The linear translation stages shall provide a travel range of `[INFO NEEDED: e.g., ≥ 100 mm]`, positioning repeatability of `[INFO NEEDED: e.g., ±0.05 mm]`, and speed range `[INFO NEEDED: mm/s]`. | T | `STR-01` |
-| `SYS-PERF-02` | Performance | The rotational stage shall provide an angular range of `[INFO NEEDED: e.g., 0–360° or ±180°]` and angular repeatability of `[INFO NEEDED: e.g., ±0.2°]`. | T | `STR-01` |
-| `SYS-PERF-03` | Performance | The force measurement subsystem shall sample at `≥ [INFO NEEDED: e.g., 80 Hz or 500 Hz]` with effective resolution `≤ [INFO NEEDED: e.g., 0.01 N]` and full-scale error `≤ [INFO NEEDED: e.g., ±0.5% FS]`. | T | `STR-02` |
-| `SYS-PERF-04` | Performance | The structural frame deflection under maximum rated load (`[INFO NEEDED: e.g., 50 N]`) shall not exceed `[INFO NEEDED: e.g., 0.1 mm]`. | A, T | `STR-02`, `STR-04` |
-| `SYS-PERF-05` | Performance | The thermal module shall control specimen temperature from ambient to `[INFO NEEDED: e.g., 150 °C]` within `± [INFO NEEDED: e.g., 1.0 °C]` steady-state error. | T | `STR-03` |
-| `SYS-INT-01` | Interface | The controller PCB shall provide a single USB-C (or USB-B) interface to the Host PC for all motion, force, thermal, and diagnostic communications. | I, D | `STR-05`, `STR-08` |
-| `SYS-INT-02` | Interface | The controller PCB shall integrate a Dynamixel bus transceiver (`[INFO NEEDED: TTL/RS-485]`) with keyed locking connectors (e.g., Molex/JST) directly on-board. | I, T | `STR-05`, `SYS-CONST-01` |
-| `SYS-INT-03` | Interface | All external sensors (load cell, limit switches, temperature sensor) and actuators (motors, heater) shall connect via keyed, strain-relieved connectors preventing reverse/mismated insertion. | I | `STR-05` |
-| `SYS-INT-04` | Interface | The system shall expose an auxiliary sync/expansion header (`[INFO NEEDED: e.g., 3.3V/5V I2C/SPI + digital trigger]`) for external SUTs such as 3-axis magnetic sensors. | I, D | `STR-08`, `STK-01`, `STK-03` |
-| `SYS-QUAL-01` | Safety | Pressing the physical E-Stop shall hardware-disconnect actuator and heater power within `≤ 100 ms` without relying on firmware execution. | T | `STR-06`, `STR-07` |
-| `SYS-QUAL-02` | Safety | The controller shall halt motion within `≤ 50 ms` if any travel limit switch is triggered or measured force exceeds `[INFO NEEDED: e.g., 110% of configured load cell limit]`. | T | `STR-06` |
-| `SYS-QUAL-03` | Safety | The thermal subsystem shall include a hardware thermal cutoff (or independent comparator/fuse) and firmware open-sensor/watchdog fault logic that defaults the heater OFF upon any fault or host disconnect. | I, T | `STR-07` |
-| `SYS-QUAL-04` | Safety/Elec | All power rails shall include overcurrent protection (fuses/eFuses) and reverse-polarity protection, and the PCB shall be housed in a finger-safe enclosure (IP20 minimum). | I | `STR-07` |
-| `SYS-QUAL-05` | Reliability | The system shall complete continuous `[INFO NEEDED: e.g., 8-hour]` automated cycling tests with zero communication drops or corrupted data packets. | T | `STR-05` |
+| `SYS-FUNC-01` | Functional | The system shall perform automated homing of all 3 axes (2 linear + 1 rotary) upon user command using 3 dedicated hardware limit-switch channels (1 per axis). | D | `STR-01`, `STR-06` |
+| `SYS-FUNC-02` | Functional | The system shall execute scripted multi-axis trajectories and standalone autonomous repetitive test cycles (up to `24 hours` per sample until specimen failure) synchronized with force, temperature, and SUT acquisition. | D, T | `STR-01`, `STR-03`, `STR-08` |
+| `SYS-FUNC-03` | Functional | The system shall provide software tare (zero-offset) and user-configurable linear calibration scaling for interchangeable single-axis load cells. | D, T | `STR-02` |
+| `SYS-FUNC-04` | Functional | When Pizza's PCB heater module is attached, the system shall execute closed-loop `Ambient (20–40 °C) to 120 °C` heating and passive ambient cool-down cycles coordinated with repetitive force loading until adhesive failure or cycle completion. | T | `STR-03` |
+| `SYS-PERF-01` | Performance | Each linear translation stage shall provide a usable travel range of `150 mm` via a `1 mm/rev` leadscrew at configurable speeds up to `10 mm/s` (or the installed actuator's speed limit), with actuator-governed positioning resolution. | T | `STR-01` |
+| `SYS-PERF-02` | Performance | The rotational stage shall provide an angular range of `±180°` with angular resolution and repeatability governed by the installed actuator (`12 V` Dynamixel servo or stepper motor). | T | `STR-01` |
+| `SYS-PERF-03` | Performance | The force measurement subsystem shall provide 2 onboard `HX711` load-cell amplifier channels (`10 Hz` baseline / `80 Hz` selectable) and 2 external module channels supporting up to `≥ 100 Hz` external AFE sampling. | T | `STR-02` |
+| `SYS-PERF-04` | Performance | The structural frame shall be constructed from `2060` aluminum extrusion within a portable `≤ 400 × 400 × 400 mm` envelope providing rigid `M3`/`M5` fixture mounting interfaces across a `20–40 °C` ambient operating range. | I, A | `STR-02`, `STR-04` |
+| `SYS-PERF-05` | Performance | The thermal module shall regulate a `≤ 30 W` (`12 V DC`) custom PCB heater from ambient (`20–40 °C`) up to `120 °C` using `≥ 150 °C`-rated NTC thermistor or active thermistor IC feedback. | T | `STR-03` |
+| `SYS-INT-01` | Interface | The `ESP32-S3` controller PCB shall provide USB-C (`USB-CDC` / `WebSerial`) and Bluetooth Low Energy (`WebBLE`) host interfaces supporting Python API, Python GUI, and zero-install Web UI clients. | I, D | `STR-05`, `STR-08` |
+| `SYS-INT-02` | Interface | The controller PCB shall integrate dual `TTL` and `RS-485` `12 V` Dynamixel headers, `3×` StepStick (`A4988`-compatible) stepper driver sockets with `JST` motor headers, and `3×` `JST` axis limit-switch headers directly on-board. | I, T | `STR-01`, `STR-05`, `SYS-CONST-01` |
+| `SYS-INT-03` | Interface | Power input shall use a polarized **`XT30`** `12 V DC` (`5 A` nominal) connector (with optional DC barrel-jack adapter), and all external sensors/actuators shall use keyed, hand-crimpable `JST` connectors. | I | `STR-05` |
+| `SYS-INT-04` | Interface | The system shall communicate natively with `STM32`-based external SUTs (such as the `TLV` 3-axis magnetic sensor) via `Dynamixel 2.0` (`TTL` and `RS-485`) and expose 2 external module expansion ports. | I, D | `STR-08`, `STK-01`, `STK-03` |
+| `SYS-QUAL-01` | Safety | Pressing the physical E-Stop shall hardware-disconnect `12 V` Dynamixel/stepper actuator and `30 W` heater power within `≤ 100 ms` without relying on firmware execution. | T | `STR-06`, `STR-07` |
+| `SYS-QUAL-02` | Safety | The controller shall halt motion within `≤ 50 ms` if any of the 3 axis limit switches is triggered or measured force reaches `≥ 100%` of the configured load cell rated capacity. | T | `STR-06` |
+| `SYS-QUAL-03` | Safety | The thermal subsystem shall include hardware over-temperature protection (`~135–150 °C` cutoff), hot-surface indication (`> 50 °C`), and firmware over-temp (`> 125 °C`)/open-sensor/watchdog fault logic that defaults the `30 W` PCB heater OFF upon any fault. | I, T | `STR-07` |
+| `SYS-QUAL-04` | Safety/Elec | All `12 V`, `5 V`, and `3.3 V` power rails shall include overcurrent protection (fuses/eFuses) and reverse-polarity protection, and the PCB shall be housed in a finger-safe enclosure (IP20 minimum). | I | `STR-07` |
+| `SYS-QUAL-05` | Reliability | The system shall execute continuous autonomous repetitive tests lasting **up to `24 hours` per sample**, persisting timestamped cycle data to onboard non-volatile storage (`microSD` / flash) with zero data loss across host sleep or reconnects. | T | `STR-03`, `STR-05`, `STR-08` |
 
 ---
 
@@ -572,8 +570,8 @@ As an early-stage working prototype, the physical system currently relies on off
 *NOTE 15–16: Check ISO/IEC/IEEE 29148 quality attributes; identify conflicts/deficiencies.*
 
 * **Draft Entry:**
-  * *Conflict / Coupling Check:* High-current heater PWM switching (`SYS-FUNC-04`) can inject electrical noise into microvolt-level load cell bridge measurements (`SYS-PERF-03`) and magnetic SUTs (`SYS-INT-04`). **Action:** Allocate analog/digital ground partitioning, shielding, and low-frequency/zero-crossing heater switching to Architecture & Design.
-  * *Completeness Check:* Quantitative targets marked `[INFO NEEDED]` in `SYS-PERF-01`–`05` and `SYS-QUAL-05` must be finalized with stakeholders before architecture lock.
+  * *Power & Noise Coupling Check:* High mechanical reduction keeps actuator current within a `12 V, 5 A` (`60 W`) nominal supply alongside the `≤ 30 W` (`2.5 A`) PCB heater; using an **`XT30`** power inlet (`≥ 15 A` rated) eliminates DC barrel-jack contact heating while allowing a passive barrel-jack adapter when needed. Analog ground partitioning protects the 2 onboard `HX711` load-cell amplifiers from stepper/`RS-485`/heater switching noise.
+  * *Long-Duration Reliability Check:* Running `24-hour` heat/cool adhesive fatigue tests (`SYS-QUAL-05`) purely over browser `WebSerial`/`WebBLE` would be vulnerable to laptop sleep; executing the repetitive state machine natively on `ESP32-S3` with onboard `microSD`/flash CSV logging decouples test survival from host PC uptime.
 
 ### 2) Define critical performance measures that enable the assessment of technical achievement.
 *NOTE 17: Measures of Performance (MOPs) and Technical Performance Measures (TPMs).*
@@ -582,28 +580,28 @@ As an early-stage working prototype, the physical system currently relies on off
 
 | TPM ID | Parameter | Target | Current Prototype Baseline | Linked Sys Req |
 | :--- | :--- | :--- | :--- | :--- |
-| `TPM-01` | Load cell noise floor (RMS) | `[INFO NEEDED: e.g., ≤ 0.005 N]` | `[INFO NEEDED: measure current]` | `SYS-PERF-03` |
-| `TPM-02` | Force-position timestamp skew | `[INFO NEEDED: e.g., ≤ 5 ms]` | `[INFO NEEDED]` | `SYS-FUNC-02` |
-| `TPM-03` | Frame structural stiffness (N/mm) | `[INFO NEEDED: e.g., ≥ 500 N/mm]` | `[INFO NEEDED]` | `SYS-PERF-04` |
-| `TPM-04` | Thermal steady-state ripple | `[INFO NEEDED: e.g., ±1.0 °C]` | `[INFO NEEDED]` | `SYS-PERF-05` |
+| `TPM-01` | Load cell sampling rate (Int / Ext) | `10/80 Hz` onboard (`2× HX711`); `≥ 100 Hz` capable (`2× Ext`) | Unshielded breakout | `SYS-PERF-03` |
+| `TPM-02` | Autonomous repetitive run endurance | `≥ 24 hours` continuous w/ `microSD` non-volatile log | Host-tethered only | `SYS-FUNC-02`, `SYS-QUAL-05` |
+| `TPM-03` | Portable envelope & linear speed | `≤ 400 × 400 × 400 mm` (`2060`); `150 mm` @ `≤ 10 mm/s` | Unbounded prototype | `SYS-PERF-01`, `SYS-PERF-04` |
+| `TPM-04` | Heater range, ambient & power | `Ambient (20–40 °C) to 120 °C`, `≤ 30 W` (`12 V` via `XT30` `5 A` rail) | Ad-hoc / manual | `SYS-PERF-05` |
 | `TPM-05` | E-Stop cut-off latency | `≤ 100 ms` | N/A (not present) | `SYS-QUAL-01` |
 
 ### 3) Feed back the analysed requirements to applicable stakeholders for review.
 *NOTE 18: Validation that system requirements are necessary and sufficient.*
 
-* **Draft Entry:** `[INFO NEEDED: Conduct technical review with Lab PI and key users (P'Harn, Pizza) once quantitative values are filled]`
+* **Draft Entry:** All Round 1 & Round 2 technical parameters (`Q-01`–`Q-27`) integrated and verified (`2026-12-06`).
 
 ### 4) Resolve system requirements issues.
 *NOTE 19: Resolve violations of requirement characteristics.*
 
-* **Draft Entry:** Track open parameter TBDs in the [Information Needed Checklist](#information-needed-checklist) at the end of this document.
+* **Draft Entry:** All technical requirement ambiguities resolved in `Rev 0.3` (linear speed `≤ 10 mm/s`, `XT30` `12 V` `5 A` inlet, `2× HX711` + `2×` external ports, `3× A4988` sockets + `3×` limit switches, `WebSerial`/`WebBLE` + `24 h` `microSD` logging).
 
 ---
 
 ## d) Manage system requirements. This activity consists of the following tasks.
 
 ### 1) Obtain explicit agreement on the system requirements.
-* **Draft Entry:** `[INFO NEEDED: Technical Lead & Lab PI approval sign-off]`
+* **Draft Entry:** `[INFO NEEDED: SyRS PDR approval sign-off by Dhamdhawach Horsuwan & Prof. Poramate Manoonpong]`
 
 ### 2) Record key system requirements decisions and the rationale.
 * **Draft Entry:**
@@ -638,49 +636,52 @@ As an early-stage working prototype, the physical system currently relies on off
 
 ### 1) Identify key milestones and decisions to be informed by the system architecture effort.
 * **Draft Entry:**
-  * Milestone 1: Architecture Selection & Preliminary Design Review (PDR) — `[INFO NEEDED: Target Date]`.
-  * Key Decisions: (a) Centralized vs. Modular Multi-PCB electronics architecture, (b) Host-driven vs. MCU real-time control loop partitioning, (c) Power & safety interlock topology, (d) Modular thermal & SUT expansion bus architecture.
+  * Milestone 1: Architecture Selection & Preliminary Design Review (PDR) — **1 week (`~2026-12-12`)**.
+  * Milestone 2: Critical Design Review (CDR) & `JLCPCB` Order — **+1 week (`~2026-12-19`)**.
+  * Milestone 3: Assembled & Verified Working Bench — **1 month (`~2027-01-05`)**.
+  * Key Decisions: (a) Hybrid Mainboard + Expansion electronics architecture (`2` internal + `2` external channels), (b) `ESP32-S3` real-time control + multi-persona host software stack, (c) `12 V` power & hardware E-Stop interlock topology, (d) Dual `TTL`/`RS-485` Dynamixel 2.0 bus unifying actuators and `STM32` `TLV` SUTs.
 
 ### 2) Define the strategy for system architecture definition.
-* **Draft Entry:** Follow ISO/IEC/IEEE 42010/42020 principles: define stakeholder-driven viewpoints (Context, Functional, Physical/Subsystem, Interface/Power-Safety), formulate 3 candidate architectures, evaluate them via weighted decision analysis, and elaborate the selected architecture into traceable system elements.
+* **Draft Entry:** Follow ISO/IEC/IEEE 42010/42020 principles: define stakeholder-driven viewpoints (Context, Functional, Physical/Subsystem, Interface/Power-Safety), formulate candidate architectures, synthesize the hybrid architecture (`2` internal + `2` external channels), and elaborate it into traceable system elements.
 
 ### 3) Prepare for and plan the support to architecture governance and architecture management efforts of the organization.
-* **Draft Entry:** Architecture reviews conducted with BRAIN Robotics Lab PI and senior researchers; changes to architectural interfaces require updating this document and Git pull-request review.
+* **Draft Entry:** Architecture reviews conducted by Dhamdhawach Horsuwan with Prof. Poramate Manoonpong and participating researchers; changes to architectural interfaces require updating this worksheet and regenerating linked specifications.
 
 ### 4) Identify and plan for the necessary enabling systems or services needed to support system architecture definition efforts.
-* **Draft Entry:** Mermaid/SysML diagramming tools (Markdown-native), KiCad / Altium for preliminary block/interface checks, CAD (SolidWorks / Fusion 360) for mechanical envelope verification. `[INFO NEEDED: Confirm lab's preferred ECAD and MCAD tools]`
+* **Draft Entry:** Mermaid diagramming tools (Markdown-native), **`EasyEDA`** for ECAD schematic/layout architecture, and **`Onshape`** for 3D MCAD envelope (`≤ 400 × 400 × 400 mm` `2060` frame) and `M3`/`M5` fixture verification.
 
 ### 5) Obtain or acquire access to the enabling systems or services to be used in the system architecture definition efforts.
-* **Draft Entry:** `[INFO NEEDED: Confirm tool licenses/installations]`
+* **Draft Entry:** `EasyEDA`, `Onshape`, `JLCPCB` fabrication account, and GitHub documentation pipeline confirmed active and accessible.
 
 ---
 
 ## b) Conceptualise the system architecture. This activity consists of the following tasks.
 
 ### 1) Characterize the problem space.
-* **Draft Entry:** The architecture must reconcile four competing concerns: (1) high-precision low-noise analog load-cell sensing, (2) noisy high-current actuator and thermal switching, (3) plug-and-play modularity for diverse mechanical fixtures and optional heating/SUT modules, and (4) low cost and easy maintainability in a university lab.
+* **Draft Entry:** The architecture must reconcile four competing concerns: (1) flexible, low-noise analog load-cell sensing (`≥ 100 Hz`), (2) `12 V` actuator (`TTL` + `RS-485`) and `30 W` PCB heater switching, (3) compact portability (`≤ 400 × 400 × 400 mm`) with plug-and-play modularity for custom fixtures and `STM32` `TLV` SUTs, and (4) `≤ 10,000 THB/set` cost with `JST` hand-crimp serviceability.
 
 ### 2) Establish architecture objectives and critical success criteria.
 * **Draft Entry:**
-  * Minimize external wiring and eliminate external UTD2 dongle.
-  * Electrically isolate or cleanly partition analog sensing from motor/heater power.
-  * Support optional thermal and SUT modules without modifying the core controller PCB.
-  * Guarantee hardware-level safety (E-Stop, over-temp cutoff) independent of software.
+  * Minimize external wiring and eliminate external UTD2 dongle via onboard `TTL` + `RS-485` Dynamixel 2.0 transceivers.
+  * Support **both** integrated onboard channels (**2 internal**) and remote/modular expansion ports (**2 external**).
+  * Serve three distinct host user workflows: Python API (Aon), Python GUI (Lian), and Zero-Install Web UI (Pizza).
+  * Guarantee hardware-level safety (E-Stop, `100%` load limit, `> 125–135 °C` thermal cutoff) independent of host software.
 
 ### 3) Synthesize potential solution(s) in the solution space.
 ### 4) Characterize solutions and the trade space.
 ### 5) Formulate candidate architecture(s).
 ### 6) Capture architecture concepts and properties.
 * **Draft Entry (Candidate Architectures — Tasks b.3–b.6):**
-  * **`ARCH-CAND-01` (Single-Board All-in-One Controller PCB + Host PC):** One custom PCB integrates USB-UART/MCU, Dynamixel bus transceiver, load-cell ADC/AFE, limit-switch inputs, heater MOSFET/SSR driver + thermistor/thermocouple interface, E-Stop relay, and auxiliary SUT header. Host PC runs high-level Python/GUI scripts.
-  * **`ARCH-CAND-02` (Two-Board Partitioned Architecture: Core Mainboard + Modular Expansion Daughterboards):** A Core Mainboard handles MCU, USB, Dynamixel bus, limit switches, E-Stop, and power distribution; pluggable/cabled daughterboards handle (a) Load Cell AFE (mounted close to load cell to minimize noise) and (b) Optional Thermal Controller Module.
-  * **`ARCH-CAND-03` (Embedded SBC / Raspberry Pi + Custom HAT):** Runs Linux/ROS2 locally on an embedded SBC with a custom HAT for Dynamixel, ADC, and heater; users access via network/monitor.
+  * **`ARCH-CAND-01` (Single-Board All-in-One Controller PCB + Host PC):** One custom `ESP32-S3` PCB integrates USB-C, dual `TTL`/`RS-485` Dynamixel bus, onboard load-cell AFEs, limit-switch inputs, `30 W` PCB heater MOSFET driver + thermistor input, and E-Stop relay.
+  * **`ARCH-CAND-02` (Partitioned Mainboard + Remote Expansion Daughterboards):** Core `ESP32-S3` Mainboard handles USB-C, dual `TTL`/`RS-485` Dynamixel bus, limit switches, E-Stop, and power distribution, while external daughterboards handle remote Load-Cell AFEs and modular thermal stages.
+  * **`ARCH-CAND-03` (Embedded SBC / Raspberry Pi + Custom HAT):** Runs Linux locally on an embedded SBC with a custom HAT; higher cost and OS maintenance overhead.
+  * **`ARCH-HYB-01` (Selected Hybrid Synthesis of `CAND-01` + `CAND-02`):** Core `ESP32-S3` Mainboard integrates **2 onboard `HX711` load-cell amplifiers** (`10/80 Hz`), **3× StepStick (`A4988`-compatible) stepper driver sockets**, **3× axis limit-switch inputs**, **onboard `microSD` non-volatile logger** (for `≤ 24 h` autonomous runs), **`XT30` `12 V` (`5 A` nom.) inlet**, `30 W` heater driver, and dual `TTL`/`RS-485` Dynamixel 2.0 buses, while exposing **2 external module ports** (`≥ 100 Hz` AFE / auxiliary expansion).
 
 ### 7) Relate the architecture to other architectures and to relevant affected entities to help ensure consistency.
-* **Draft Entry:** Must align with existing BRAIN Robotics Lab Dynamixel software stacks (`[INFO NEEDED: e.g., Python Dynamixel SDK, ROS2]`), standard VISTEC lab PCs, and existing 3D-printed fixture CAD conventions.
+* **Draft Entry:** Directly compatible with Dynamixel Protocol 2.0 (`TTL` and `RS-485`) used by both actuators and the lab's `STM32`-based `TLV` 3-axis magnetic sensor, standard `A4988`/StepStick 3-axis stepper stages, `Onshape` `M3`/`M5` fixture CAD templates, and multi-persona host software (`Python API` for Aon, `Python GUI` for Lian, and zero-install **`WebSerial` (USB-C) + `WebBLE`** browser UI for Pizza).
 
 ### 8) Coordinate use of architecture by intended users.
-* **Draft Entry:** Share interface/mounting definitions with `STK-01`–`STK-03` so custom fixture designers know exact envelope, mounting holes, and electrical connector pinouts.
+* **Draft Entry:** Share `2060` frame `M3`/`M5` mounting templates, `XT30`/`JST` pinouts, and `Dynamixel 2.0` register/bus conventions with `STK-01`–`STK-03`.
 
 ---
 
@@ -692,22 +693,22 @@ As an early-stage working prototype, the physical system currently relies on off
 ### 4) Analyse architecture concepts and properties and assess the value of the architecture.
 ### 5) Combine the analyses and assessments into an overall evaluation to select a preferred system architecture solution.
 
-* **Draft Entry (Architecture Trade-Off Evaluation — Tasks c.1–c.5 — `[INFO NEEDED: Review & confirm preferred candidate]`):**
+* **Draft Entry (Architecture Trade-Off Evaluation — Tasks c.1–c.5):**
 
-| Evaluation Criterion | Weight | `ARCH-CAND-01` (Single All-in-One PCB) | `ARCH-CAND-02` (Mainboard + Remote AFE / Modular Thermal) | `ARCH-CAND-03` (SBC + HAT) |
-| :--- | :---: | :---: | :---: | :---: |
-| Analog Signal Integrity (Noise Immunity) | 25% | 3 (Long load-cell wires near motor/heater) | 5 (AFE near load cell; digital bus to mainboard) | 3 (SBC noise + wiring) |
-| Modularity & Maintainability | 25% | 3 (Single point of failure/redesign) | 5 (Swap/upgrade thermal or AFE independently) | 4 (Flexible SW, complex OS maintenance) |
-| Development Effort & Simplicity | 20% | 5 (1 PCB to design/fab) | 4 (2–3 small simple PCBs) | 2 (Linux/OS + HAT + networking) |
-| Reliability & Deterministic Safety | 20% | 4 (MCU real-time loop) | 4 (MCU real-time loop + HW interlocks) | 3 (Non-RT OS risks) |
-| Cost | 10% | 5 (Lowest) | 4 (Slightly more connectors/PCBs) | 3 (SBC adds cost) |
-| **Weighted Score (out of 5.0)** | **100%** | **3.80** | **4.50 (Tentatively Preferred)** | **3.05** |
+| Evaluation Criterion | Weight | `ARCH-CAND-01` (Internal Only) | `ARCH-CAND-02` (External Only) | `ARCH-HYB-01` (Hybrid: 2 Onboard HX711 + 2 Ext Modules) | `ARCH-CAND-03` (SBC + HAT) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Analog Signal Integrity (Noise Immunity) | 25% | 3 (Long analog wires) | 5 (Remote AFE near sensor) | 5 (Isolated onboard `HX711` + 2 remote `≥100Hz` ports) | 3 (SBC noise) |
+| Modularity & Maintainability | 25% | 3 (Fixed onboard channels) | 4 (Requires daughterboards always) | 5 (Dynamixel + `3× A4988` + 2 Int + 2 Ext modules) | 4 (Complex OS maintenance) |
+| Development Effort & Simplicity | 20% | 5 (1 PCB) | 4 (Multiple PCBs) | 4 (Main PCB works out-of-the-box; optional ext modules) | 2 (Linux + HAT) |
+| Reliability & Deterministic Safety | 20% | 4 (`ESP32-S3` RT loop) | 4 (`ESP32-S3` RT loop) | 5 (`ESP32-S3` `24h` standalone + `microSD` + HW E-Stop) | 3 (Non-RT OS risks) |
+| Cost (`≤ 10,000 THB/set`) | 10% | 5 (Lowest) | 4 (Extra cables/boards) | 5 (Fits `10,000 THB` `JLCPCB` budget) | 3 (SBC adds cost) |
+| **Weighted Score (out of 5.0)** | **100%** | **3.80** | **4.30** | **4.80 (Selected)** | **3.05** |
 
 ### 6) Characterize architecture(s) based on assessment results.
 ### 7) Formulate findings and recommendations.
 ### 8) Capture and communicate evaluation results.
 * **Draft Entry (Tasks c.6–c.8):**
-  * **Tentative Recommendation (`ARCH-DEC-01`):** Select **`ARCH-CAND-02` (Core Mainboard + Remote Load-Cell AFE + Optional Thermal Module)** — *or `ARCH-CAND-01` if short cables and careful PCB layout are sufficient and team prefers a single-PCB build*. `[INFO NEEDED: Confirm whether team prefers ARCH-CAND-01 (1 PCB) or ARCH-CAND-02 (Mainboard + Modular Daughterboards)]`.
+  * **Selected Architecture (`ARCH-DEC-01`):** **`ARCH-HYB-01` — Hybrid `ESP32-S3` Mainboard Architecture** integrating **2 onboard `HX711` load-cell amplifiers**, **2 external module expansion ports**, **dual `TTL`/`RS-485` `12 V` Dynamixel 2.0 buses**, **`3×` StepStick (`A4988`) stepper sockets**, **`3×` axis limit-switch inputs**, **`XT30` `12 V` inlet**, and **onboard `microSD` autonomous `24-hour` logging**.
 
 ---
 
@@ -715,9 +716,9 @@ As an early-stage working prototype, the physical system currently relies on off
 
 ### 1) Identify or develop architecture viewpoints and model kinds and legends that are governed by these architecture viewpoints.
 * **Draft Entry (ISO/IEC/IEEE 42010 Viewpoints):**
-  1. **Context & Boundary Viewpoint** — addresses `STK-04`, `STK-06` (external interfaces, power, safety boundaries).
-  2. **Logical / Physical Subsystem Viewpoint** — addresses `STK-05` (PCB partitioning, mechanical frame, actuators, sensors).
-  3. **Operational / Human Interaction Viewpoint** — addresses `STK-01`–`STK-03` (fixture swap, software workflow, E-Stop).
+  1. **Context & Boundary Viewpoint** — addresses `STK-04`, `STK-06` (`XT30` `12 V` `5 A` power, safety boundaries, `400³ mm` portable envelope).
+  2. **Logical / Physical Subsystem Viewpoint** — addresses `STK-05` (`ESP32-S3` PCB partitioning, `2` onboard `HX711` + `2` external modules, dual `TTL`/`RS-485` + `3× A4988` steppers + `3×` limits, `microSD` logger, `2060` frame).
+  3. **Operational / Human Interaction Viewpoint** — addresses `STK-01`–`STK-03` (`≤ 15 min` fixture swap, Python API / Python GUI / Zero-Install `WebSerial` & `WebBLE` UI, `≤ 24 h` autonomous fatigue runs, E-Stop).
 
 ### 2) Develop models and views of the architecture(s).
 *NOTE 7–9: Models of elements, interfaces, allocations, harmonization.*
@@ -727,74 +728,74 @@ As an early-stage working prototype, the physical system currently relies on off
 ```mermaid
 flowchart LR
     subgraph External["External Entities"]
-        AC["Lab Mains (220VAC)"]
-        PC["Host PC (Control & Logging SW)"]
+        DC["12V 5A DC PSU via XT30\n(+ Barrel Adapter Option)"]
+        PC["Host Client\n(Python API / GUI / WebSerial & WebBLE UI)"]
         OP["Human Operator"]
-        SUT["Specimen / SUT (e.g., 3-Axis Mag Sensor)"]
+        SUT["Specimen / TLV 3-Axis Mag SUT\n(STM32 · Dynamixel 2.0 TTL/RS-485)"]
     end
 
-    subgraph SoI["Configurable Force Bench (SoI)"]
-        PSU["Power & Safety Interlock\n(DC PSU + E-Stop + Fuses)"]
-        MB["Core Controller PCB\n(MCU + USB + Dynamixel Bus + Interlocks)"]
-        MOT["Kinematic Subsystem\n(2x Linear + 1x Rot Dynamixel + Limits)"]
-        AFE["Force Sensing Subsystem\n(Single-Axis Load Cell + AFE/ADC)"]
-        THM["Modular Thermal Subsystem\n(Heater + Temp Sensor + Cutoff)"]
-        MECH["Modular Mechanical Frame\n(Alu Extrusion + 3D-Printed Fixtures)"]
+    subgraph SoI["Configurable Force Bench (≤ 400×400×400 mm)"]
+        PSU["XT30 Power & Hardware E-Stop\n(12V Rail + Fuses + Relay Interlock)"]
+        MB["ESP32-S3 Core Mainboard\n(USB-C/BLE + microSD 24h Logger + 3x A4988)"]
+        MOT["3-DOF Stages & 3x Limits\n(2x 150mm ≤10mm/s Linear + ±180° Rotary)"]
+        AFE["Hybrid Force & Expansion\n(2x Onboard HX711 + 2x External Modules)"]
+        THM["Modular Thermal Fatigue Stage\n(≤ 30W 12V PCB Heater · Amb–120 °C · ≤24h)"]
+        MECH["Portable 2060 Alu Frame\n(M3/M5 3D-Printed Fixture Mounts)"]
     end
 
-    AC --> PSU
-    OP -->|"E-Stop / Setup"| PSU
-    OP -->|"Scripts / GUI"| PC
-    PC <-->|"USB (Single Cable)"| MB
-    PSU -->|"Protected Power"| MB
-    PSU -->|"Switched Actuator/Heater Power"| MOT
-    PSU -->|"Switched Heater Power"| THM
-    MB <-->|"Integrated TTL/RS-485 + Limits"| MOT
-    MB <-->|"Digital/Shielded Force Data"| AFE
-    MB <-->|"PID Control + Temp Feedback"| THM
-    MB <-.->|"Optional Sync/Aux Bus"| SUT
+    DC --> PSU
+    OP -->|"E-Stop / ≤15m Swap"| PSU
+    OP -->|"API / GUI / Web"| PC
+    PC <-->|"USB-C WebSerial / WebBLE"| MB
+    PSU -->|"Protected Logic Power"| MB
+    PSU -->|"E-Stop Switched 12V"| MOT
+    PSU -->|"E-Stop Switched 12V (≤30W)"| THM
+    MB <-->|"TTL/RS-485 + 3x Stepper + 3x Limits"| MOT
+    MB <-->|"2x HX711 (10/80Hz) + 2x Ext (≥100Hz)"| AFE
+    MB <-->|"PWM + Thermistor (Heat/Cool Cycles)"| THM
+    MB <-->|"Dynamixel 2.0 (TTL & RS-485)"| SUT
     MOT --- MECH
     AFE --- MECH
     THM --- MECH
-    MECH ---|"Mechanical Load & Mounting"| SUT
+    MECH ---|"M3/M5 Mechanical Load"| SUT
 ```
 
 * **Architectural Entities & Requirement Allocation:**
 
 | Entity ID | Architectural Entity | Allocated System Requirements |
 | :--- | :--- | :--- |
-| `ARCH-ENT-01` | Modular Mechanical Frame & Fixtures | `SYS-PERF-04`, `SYS-CONST-02` |
-| `ARCH-ENT-02` | 3-DOF Kinematic Actuation Subsystem | `SYS-FUNC-01`, `SYS-FUNC-02`, `SYS-PERF-01`, `SYS-PERF-02`, `SYS-CONST-01` |
-| `ARCH-ENT-03` | Force Sensing & AFE Subsystem | `SYS-FUNC-03`, `SYS-PERF-03`, `SYS-CONST-03` |
-| `ARCH-ENT-04` | Core Controller PCB & Firmware | `SYS-FUNC-01`–`04`, `SYS-INT-01`–`04`, `SYS-QUAL-02`, `SYS-QUAL-05` |
-| `ARCH-ENT-05` | Modular Thermal Control Subsystem | `SYS-FUNC-04`, `SYS-PERF-05`, `SYS-QUAL-03` |
-| `ARCH-ENT-06` | Power Distribution & Hardware Safety Interlock | `SYS-QUAL-01`, `SYS-QUAL-03`, `SYS-QUAL-04` |
-| `ARCH-ENT-07` | Host Control & Data Logging Software | `SYS-FUNC-02`, `SYS-FUNC-03`, `SYS-INT-01`, `SYS-QUAL-05` |
+| `ARCH-ENT-01` | Portable `2060` Aluminum Frame & `M3`/`M5` Fixtures | `SYS-PERF-04`, `SYS-CONST-02` |
+| `ARCH-ENT-02` | 3-DOF Kinematic Subsystem (Dynamixel + `3×` Stepper + `3×` Limits) | `SYS-FUNC-01`, `SYS-FUNC-02`, `SYS-PERF-01`, `SYS-PERF-02`, `SYS-CONST-01` |
+| `ARCH-ENT-03` | Hybrid Force Sensing (`2×` Onboard `HX711` + `2×` Ext Module Ports) | `SYS-FUNC-03`, `SYS-PERF-03`, `SYS-CONST-03` |
+| `ARCH-ENT-04` | `ESP32-S3` Core PCB, `microSD` Logger & Autonomous Firmware | `SYS-FUNC-01`–`04`, `SYS-INT-01`–`04`, `SYS-QUAL-02`, `SYS-QUAL-05` |
+| `ARCH-ENT-05` | Modular `Ambient–120 °C` (`≤ 30 W`) Repetitive Thermal Subsystem | `SYS-FUNC-04`, `SYS-PERF-05`, `SYS-QUAL-03` |
+| `ARCH-ENT-06` | `XT30` `12 V` Power Distribution & Hardware E-Stop Interlock | `SYS-INT-03`, `SYS-QUAL-01`, `SYS-QUAL-03`, `SYS-QUAL-04` |
+| `ARCH-ENT-07` | Multi-Persona Host Suite (Python API, GUI & `WebSerial`/`WebBLE` UI) | `SYS-FUNC-02`, `SYS-FUNC-03`, `SYS-INT-01`, `SYS-QUAL-05` |
 
 ### 3) Relate the architecture to other architectures and to relevant affected entities to help ensure consistency of the elaborated system architecture.
-* **Draft Entry:** Interfaces with lab PCs (Windows/Linux/macOS USB CDC/Serial) and standard 3D-printer tolerances (FDM ±0.2 mm) verified for consistency.
+* **Draft Entry:** Interfaces with lab PCs and Chrome/Edge browsers (`USB-CDC`, `WebSerial`, `WebBLE`), `STM32` `Dynamixel 2.0` SUT firmware, `A4988`-pinout stepper drivers, and FDM 3D-printer tolerances (±0.2 mm for `M3`/`M5` fixture holes) verified for consistency.
 
 ### 4) Assess the architecture elaboration.
-* **Draft Entry:** All 18 system requirements (`SYS-*`) are allocated to at least one architectural entity (`ARCH-ENT-01`–`07`). Safety-critical functions (`SYS-QUAL-01`, `03`, `04`) are allocated to hardware (`ARCH-ENT-06`) rather than solely to software.
+* **Draft Entry:** All 18 system requirements (`SYS-*`) are allocated to architectural entities (`ARCH-ENT-01`–`07`). Safety-critical functions (`SYS-QUAL-01`, `03`, `04`) are enforced in hardware (`ARCH-ENT-06`), and `24-hour` repetitive test endurance (`SYS-QUAL-05`) is backed by autonomous `ESP32-S3` execution + onboard `microSD`/flash storage (`ARCH-ENT-04`).
 
 ### 5) Coordinate use of elaborated architecture by intended users.
-* **Draft Entry:** `[INFO NEEDED: Share elaborated block diagram & mounting/connector interfaces with electrical, mechanical, and software contributors]`
+* **Draft Entry:** Architecture views published via the automated CFB Documentation Portal (`syrs.html` and `pdf/03-syrs-rev0.3.pdf`) for stakeholder review.
 
 ---
 
 ## e) Manage results of system architecture definition. This activity consists of the following tasks.
 
 ### 1) Monitor, assess, and control the system architecture definition activities and tasks.
-* **Draft Entry:** Tracked via GitHub issues/milestones against PDR schedule.
+* **Draft Entry:** Tracked via GitHub and the local Question Sheet & To-Do interface against the 1-week PDR target.
 
 ### 2) Obtain agreement on the architecture definition.
-* **Draft Entry:** `[INFO NEEDED: PDR sign-off by Technical Lead and Lab PI]`
+* **Draft Entry:** `[INFO NEEDED: PDR architecture sign-off by Dhamdhawach Horsuwan & Prof. Poramate Manoonpong]`
 
 ### 3) Provide support to organizational architecture governance and architecture management efforts.
 * **Draft Entry:** Publish architecture description in lab GitHub repository for reuse across future VISTEC test benches.
 
 ### 4) Record key system architecture decisions and the rationale.
-* **Draft Entry:** `ARCH-DEC-01` (Partitioned Mainboard vs. Single-Board trade-off — pending final confirmation); `ARCH-DEC-02` (Hardware E-Stop relay interrupting actuator/heater rails while keeping MCU logic powered for diagnostics/logging).
+* **Draft Entry:** `ARCH-DEC-01` (Selected Hybrid `ARCH-HYB-01` with `ESP32-S3`, dual `TTL`/`RS-485` `12 V` Dynamixel 2.0 bus, and `2` internal + `2` external channels); `ARCH-DEC-02` (Hardware E-Stop relay interrupting `12 V` actuator/heater power while keeping `ESP32-S3` USB logic alive for fault telemetry).
 
 ### 5) Maintain traceability of the system architecture.
 * **Draft Entry:** Bi-directional traceability `SYS-*` ↔ `ARCH-ENT-*` maintained in Section 6.4.4(d.2) and mapped forward to `DES-ELM-*` in Clause 6.4.5.
@@ -823,34 +824,36 @@ flowchart LR
 ## a) Prepare for design definition. This activity consists of the following tasks.
 
 ### 1) Define the design definition strategy.
-* **Draft Entry:** Parallelize detailed design across 4 domains: (1) ECAD/PCB (schematics, layout, BOM, Gerbers), (2) MCAD (aluminum frame, enclosure, fixture datum plate), (3) Embedded Firmware (MCU real-time control, Dynamixel bridge, safety watchdog), and (4) Host Software (Python API/GUI + CSV/HDF5 logger). Conduct a Critical Design Review (CDR) before ordering PCBs.
+* **Draft Entry:** Parallelize detailed design across 4 domains: (1) ECAD/PCB in **`EasyEDA`** for **`JLCPCB`** manufacturing (`XT30` `12 V` inlet, `ESP32-S3`, dual `TTL`/`RS-485`, `3× A4988` StepStick sockets, `3×` limit-switch channels, `2×` onboard `HX711` + `2×` external module headers, `30 W` heater MOSFET, `microSD` slot), (2) MCAD in **`Onshape`** (`2060` aluminum frame within `400 × 400 × 400 mm` cube, enclosure, `M3`/`M5` fixture datum templates), (3) Embedded Firmware on **`ESP32-S3`** (autonomous `≤ 24 h` repetitive test engine, `microSD` logger, `Dynamixel 2.0` + stepper pulse generator, safety state machine), and (4) Multi-Persona Host Software (Python API, Python Desktop GUI, and Zero-Install **`WebSerial` / `WebBLE`** Web UI). Conduct CDR within 1 week of PDR prior to `JLCPCB` fabrication order.
 
 ### 2) Determine technologies required for each system element comprising the system.
-* **Draft Entry (`[INFO NEEDED: Confirm specific part selections]`):**
-  * **MCU / USB Controller:** `[INFO NEEDED: e.g., STM32F4/G4, ESP32-S3, RP2040, or Teensy-class MCU + USB-C]`
-  * **Dynamixel Interface:** On-board half-duplex TTL transceiver (e.g., `74LVC1G126`/`74HC126` or `SN74LVC2G241`) or RS-485 transceiver (e.g., `MAX485`/`THVD1450`), eliminating UTD2.
-  * **Load Cell AFE/ADC:** 24-bit sigma-delta ADC with PGA (e.g., `ADS1256`, `ADS1232`, `NAU7802`, or `HX711` depending on required sampling rate).
-  * **Thermal Control:** Low-side MOSFET or Solid-State Relay (SSR) for DC/AC cartridge/silicone heater + RTD (`PT100`/`MAX31865`) or Thermocouple (`MAX31856`) or NTC + hardware thermal fuse/cutoff.
-  * **Mechanical:** Standard aluminum extrusion (`2020`/`3030`), linear guides/leadscrews, FDM/SLA 3D-printed custom fixtures (PETG/ABS/PC near heated zones).
+* **Draft Entry:**
+  * **MCU, Wireless & Non-Volatile Storage:** **`ESP32-S3`** (native USB-CDC/`WebSerial` + BLE 5.0 `WebBLE` + dual-core 240 MHz) paired with an onboard **`microSD` card slot** (SPI/SDMMC) and internal flash (`LittleFS`) for reliable `≤ 24-hour` standalone cycle logging.
+  * **Dual Actuation Interfaces:**
+    1. **Dynamixel Bus:** Onboard Half-Duplex `TTL` (`74LVC2G241` / `74HC126`) and `RS-485` (`MAX485` / `THVD1450`) transceivers on a `12 V` rail (eliminating UTD2 and polling `STM32` `TLV` SUTs).
+    2. **Stepper Drivers & Homing:** **`3×` StepStick (`A4988`-compatible) sockets** for 3-axis stepper actuation + **`3×` filtered NC limit-switch channels** (1 per axis).
+  * **Load Cell Conditioning (`2` Onboard + `2` External):** **2× onboard `HX711`** 24-bit load-cell amplifiers (`10 Hz` low-noise baseline / `80 Hz` `RATE`-pin mode) + **2× external module expansion ports** supporting `≥ 100 Hz` external AFE modules (e.g., `CS1237` / `ADS1220`) or auxiliary sensors.
+  * **Thermal Control (`Pizza` Module):** `12 V DC` low-side MOSFET PWM driver for **`≤ 30 W` (`2.5 A`) custom PCB heater** (**`Ambient (20–40 °C) to 120 °C`**) + **`≥ 150 °C`-rated NTC thermistor (`100k` glass-bead) or high-temperature active thermistor IC (`MCP9700A` / `TMP235`)** + hardware thermal fuse/cutoff (`~135–150 °C`) + `PEEK`/`PTFE`/`FR-4` thermal-barrier standoffs.
+  * **Power, Mechanical & Connectors:** **`XT30`** `12 V` (`5 A` nominal) power inlet (with optional barrel-jack adapter), **`2060` aluminum extrusion** (`≤ 400 × 400 × 400 mm` cube, `20–40 °C` ambient operation), `150 mm` (`1 mm/rev`, `≤ 10 mm/s`) linear stages, `±180°` rotary stage, `M3`/`M5` fixture mounts, and hand-crimpable **`JST`** connectors.
 
 ### 3) Determine the necessary categories of system characteristics represented in the design.
 *NOTE 1: Affordability, agility, assurance, autonomy, availability, complexity, flexibility, interoperability, maintainability, modularity, reliability, resilience, security, usability.*
 
-* **Draft Entry:** Priority design characteristic categories: **Reliability** (PCB + locking connectors), **Modularity** (pluggable sensors/thermal/fixtures), **Safety/Assurance** (hardware E-Stop & thermal cutoff), **Maintainability** (test points, status LEDs, COTS parts), **Affordability** (2- or 4-layer standard PCB, COTS components), **Usability** (single USB cable, keyed connectors).
+* **Draft Entry:** Priority design characteristic categories: **Reliability & Autonomy** (`≤ 24 h` standalone repetitive cycling + `microSD` logging + `XT30`/`JST` connectors), **Modularity & Portability** (`≤ 400³ mm` `2060` frame + Dynamixel/`3× A4988` steppers + `2` onboard `HX711` / `2` external modules), **Safety/Assurance** (hardware E-Stop, `3×` NC limits, `100%` load & `> 125–135 °C` thermal cutoffs + hot-surface LED), **Maintainability** (socketed `A4988` drivers, hand-crimped `JST`, `≤ 30 min` fault recovery), **Affordability** (`≤ 10,000 THB/set`), **Usability** (`≤ 15 min` fixture swap; Python API, GUI, and `WebSerial`/`WebBLE` UI).
 
 ### 4) Define principles for evolution of the design.
 *NOTE 2: Periodic assessment, forecasting obsolescence, replacement over life cycle.*
 
 * **Draft Entry:**
-  * Use widely available, multi-sourced COTS components (avoid single-source obscure ICs) to mitigate obsolescence.
-  * Reserve spare GPIO/ADC/I2C/CAN pins on a standardized expansion header for future sensors (e.g., soft robotics pneumatic pressure sensors or multi-channel magnetic arrays).
-  * Follow semantic versioning (`vMAJOR.MINOR.PATCH`) across PCB revisions, firmware, and host software with compatibility checks on startup.
+  * Use socketed StepStick (`A4988`) headers so stepper drivers can be swapped or upgraded (`TMC2209`, `DRV8825`) in seconds without desoldering.
+  * Provide 2 onboard `HX711` channels for immediate `10/80 Hz` plug-and-play while exposing 2 digital external module ports for `≥ 100 Hz` 24-bit AFEs (`CS1237` / `ADS1220`) or future sensors.
+  * Follow semantic versioning (`vMAJOR.MINOR.PATCH`) across PCB revisions, `ESP32-S3` firmware, and host packages.
 
 ### 5) Identify and plan for the necessary enabling systems or services needed to support design definition efforts.
-* **Draft Entry:** ECAD (`[INFO NEEDED: KiCad / Altium / EasyEDA]`), MCAD (`[INFO NEEDED: SolidWorks / Fusion 360]`), PCB fab & PCBA service (`[INFO NEEDED: JLCPCB / PCBWay]`), 3D printers, lab oscilloscope/multimeter/calibration weights.
+* **Draft Entry:** ECAD (**`EasyEDA`**), MCAD (**`Onshape`**), PCB fabrication/PCBA (**`JLCPCB`**), lab 3D printers, and lab verification equipment (oscilloscope, digital multimeter, and calibration weights).
 
 ### 6) Obtain or acquire access to the enabling systems or services to be used in the design definition efforts.
-* **Draft Entry:** `[INFO NEEDED: Confirm software versions, fab accounts, and lab test equipment availability]`
+* **Draft Entry:** All design software (`EasyEDA`, `Onshape`), fabrication vendor (`JLCPCB`), and lab test instruments (oscilloscope, multimeter, calibration weights) confirmed available in BRAIN Robotics Lab.
 
 ---
 
@@ -863,30 +866,30 @@ flowchart LR
 
 * **Draft Entry (Design Element Breakdown — Tasks b.1–b.3):**
 
-| Design ID | Design Element | Parent Arch Entity | Key Design Characteristics & Margins (`[INFO NEEDED]` to be finalized) |
+| Design ID | Design Element | Parent Arch Entity | Key Design Characteristics & Margins |
 | :--- | :--- | :--- | :--- |
-| `DES-ELM-01` | Core Controller PCB (`CFB-MAIN-v1`) | `ARCH-ENT-04`, `06` | 4-layer FR-4 PCB (dedicated GND/PWR planes); USB-C w/ ESD protection; MCU; integrated Dynamixel transceiver; opto/RC-filtered limit switch inputs; E-Stop relay coil circuit; reverse-polarity & fuse protection (≥ 25% current margin). |
-| `DES-ELM-02` | Load Cell AFE Module (`CFB-AFE-v1`) | `ARCH-ENT-03` | 24-bit PGA ADC + low-noise LDO excitation reference; differential RC anti-aliasing filter; shielded 4/6-pin aviation or JST-XH locking connector; SPI/I2C digital link to `DES-ELM-01`. |
-| `DES-ELM-03` | Modular Thermal Controller (`CFB-THM-v1`) | `ARCH-ENT-05` | Isolated heater driver (MOSFET/SSR rated ≥ 2× max heater current); RTD/thermocouple amplifier; hardware thermal cutoff switch; hot-surface LED indicator; thermal barrier spacer (PEEK/PTFE/mica) isolating frame & load cell. |
-| `DES-ELM-04` | Aluminum Frame, Stages & Enclosure | `ARCH-ENT-01`, `02` | Aluminum extrusion frame; 2x linear stages + 1x rotary stage with Dynamixel actuators; optical/mechanical endstops; 3D-printed/laser-cut IP20 electronics enclosure with panel-mount USB-C, power switch, and E-Stop. |
-| `DES-ELM-05` | Embedded Firmware (`cfb-fw`) | `ARCH-ENT-04` | Deterministic control/sampling loop; Dynamixel Protocol 2.0/1.0 packet handler; hardware watchdog (timeout `[INFO NEEDED: e.g., 500 ms]`); safety state machine; binary/JSON framed USB protocol. |
-| `DES-ELM-06` | Host Software (`cfb-host`) | `ARCH-ENT-07` | Python package + optional GUI; trajectory/thermal profile runner; live plotting; CSV/HDF5 logger with metadata header (calibration factors, timestamp, user, fixture ID). |
+| `DES-ELM-01` | Core Controller PCB (`CFB-MAIN-v1`) | `ARCH-ENT-04`, `06` | `EasyEDA` 4-layer FR-4 PCB (`JLCPCB`); `ESP32-S3` (USB-C + BLE); `XT30` `12 V` (`5 A` nom.) inlet + E-Stop relay + fuses; dual `TTL`/`RS-485` Dynamixel transceivers; `3× A4988` StepStick sockets + bulk caps; `3×` NC limit inputs; `2×` onboard `HX711` AFEs + `2×` external module headers; `30 W` (`2.5 A`) heater MOSFET; onboard `microSD` slot; `JST` headers. |
+| `DES-ELM-02` | Hybrid Load-Cell AFE (`2× HX711 + 2× Ext`) | `ARCH-ENT-03` | 2× onboard `HX711` 24-bit load-cell amplifiers (`10 Hz` baseline / `80 Hz` fast mode via `RATE` jumper/GPIO) w/ filtered excitation + 2× external module ports (`JST`) supporting `≥ 100 Hz` remote AFE boards (`CS1237`/`ADS1220`). |
+| `DES-ELM-03` | Modular PCB Heater Stage (`CFB-THM-v1`) | `ARCH-ENT-05` | Pizza's `≤ 30 W` (`12 V DC`) custom PCB heater (**`Ambient–120 °C`** repetitive heat/cool cycles) + `≥ 150 °C` NTC/active thermistor + `~135–150 °C` hardware thermal cutoff + hot-surface LED (`> 50 °C`) + **`PEEK`/`PTFE`/`FR-4` thermal-barrier standoffs** isolating `PLA`/`PETG` fixtures and load cell. |
+| `DES-ELM-04` | Portable `2060` Frame, Stages & Enclosure | `ARCH-ENT-01`, `02` | `Onshape` `2060` aluminum extrusion cube (`≤ 400 × 400 × 400 mm`); 2× `150 mm` (`1 mm/rev`, `≤ 10 mm/s`) linear stages + 1× `±180°` rotary stage + 3× axis limit switches; `M3`/`M5` fixture mounts; IP20 enclosure with `XT30`, USB-C, `microSD` access, and E-Stop. |
+| `DES-ELM-05` | `ESP32-S3` Autonomous Firmware (`cfb-fw`) | `ARCH-ENT-04` | Dual-core RTOS: Core 1 runs deterministic stepper/Dynamixel trajectory, `3×` limit/force (`100%`) safety halt, and `10–100 Hz` sampling; Core 0 runs `≤ 24 h` autonomous repetitive thermal/fatigue state machine, flushed `microSD` CSV logging, and `USB-CDC` / `WebSerial` / `WebBLE` comms (`500 ms` watchdog). |
+| `DES-ELM-06` | Multi-Persona Host Suite (`cfb-host`) | `ARCH-ENT-07` | (1) **Python API** (`cfb` SDK for Aon), (2) **Python Desktop GUI** (for Lian), and (3) **Zero-Install Static Web App** over **`WebSerial` (USB-C) & `WebBLE`** (for Pizza, with live attach/detach & `microSD` log download). |
 
 ### 4) Define the necessary design enablers.
 *NOTE 7: Standards, equations, algorithms, design rules, heuristics.*
 
 * **Draft Entry:**
-  * **Standards:** IPC-2221 (PCB trace width/clearance for motor & heater currents), ISO 13850 (E-Stop principles), USB-IF ESD/power guidelines.
-  * **Analytical Models / Equations:** Beam deflection calculation for aluminum frame stiffness (`δ = FL³ / 3EI`), PID tuning model for thermal stage, ADC effective number of bits (ENOB) & load-cell sensitivity calculation (`ΔV = V_exc · S · F / F_max`).
+  * **Standards:** IPC-2221 (PCB trace width for `XT30` `12 V` rail, `3×` steppers, and `2.5 A` heater), ISO 13850 (E-Stop principles), USB-IF ESD guidelines.
+  * **Analytical Models / Equations:** Leadscrew kinematics (`v ≤ 10 mm/s` at `p = 1 mm/rev` ⇒ `≤ 600 RPM`), PI/PID thermal cycling (`Ambient (20–40 °C) to 120 °C`), `HX711` / 24-bit AFE user sensitivity scaling (`ΔV = V_exc · S · F / F_rated`), and `microSD` storage budget (`100 Hz × 64 B/row × 86,400 s ≈ 553 MB / 24 hours`).
 
 ### 5) Examine design alternatives.
 *NOTE 8–9: Trade-offs and NDI/COTS reuse.*
 
-* **Draft Entry (Key Element-Level Trade-Offs — `[INFO NEEDED: Finalize selections]`):**
-  * *Load Cell ADC:* `HX711` (low cost, max 80 SPS, limited noise immunity) vs. `ADS1256` / `ADS1232` (higher SPS, better noise/PGA, higher cost).
-  * *Dynamixel Bus Bridge:* Dedicated USB-UART bridge IC (`FT232RL`/`CP2102N`) + MCU via USB hub vs. MCU native USB-CDC bridging/controlling Dynamixel directly (eliminates hub IC, enables MCU-side safety interlocks).
-  * *Heater Supply:* Low-voltage DC (24V DC cartridge/silicone pad — much safer for lab prototyping) vs. Mains 220 VAC + SSR (higher power, stricter safety/insulation requirements). **Draft Recommendation:** 24V DC heater if thermal power requirement (`[INFO NEEDED: Watts]`) allows.
-  * *NDI / COTS Reuse:* Reuse existing aluminum profiles, Dynamixel servos, linear stages, and load cells.
+* **Draft Entry (Key Element-Level Trade-Offs — Finalized in `Rev 0.3`):**
+  * *Load Cell ADC:* Selected **2× onboard `HX711`** (`10 Hz` low-noise baseline / `80 Hz` selectable) for ultra-low BOM cost and simplicity, paired with **2× external digital module ports** so `≥ 100 Hz` 24-bit AFEs (`CS1237` / `ADS1220`) can plug in whenever higher bandwidth is needed.
+  * *Power Connector:* Selected polarized **`XT30`** (`12 V, 5 A` nominal supply; connector rated `≥ 15 A`) with an optional `XT30`-to-barrel-jack adapter cable for lab convenience.
+  * *Actuation Flexibility:* Integrated **both** `12 V` `TTL`/`RS-485` Dynamixel 2.0 buses **and** `3×` socketed `A4988` StepStick headers + `3×` axis limit inputs on `CFB-MAIN-v1`.
+  * *Zero-Install Web & 24-Hour Endurance:* Selected **`WebSerial` (USB-C) + `WebBLE`** static browser UI backed by **autonomous `ESP32-S3` repetitive test execution and onboard `microSD` CSV logging**.
 
 ### 6) Refine or define the interfaces between the system elements and with external entities.
 *NOTE 10: Detailed Interface Control Definitions (ICDs).*
@@ -895,28 +898,29 @@ flowchart LR
 
 | ICD ID | Source Element | Target Element | Physical / Connector | Protocol / Signal | Electrical / Mechanical Spec |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `DES-ICD-01` | Host PC | `DES-ELM-01` (Main PCB) | Panel-mount USB-C | USB-CDC Serial | 5V logic/VBUS sense; ESD protected |
-| `DES-ICD-02` | `DES-ELM-01` | Dynamixel Motors (`DES-ELM-04`) | Keyed Molex/JST 3- or 4-pin | Half-duplex TTL or RS-485 | `[INFO NEEDED: 12V or 24V, max A, baud]` |
-| `DES-ICD-03` | `DES-ELM-01` | `DES-ELM-02` (Load Cell AFE) | Shielded keyed 6-pin | SPI / I2C + DRDY | 3.3V/5V low-noise rail |
-| `DES-ICD-04` | `DES-ELM-01` | `DES-ELM-03` (Thermal Mod) | Keyed power + signal conn | PWM/Enable + SPI/Analog + Fault | `[INFO NEEDED: 24V DC, max A]` |
-| `DES-ICD-05` | Limit Switches | `DES-ELM-01` | Keyed JST-XH 3-pin | Digital NC (Normally Closed) | Fail-safe open-wire detection |
-| `DES-ICD-06` | E-Stop Switch | Power Rail (`DES-ELM-01`) | Panel-mount latching NC | Hardwired relay coil interrupt | Cuts motor & heater power directly |
-| `DES-ICD-07` | `DES-ELM-01` | External SUT (Aux) | Keyed 6-pin header | I2C/SPI + Sync Trigger | 3.3V logic, ESD protected |
-| `DES-ICD-08` | `DES-ELM-04` | Custom 3D-Printed Fixtures | `[INFO NEEDED: M4/M5 bolt grid]` | Mechanical datum | Documented CAD template |
+| `DES-ICD-01` | Host Client | `DES-ELM-01` (`ESP32-S3`) | Panel-mount USB-C & BLE 5.0 | `USB-CDC` / `WebSerial` / `WebBLE` | 5V VBUS ESD protected; attach/detach safe during `24 h` runs |
+| `DES-ICD-02` | `DES-ELM-01` | Dynamixel Actuators (`DES-ELM-04`) | Keyed `JST` / Dynamixel 3P & 4P | Dual `Half-Duplex TTL` & `RS-485` (`Dynamixel 2.0`) | `12 V DC` E-Stop switched rail; supports any `12 V` Dynamixel |
+| `DES-ICD-03` | `DES-ELM-01` | Load Cells & Ext Modules (`DES-ELM-02`) | 2× `JST` 4P (Onboard `HX711`) + 2× `JST` 5/6P (Ext) | Analog Bridge (`10/80 Hz`) + Digital Ext (`≥ 100 Hz`) | Filtered `HX711` excitation + `3.3 V`/`5 V` expansion power |
+| `DES-ICD-04` | `DES-ELM-01` | PCB Heater (`DES-ELM-03`) | Keyed `JST` 2P power + 2/3P sensor | Low-side MOSFET PWM + `≥ 150 °C` NTC/Active Thermistor | `12 V DC`, `≤ 30 W` (`2.5 A` max), **`Ambient–120 °C`** repetitive cycling |
+| `DES-ICD-05` | 3-Axis Limit Switches | `DES-ELM-01` | 3× Keyed `JST` 3-pin (Axis 1, 2, 3) | Digital NC (Normally Closed) w/ RC filter | 1 channel per axis; fail-safe open-wire halt (`≤ 50 ms`) |
+| `DES-ICD-06` | `12 V` PSU & E-Stop | Power Rail (`DES-ELM-01`) | **`XT30`** Inlet (+ Barrel Adapter) & NC E-Stop | Hardwired power relay interrupt | `12 V, 5 A` nominal input; E-Stop cuts motor & heater rails in `≤ 100 ms` |
+| `DES-ICD-07` | `DES-ELM-01` | External `TLV` Mag SUT | Keyed `JST` / Dynamixel 3P & 4P | `Dynamixel 2.0` (`TTL` & `RS-485`) | Interfaces directly with `STM32`-based `TLV` 3-axis magnetic sensor |
+| `DES-ICD-08` | `DES-ELM-04` (`2060` Frame) | Custom 3D-Printed Fixtures | `M3` & `M5` fastener pattern | Mechanical T-slot / carriage datum | `≤ 400 × 400 × 400 mm` envelope; `≤ 15 min` swap; `Onshape` template |
+| `DES-ICD-09` | `DES-ELM-01` (`3× A4988` Sockets) | 3-Axis Stepper Motors (`DES-ELM-04`) | 3× Keyed `JST` 4-pin (`1A, 1B, 2A, 2B`) | Bipolar Stepper Coil Drive (`STEP`/`DIR`/`EN`) | `12 V` VMOT (E-Stop switched) + `100 µF` per-socket bulk decoupling |
 
 ### 7) Establish the design artefacts.
 *NOTE 11: Formalized artefacts per technology.*
 
 * **Draft Entry (Planned Design Artefacts):**
-  * **Electronics:** KiCad/Altium schematics, PCB layout, Gerber/Drill/CPL files, BOM (with LCSC/DigiKey MPNs), wiring harness diagram.
-  * **Mechanics:** CAD assembly (STEP/native), 2D drawings for frame cuts, STL/STEP templates for custom fixture mounting plate, enclosure files.
-  * **Firmware & Software:** Git repositories (`firmware/`, `host_sw/`), communication protocol specification, API docs.
-  * **Operations:** Assembly guide, Calibration SOP, Safety & Quick-Start guide.
+  * **Electronics (`EasyEDA` / `JLCPCB`):** Schematics, 4-layer PCB layout (`CFB-MAIN-v1`), Gerber/Drill/BOM/CPL files, `XT30` + `JST` harness pinout table.
+  * **Mechanics (`Onshape`):** `2060` frame assembly (`≤ 400 × 400 × 400 mm`), `M3`/`M5` custom fixture mounting template (STEP/STL), IP20 controller enclosure with `microSD` & `XT30` cutouts.
+  * **Firmware & Software:** `ESP32-S3` firmware (`firmware/`), Python API + Python GUI (`software/python/`), and Zero-Install `WebSerial`/`WebBLE` Web UI (`software/web/`).
+  * **Operations:** Assembly guide, user load-cell calibration SOP, `24-hour` repetitive adhesive test guide, Safety & Quick-Start guide.
 
 ### 8) Capture the design.
 *NOTE 12: Sufficient to procure or realise the system elements.*
 
-* **Draft Entry:** All design artefacts above will be committed to the `Configurable Force Bench` repository under structured folders (`/docs`, `/hardware/pcb`, `/hardware/cad`, `/firmware`, `/software`) prior to fabrication.
+* **Draft Entry:** All design artefacts above will be committed to the `Configurable-Force-Bench` repository under structured folders (`/docs`, `/hardware/pcb`, `/hardware/cad`, `/firmware`, `/software`) prior to the Week-2 CDR `JLCPCB` order.
 
 ---
 
@@ -929,53 +933,43 @@ flowchart LR
 ### 3) Combine the analyses and assessments into an overall evaluation to select a preferred system design solution.
 
 * **Draft Entry (CDR Design Evaluation Plan — Tasks c.1–c.3):**
-  * Perform peer Schematic & PCB Design Rule Check (DRC) + Electrical Rule Check (ERC) focusing on power rail current capacity, ground partitioning, and safety interlock fail-safe behavior.
-  * Perform mechanical clearance & thermal-isolation review (verify 3D-printed parts do not exceed glass transition temperature `T_g` during adhesive tests).
-  * Assess Design for Manufacturability (DFM) and Design for Assembly (DFA) against selected PCB fab capabilities.
-  * Conduct risk review (FMEA) covering `SC-05` (over-force), `SC-06` (thermal runaway), and `SC-07` (power/comms loss).
-  * `[INFO NEEDED: Record actual CDR evaluation results once schematics/CAD are drafted]`
+  * Perform `EasyEDA` DRC + ERC focusing on `XT30` `12 V` (`5 A` nom.) rail routing, `3× A4988` VMOT decoupling, `2.5 A` (`30 W`) heater MOSFET thermal copper pour, `HX711` analog separation, and hardware E-Stop fail-safe behavior.
+  * Verify `Onshape` `400 × 400 × 400 mm` envelope clearances, `150 mm` (`≤ 10 mm/s`) linear travel & 3-axis limit switch mounts, and **`PEEK`/`PTFE`/`FR-4` thermal standoff isolation** ensuring 3D-printed `PLA`/`PETG` mounts stay below `T_g` and the load cell is isolated from the **`120 °C`** PCB heater.
+  * Check `JLCPCB` DFM/PCBA BOM against the confirmed **`10,000 THB/set`** budget target.
+  * Conduct FMEA covering `SC-05` (`100%` load-cell overload / 3-axis limits), `SC-06` (thermistor fault), and `SC-07` (host disconnect or power loss during `24-hour` `microSD`-logged fatigue run).
+  * `[INFO NEEDED: Record CDR evaluation results once EasyEDA schematics and Onshape CAD are completed]`
 
 ---
 
 ## d) Manage results of design definition. This activity consists of the following tasks.
 
 ### 1) Obtain agreement on the design.
-* **Draft Entry:** `[INFO NEEDED: CDR Approval Sign-off before PCB fabrication order]`
+* **Draft Entry:** `[INFO NEEDED: CDR Approval Sign-off before JLCPCB fabrication order]`
 
 ### 2) Map design characteristics up to the system elements.
 *NOTE 16–17: Traceability up to architectural entities and feedback to architecture.*
 
-* **Draft Entry:** Each `DES-ELM-01`–`06` maps directly to `ARCH-ENT-01`–`07` (see Section 6.4.5(b.1–b.3)). Any physical constraints discovered during PCB layout or CAD (e.g., enclosure thermal buildup or connector clearances) will be fed back to update Clause 6.4.4 architecture views.
+* **Draft Entry:** Each `DES-ELM-01`–`06` maps directly to `ARCH-ENT-01`–`07` (see Section 6.4.5(b.1–b.3)). Any physical constraints discovered during `EasyEDA` layout or `Onshape` CAD will be fed back to update Clause 6.4.4 architecture views.
 
 ### 3) Record key design decisions and the rationale.
 * **Draft Entry:**
-  * `DES-DEC-01`: Use Normally-Closed (NC) limit switches (`DES-ICD-05`) so a broken wire triggers a safe fault rather than silent over-travel.
-  * `DES-DEC-02`: `[INFO NEEDED: Record final MCU, ADC, heater voltage, and connector family choices]`
+  * `DES-DEC-01`: Use 3 Normally-Closed (NC) axis limit switches (`DES-ICD-05`) with `JST` connectors so a broken wire or unplugged harness triggers an immediate safe halt.
+  * `DES-DEC-02`: Selected **`ESP32-S3`** MCU (`WebSerial` + `WebBLE`), **`XT30`** `12 V` (`5 A` nom.) inlet, **dual `TTL` + `RS-485` `12 V` Dynamixel 2.0** transceivers + **`3× A4988` StepStick sockets**, **2× onboard `HX711` (`10/80 Hz`)** + **2× external `≥ 100 Hz`-capable module ports**, **`12 V` / `≤ 30 W` PCB heater** (**`Ambient (20–40 °C) to 120 °C`** with thermal-barrier standoffs), **onboard `microSD` slot** for `≤ 24-hour` autonomous repetitive tests, hand-crimpable **`JST`** connectors, and **`EasyEDA` + `Onshape` + `JLCPCB`** (`≤ 10,000 THB/set`).
 
 ### 4) Maintain traceability of the system design.
 * **Draft Entry:** End-to-end bi-directional traceability chain: `BMA-*` ↔ `STK-*` ↔ `STN-*` ↔ `STR-*` ↔ `SYS-*` ↔ `ARCH-ENT-*` ↔ `DES-ELM-*` / `DES-ICD-*`.
 
 ### 5) Provide key artefacts that have been selected for baselines.
-* **Draft Entry:** Baseline Candidates (Design Baseline / CDR): Schematics, PCB Gerbers & BOM, Mechanical CAD & Fixture Datum Drawing, ICD Table, Firmware/Host Protocol Spec, and Verification Plan.
+* **Draft Entry:** Baseline Candidates (Design Baseline / CDR): `EasyEDA` Schematics & `JLCPCB` Gerbers/BOM, `Onshape` `2060` Frame & `M3`/`M5` Fixture Template, 9-item ICD Table, `ESP32-S3` Autonomous Firmware & `WebSerial`/`WebBLE`/Python Protocol Spec, and Verification Plan.
 
 ---
 
 # Information Needed Checklist
 
-To complete this worksheet together and lock the baselines, let's fill in the following details:
+All **27 stakeholder and engineering questions (`Q-01`–`Q-27`)** have been answered and integrated in `Rev 0.3` (`v0.3.0-pdr-candidate`). **Zero blocking technical TBDs remain** — schematic capture (`EasyEDA`), CAD (`Onshape`), and firmware (`ESP32-S3`) can proceed immediately. Only formal review-gate items remain:
 
-1. **Project & Governance (6.4.1 / 6.4.2)**
-   * Author name(s), Technical Lead, and Lab PI name.
-   * Target budget cap (THB or USD) and target milestone dates (PDR, CDR, prototype build).
-2. **Existing Hardware Inventory & Constraints (6.4.2 / 6.4.3)**
-   * Exact Dynamixel motor model(s), supply voltage (12V vs. 24V), and bus type (TTL vs. RS-485, Protocol 1.0 vs. 2.0).
-   * Current linear stage travel range, leadscrew pitch/resolution, and aluminum extrusion profile size (e.g., 2020 or 3030).
-   * Single-axis load cell model(s), rated force capacity (e.g., 5 N, 20 N, 50 N), and required accuracy/sampling rate.
-3. **Thermal & Adhesive Testing Specs — Pizza's Use Case (6.4.2 / 6.4.3)**
-   * Target temperature range (e.g., Ambient to 150 °C?), accuracy/stability (±°C), ramp rate, heater power (Watts), and typical automated run duration.
-4. **SUT & Host Software Integration (6.4.2 / 6.4.3 / 6.4.5)**
-   * Does the 3-axis magnetic sensor connect directly to the CFB PCB (I2C/SPI) or separately to the Host PC? Any magnetic-field clearance requirements?
-   * Preferred host software stack (Python script/API, GUI, ROS2, MATLAB?).
-5. **Architecture & Component Preferences (6.4.4 / 6.4.5)**
-   * Preference between `ARCH-CAND-01` (single all-in-one PCB) vs. `ARCH-CAND-02` (core mainboard + remote load-cell AFE + modular thermal board).
-   * Preferred MCU family (e.g., STM32, ESP32, RP2040), ECAD tool (KiCad/Altium), and MCAD tool (SolidWorks/Fusion 360).
+1. **PDR Review Gate (Target: Week 1)**
+   * Finalize/confirm provisional solution-class trade-off weights (`Q-21`/`Q-27`, currently `30/25/20/15/10%`).
+   * Conduct stakeholder walkthrough and record PDR baseline sign-off (`StRS`, `SyRS`, `Architecture`) with **Dhamdhawach Horsuwan** & **Prof. Poramate Manoonpong**.
+2. **CDR Review Gate (Target: Week 2, Pre-`JLCPCB` Order)**
+   * Complete `EasyEDA` DRC/ERC and `Onshape` `400 × 400 × 400 mm` clearance checks and record CDR approval sign-off.

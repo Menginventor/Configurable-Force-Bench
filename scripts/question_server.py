@@ -474,7 +474,7 @@ APP_HTML = r"""<!DOCTYPE html>
         <span>Question Sheet &amp; To-Do</span>
       </a>
       <div class="tabs">
-        <button class="tab-btn active" id="tab-questions" type="button">Questions (<span id="tab-q-count">0/21</span>)</button>
+        <button class="tab-btn active" id="tab-questions" type="button">Questions (<span id="tab-q-count">0/27</span>)</button>
         <button class="tab-btn" id="tab-todos" type="button">Problems &amp; To-Do (<span id="tab-t-count">0</span>)</button>
       </div>
     </div>
@@ -492,7 +492,7 @@ APP_HTML = r"""<!DOCTYPE html>
       <div class="progress-box">
         <div class="progress-top">
           <span>Completion</span>
-          <span id="progress-text">0 / 21 (0%)</span>
+          <span id="progress-text">0 / 27 (0%)</span>
         </div>
         <div class="progress-bar"><div id="progress-fill" class="progress-fill" style="width:0%"></div></div>
       </div>
@@ -647,9 +647,16 @@ APP_HTML = r"""<!DOCTYPE html>
         navEl.appendChild(a);
       }
       const pct = total ? Math.round((done / total) * 100) : 0;
+      const pending = total - done;
       document.getElementById("progress-text").textContent = `${done} / ${total} (${pct}%)`;
       document.getElementById("progress-fill").style.width = `${pct}%`;
       document.getElementById("tab-q-count").textContent = `${done}/${total}`;
+      const chipAll = document.querySelector('.filter-chip[data-filter="all"]');
+      const chipTodo = document.querySelector('.filter-chip[data-filter="unanswered"]');
+      const chipDone = document.querySelector('.filter-chip[data-filter="answered"]');
+      if (chipAll) chipAll.textContent = `All (${total})`;
+      if (chipTodo) chipTodo.textContent = `To-Do (${pending})`;
+      if (chipDone) chipDone.textContent = `Done (${done})`;
       const openTodos = state.todos.filter(t => !t.done).length;
       document.getElementById("tab-t-count").textContent = `${openTodos} open`;
     }

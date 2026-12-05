@@ -26,7 +26,7 @@ DOCS_DIR = ROOT / "docs"
 PDF_DIR = ROOT / "pdf"
 WORKSHEET_PATH = ROOT / "System_Process_Design_Worksheet.md"
 
-ASSET_VER = "0.1.0"
+ASSET_VER = "0.3.0"
 SYSTEM_NAME = "Configurable Force Bench (CFB)"
 ORGANIZATION = "BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC"
 
@@ -107,9 +107,9 @@ def get_documents(revision: str) -> list[dict]:
             "summary": (
                 "Transforms stakeholder requirements into system boundaries, core functions (F1–F6), "
                 "18 verifiable technical requirements (SYS-*), TPMs (TPM-01–05), Mermaid system "
-                "architecture block diagram, design elements (DES-ELM-01–06), and 8 ICDs."
+                "architecture block diagram, design elements (DES-ELM-01–06), and 9 ICDs."
             ),
-            "highlights": ["ISO 15288 §6.4.3–6.4.5", "18 SYS Req.", "TPM-01–05", "8 ICDs"],
+            "highlights": ["ISO 15288 §6.4.3–6.4.5", "18 SYS Req.", "TPM-01–05", "9 ICDs"],
         },
         {
             "slug": "rtm",
@@ -552,31 +552,31 @@ def render_index_page(
     <section class="kpi-strip" aria-label="Key System Highlights">
       <div class="kpi-card">
         <div class="kpi-val">2L + 1R</div>
-        <div class="kpi-lbl">3-DOF Kinematics (STR-01)</div>
+        <div class="kpi-lbl">150mm ≤10mm/s + ±180° (STR-01)</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-val">1-Axis LC</div>
-        <div class="kpi-lbl">Cost-Effective Sensing (STR-02)</div>
+        <div class="kpi-val">2+2 AFE</div>
+        <div class="kpi-lbl">2× HX711 + 2× Ext (STR-02)</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-val">No UTD2</div>
-        <div class="kpi-lbl">Integrated Dynamixel PCB (STR-05)</div>
+        <div class="kpi-val">DXL+Step</div>
+        <div class="kpi-lbl">TTL/485 + 3× A4988 (STR-05)</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-val">Modular</div>
-        <div class="kpi-lbl">Thermal Cycling Stage (STR-03)</div>
+        <div class="kpi-val">≤24 Hr</div>
+        <div class="kpi-lbl">120°C + microSD (STR-03)</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-val">10 / 18</div>
         <div class="kpi-lbl">StRS / SyRS Requirements</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-val">8 ICDs</div>
-        <div class="kpi-lbl">Preliminary Interfaces</div>
+        <div class="kpi-val">9 ICDs</div>
+        <div class="kpi-lbl">XT30 · JST · WebBLE</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-val">{open_items} TBDs</div>
-        <div class="kpi-lbl">Open [INFO NEEDED] Items</div>
+        <div class="kpi-val">{open_items} Gates</div>
+        <div class="kpi-lbl">PDR/CDR Sign-Off Items</div>
       </div>
     </section>
 

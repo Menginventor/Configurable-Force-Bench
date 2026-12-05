@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>System Requirements Specification (SyRS) — Rev 0.1 | Configurable Force Bench</title>
+  <title>System Requirements Specification (SyRS) — Rev 0.3 | Configurable Force Bench</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/style.css?v=0.1.0" />
+  <link rel="stylesheet" href="assets/style.css?v=0.3.0" />
   <style>
     @page {
       size: A4 portrait;
@@ -24,7 +24,7 @@
         vertical-align: bottom;
       }
       @top-right {
-        content: "Rev 0.1 · Configurable Force Bench";
+        content: "Rev 0.3 · Configurable Force Bench";
         font-family: "Inter", "Segoe UI", Arial, sans-serif;
         font-size: 7.5pt;
         color: #64748b;
@@ -89,7 +89,7 @@
       <a class="btn" href="docs/SyRS.md" target="_blank" rel="noopener" title="View source Markdown">.md</a>
       <button id="theme-toggle" class="btn" type="button">☾ Dark</button>
       <button id="print-pdf-btn" class="btn" type="button" title="Print directly from browser">🖨 Print</button>
-      <a class="btn btn-primary" href="pdf/03-syrs-rev0.1.pdf" target="_blank" rel="noopener" title="Open/Download verified A4 PDF">⬇ Download PDF</a>
+      <a class="btn btn-primary" href="pdf/03-syrs-rev0.3.pdf" target="_blank" rel="noopener" title="Open/Download verified A4 PDF">⬇ Download PDF</a>
     </div>
   </header>
 
@@ -119,7 +119,7 @@
         <header class="doc-cover">
           <div class="doc-cover-eyebrow">
             <span class="doc-code">DOC-03 / SyRS</span>
-            <span class="rev-pill">Revision 0.1 · Working Draft (Pre-Baseline)</span>
+            <span class="rev-pill">Revision 0.3 · PDR Baseline Candidate (All 27 Q&amp;A Inputs Integrated)</span>
           </div>
           <h1>System Requirements Specification (SyRS)</h1>
           <p class="doc-cover-subtitle">Configurable Force Bench (CFB)</p>
@@ -130,11 +130,11 @@
             </div>
             <div class="meta-item">
               <span class="meta-label">Document Revision</span>
-              <span class="meta-value">Revision 0.1 (Working Draft (Pre-Baseline))</span>
+              <span class="meta-value">Revision 0.3 (PDR Baseline Candidate (All 27 Q&amp;A Inputs Integrated))</span>
             </div>
             <div class="meta-item">
               <span class="meta-label">Updated</span>
-              <span class="meta-value">2026-12-03</span>
+              <span class="meta-value">2026-12-06</span>
             </div>
             <div class="meta-item">
               <span class="meta-label">Source File</span>
@@ -169,31 +169,31 @@
 <hr>
 <h2 id="2-system-functional-boundary-external-flows">2. System Functional Boundary &amp; External Flows</h2>
 <ul>
-<li><strong>Inside SoI (Configurable Force Bench):</strong> Mechanical frame (aluminum profiles), 2-axis linear stages + 1-axis rotational stage (actuators + limit switches), single-axis load cell assembly, modular heating/temperature stage, custom integrated Controller/Power/AFE PCB(s), enclosure, E-Stop, internal harnesses, firmware, and host control/logging software package.</li>
-<li><strong>Outside SoI (External Entities):</strong> Lab AC wall outlet, Host PC hardware/OS, Specimen / Sensor Under Test (SUT), user-specific 3D-printed custom fixtures (interface defined by SoI), human operator.</li>
+<li><strong>Inside SoI (Configurable Force Bench):</strong> Portable <code>2060</code> aluminum extrusion frame (<code>≤ 400 × 400 × 400 mm</code>), 2-axis linear leadscrew stages (<code>150 mm</code>, <code>1 mm/rev</code>, <code>≤ 10 mm/s</code>) + 1-axis rotational stage (<code>±180°</code>) + 3 axis limit switches, interchangeable single-axis load cell assembly (<code>2×</code> onboard <code>HX711</code> + <code>2×</code> external module ports), modular <strong><code>Ambient–120 °C</code> (<code>≤ 30 W</code>)</strong> PCB heating stage with thermal standoffs, custom <code>ESP32-S3</code> Controller PCB (<code>XT30</code> <code>12 V</code> inlet, dual <code>TTL</code>/<code>RS-485</code>, <code>3× A4988</code> StepStick sockets, onboard <code>microSD</code> logger), enclosure, E-Stop, <code>JST</code> harnesses, firmware, and multi-persona host suite (Python API, Python GUI, Zero-Install WebSerial/WebBLE UI).</li>
+<li><strong>Outside SoI (External Entities):</strong> External <code>12 V DC</code> (<code>5 A</code> nominal) adapter / SMPSU (connected to <code>220 VAC 50 Hz</code> mains), Host PC / browser client, Specimen / Sensor Under Test (e.g., <code>STM32</code>-based <code>TLV</code> 3-axis magnetic sensor), user-specific 3D-printed custom fixtures (<code>M3</code>/<code>M5</code> interface defined by SoI), human operator (<code>20–40 °C</code> ambient lab environment).</li>
 <li><strong>Boundary Flows:</strong></li>
-<li><em>Electrical:</em> <code>220 VAC 50 Hz</code> input (or regulated DC brick input <span class="info-needed-badge">INFO NEEDED: internal vs external PSU</span>).</li>
-<li><em>Data:</em> USB (or Ethernet) bidirectional command/telemetry stream with Host PC; optional digital sync/I2C/SPI port to SUT.</li>
-<li><em>Mechanical:</em> Standardized bolted mounting pattern on stage carriage and baseplate; reaction forces absorbed by frame.</li>
-<li><em>Thermal:</em> Controlled conductive/convective heat transfer at adhesive test surface; passive/active heat dissipation to lab ambient.</li>
-<li><em>Procedural:</em> Homing, tare/calibration, test profile execution, fault reset.</li>
+<li><em>Electrical:</em> Regulated <code>12 V DC</code> (<code>5 A</code> nominal) input via polarized <strong><code>XT30</code></strong> power connector (with optional <code>XT30</code>-to-DC-barrel-jack adapter cable).</li>
+<li><em>Data:</em> USB-C (<code>USB-CDC</code> / <code>WebSerial</code>) and <strong><code>ESP32-S3</code> BLE (<code>WebBLE</code>)</strong> command/telemetry/log-download link with Host PC/browser; native <code>12 V</code> <code>TTL</code> and <code>RS-485</code> <code>Dynamixel 2.0</code> bus interfacing with external <code>STM32</code>-based SUTs (<code>TLV</code> sensor); 2 external module expansion ports; removable <code>microSD</code> CSV log media.</li>
+<li><em>Mechanical:</em> Standardized <code>M3</code> and <code>M5</code> bolted mounting pattern on <code>2060</code> frame and stage carriages within a <code>400 × 400 × 400 mm</code> envelope; reaction forces absorbed by frame.</li>
+<li><em>Thermal:</em> <code>20–40 °C</code> ambient operating environment; controlled <strong><code>Ambient–120 °C</code> (<code>≤ 30 W</code>)</strong> conductive heat-up and passive ambient cool-down cycles at Pizza's PCB heater stage over up to <code>24 hours</code> per sample.</li>
+<li><em>Procedural:</em> Homing (3 axis limits), tare/calibration, manual/scripted sweep or <code>≤ 24 h</code> autonomous repetitive run, fault reset (<code>≤ 30 min</code> fault recovery).</li>
 </ul>
 <hr>
 <h2 id="3-system-modes-core-functions">3. System Modes &amp; Core Functions</h2>
 <ul>
-<li><strong>F1 — Multi-Axis Motion Control:</strong> Home, jog, and execute coordinated 2-axis linear (<code>X</code>, <code>Z</code> or <code>X</code>, <code>Y</code>) and 1-axis rotational (<code>θ</code>) trajectories in Manual and Automated modes.</li>
-<li><strong>F2 — Force Acquisition &amp; Conditioning:</strong> Excite, amplify, digitize, filter, tare, and calibrate single-axis load cell output.</li>
-<li><strong>F3 — Thermal Control (Modular):</strong> Measure stage temperature and regulate heater power via closed-loop control to follow programmable setpoints/ramps/soaks.</li>
-<li><strong>F4 — Time-Synchronized Logging &amp; Host Comms:</strong> Stream/log timestamped position, angle, force, temperature, and optional SUT sync signals over a single host link.</li>
-<li><strong>F5 — Safety Monitoring &amp; Interlock:</strong> Continuously monitor E-Stop, travel limit switches, force overload threshold, over-temperature, and watchdog heartbeat; transition to Safe/Fault state immediately upon violation.</li>
-<li><strong>F6 — Diagnostics &amp; Calibration (Enabling Function):</strong> Report subsystem health, bus status, and allow zeroing/scale-factor calibration.</li>
+<li><strong>F1 — Multi-Axis Motion Control:</strong> Home (via 3 dedicated limit-switch channels), jog, and execute coordinated 2-axis linear (<code>150 mm</code>, <code>≤ 10 mm/s</code>) and 1-axis rotational (<code>±180°</code>) trajectories across <code>12 V</code> Dynamixel (<code>TTL</code>/<code>RS-485</code>) or <code>3-ch</code> stepper (<code>A4988</code> StepStick) actuators.</li>
+<li><strong>F2 — Force Acquisition &amp; Conditioning:</strong> Excite, amplify, digitize, tare, and scale interchangeable single-axis load cells across 2 onboard <code>HX711</code> (<code>10/80 Hz</code>) channels and 2 external <code>≥ 100 Hz</code>-capable module ports, including adhesive pull-off/failure detection.</li>
+<li><strong>F3 — Thermal &amp; Repetitive Fatigue Control (Modular):</strong> Regulate Pizza's <code>≤ 30 W</code> PCB heater from <strong>ambient (<code>20–40 °C</code>) up to <code>120 °C</code></strong> and execute autonomous multi-hour (<code>≤ 24 h</code>) heat-up / cool-down / mechanical loading cycles until specimen failure.</li>
+<li><strong>F4 — Non-Volatile Logging &amp; Multi-Modal Comms:</strong> Stream live telemetry over USB-C (<code>USB-CDC</code> / <code>WebSerial</code>) and BLE (<code>WebBLE</code>), while logging timestamped cycle data to onboard <code>microSD</code>/flash so <code>24-hour</code> runs survive host disconnects.</li>
+<li><strong>F5 — Safety Monitoring &amp; Interlock:</strong> Continuously monitor hardware E-Stop, 3 axis travel limit switches, <code>100%</code> load-cell overload threshold, <code>&gt; 125–135 °C</code> over-temperature/open thermistor, and watchdog; transition to Safe/Fault state immediately upon violation.</li>
+<li><strong>F6 — Diagnostics &amp; Calibration (Enabling Function):</strong> Report subsystem health, bus/storage status, and allow zeroing/scale-factor calibration.</li>
 </ul>
 <hr>
 <h2 id="4-implementation-constraints">4. Implementation Constraints</h2>
 <ul>
-<li><a id="sys-const-01"></a><code>SYS-CONST-01</code>: Actuator communication bus shall natively interface with Dynamixel servos (<span class="info-needed-badge">INFO NEEDED: TTL 5V half-duplex or RS-485, baud rate</span>) on the custom PCB without external UTD2 hardware.</li>
-<li><a id="sys-const-02"></a><code>SYS-CONST-02</code>: Structural frame shall use standard aluminum extrusion (<span class="info-needed-badge">INFO NEEDED: profile size, e.g., 2020 or 3030</span>) with documented mounting hole spacing for 3D-printed fixtures.</li>
-<li><a id="sys-const-03"></a><code>SYS-CONST-03</code>: Load cell interface shall support standard 4-wire/6-wire Wheatstone bridge single-axis load cells.</li>
+<li><a id="sys-const-01"></a><code>SYS-CONST-01</code>: Custom PCB shall natively integrate <code>12 V</code> Dynamixel Protocol 2.0/1.0 (<strong>both <code>Half-Duplex TTL</code> and <code>RS-485</code></strong> without external UTD2), <strong><code>3×</code> StepStick (<code>A4988</code>-compatible) stepper driver sockets</strong>, and <strong><code>3</code> dedicated limit-switch input channels</strong> (1 per axis).</li>
+<li><a id="sys-const-02"></a><code>SYS-CONST-02</code>: Structural frame shall use <strong><code>2060</code> aluminum extrusion</strong> within a portable <strong><code>≤ 400 × 400 × 400 mm</code></strong> cube footprint, with documented <strong><code>M3</code> and <code>M5</code></strong> mounting interfaces for 3D-printed custom fixtures.</li>
+<li><a id="sys-const-03"></a><code>SYS-CONST-03</code>: Load cell conditioning architecture shall provide <strong>2 onboard <code>HX711</code> load-cell amplifiers</strong> (<code>10 Hz</code> baseline / <code>80 Hz</code> fast mode) plus <strong>2 external module ports</strong> supporting higher-speed (<code>≥ 100 Hz</code>) AFE modules or auxiliary sensors.</li>
 </ul>
 <hr>
 <h2 id="5-technical-system-requirements">5. Technical System Requirements</h2>
@@ -214,128 +214,128 @@
 <tr>
 <td style="text-align: left;"><a id="sys-func-01"></a><span class="id-badge">SYS-FUNC-01</span></td>
 <td style="text-align: left;">Functional</td>
-<td style="text-align: left;">The system shall perform automated homing of both linear axes and the rotational axis upon user command using hardware limit/home sensors.</td>
+<td style="text-align: left;">The system shall perform automated homing of all 3 axes (2 linear + 1 rotary) upon user command using 3 dedicated hardware limit-switch channels (1 per axis).</td>
 <td style="text-align: center;">D</td>
-<td style="text-align: left;"><a href="strs.html#str-01"><code>STR-01</code></a></td>
+<td style="text-align: left;"><a href="strs.html#str-01"><code>STR-01</code></a>, <a href="strs.html#str-06"><code>STR-06</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="sys-func-02"></a><span class="id-badge">SYS-FUNC-02</span></td>
 <td style="text-align: left;">Functional</td>
-<td style="text-align: left;">The system shall execute scripted multi-axis trajectories (position/velocity waypoints) synchronized with force and temperature acquisition.</td>
+<td style="text-align: left;">The system shall execute scripted multi-axis trajectories and standalone autonomous repetitive test cycles (up to <code>24 hours</code> per sample until specimen failure) synchronized with force, temperature, and SUT acquisition.</td>
 <td style="text-align: center;">D, T</td>
 <td style="text-align: left;"><a href="strs.html#str-01"><code>STR-01</code></a>, <a href="strs.html#str-03"><code>STR-03</code></a>, <a href="strs.html#str-08"><code>STR-08</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="sys-func-03"></a><span class="id-badge">SYS-FUNC-03</span></td>
 <td style="text-align: left;">Functional</td>
-<td style="text-align: left;">The system shall provide software tare (zero-offset) and linear calibration scaling for interchangeable single-axis load cells.</td>
+<td style="text-align: left;">The system shall provide software tare (zero-offset) and user-configurable linear calibration scaling for interchangeable single-axis load cells.</td>
 <td style="text-align: center;">D, T</td>
 <td style="text-align: left;"><a href="strs.html#str-02"><code>STR-02</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="sys-func-04"></a><span class="id-badge">SYS-FUNC-04</span></td>
 <td style="text-align: left;">Functional</td>
-<td style="text-align: left;">When the thermal module is attached, the system shall execute closed-loop temperature control following programmable ramp, soak, and cool-down profiles.</td>
+<td style="text-align: left;">When Pizza's PCB heater module is attached, the system shall execute closed-loop <code>Ambient (20–40 °C) to 120 °C</code> heating and passive ambient cool-down cycles coordinated with repetitive force loading until adhesive failure or cycle completion.</td>
 <td style="text-align: center;">T</td>
 <td style="text-align: left;"><a href="strs.html#str-03"><code>STR-03</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="sys-perf-01"></a><span class="id-badge">SYS-PERF-01</span></td>
 <td style="text-align: left;">Performance</td>
-<td style="text-align: left;">The linear translation stages shall provide a travel range of <span class="info-needed-badge">INFO NEEDED: e.g., ≥ 100 mm</span>, positioning repeatability of <span class="info-needed-badge">INFO NEEDED: e.g., ±0.05 mm</span>, and speed range <span class="info-needed-badge">INFO NEEDED: mm/s</span>.</td>
+<td style="text-align: left;">Each linear translation stage shall provide a usable travel range of <code>150 mm</code> via a <code>1 mm/rev</code> leadscrew at configurable speeds up to <code>10 mm/s</code> (or the installed actuator's speed limit), with actuator-governed positioning resolution.</td>
 <td style="text-align: center;">T</td>
 <td style="text-align: left;"><a href="strs.html#str-01"><code>STR-01</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="sys-perf-02"></a><span class="id-badge">SYS-PERF-02</span></td>
 <td style="text-align: left;">Performance</td>
-<td style="text-align: left;">The rotational stage shall provide an angular range of <span class="info-needed-badge">INFO NEEDED: e.g., 0–360° or ±180°</span> and angular repeatability of <span class="info-needed-badge">INFO NEEDED: e.g., ±0.2°</span>.</td>
+<td style="text-align: left;">The rotational stage shall provide an angular range of <code>±180°</code> with angular resolution and repeatability governed by the installed actuator (<code>12 V</code> Dynamixel servo or stepper motor).</td>
 <td style="text-align: center;">T</td>
 <td style="text-align: left;"><a href="strs.html#str-01"><code>STR-01</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="sys-perf-03"></a><span class="id-badge">SYS-PERF-03</span></td>
 <td style="text-align: left;">Performance</td>
-<td style="text-align: left;">The force measurement subsystem shall sample at <code>≥ <span class="info-needed-badge">INFO NEEDED: e.g., 80 Hz or 500 Hz</span></code> with effective resolution <code>≤ <span class="info-needed-badge">INFO NEEDED: e.g., 0.01 N</span></code> and full-scale error <code>≤ <span class="info-needed-badge">INFO NEEDED: e.g., ±0.5% FS</span></code>.</td>
+<td style="text-align: left;">The force measurement subsystem shall provide 2 onboard <code>HX711</code> load-cell amplifier channels (<code>10 Hz</code> baseline / <code>80 Hz</code> selectable) and 2 external module channels supporting up to <code>≥ 100 Hz</code> external AFE sampling.</td>
 <td style="text-align: center;">T</td>
 <td style="text-align: left;"><a href="strs.html#str-02"><code>STR-02</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="sys-perf-04"></a><span class="id-badge">SYS-PERF-04</span></td>
 <td style="text-align: left;">Performance</td>
-<td style="text-align: left;">The structural frame deflection under maximum rated load (<span class="info-needed-badge">INFO NEEDED: e.g., 50 N</span>) shall not exceed <span class="info-needed-badge">INFO NEEDED: e.g., 0.1 mm</span>.</td>
-<td style="text-align: center;">A, T</td>
+<td style="text-align: left;">The structural frame shall be constructed from <code>2060</code> aluminum extrusion within a portable <code>≤ 400 × 400 × 400 mm</code> envelope providing rigid <code>M3</code>/<code>M5</code> fixture mounting interfaces across a <code>20–40 °C</code> ambient operating range.</td>
+<td style="text-align: center;">I, A</td>
 <td style="text-align: left;"><a href="strs.html#str-02"><code>STR-02</code></a>, <a href="strs.html#str-04"><code>STR-04</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="sys-perf-05"></a><span class="id-badge">SYS-PERF-05</span></td>
 <td style="text-align: left;">Performance</td>
-<td style="text-align: left;">The thermal module shall control specimen temperature from ambient to <span class="info-needed-badge">INFO NEEDED: e.g., 150 °C</span> within <code>± <span class="info-needed-badge">INFO NEEDED: e.g., 1.0 °C</span></code> steady-state error.</td>
+<td style="text-align: left;">The thermal module shall regulate a <code>≤ 30 W</code> (<code>12 V DC</code>) custom PCB heater from ambient (<code>20–40 °C</code>) up to <code>120 °C</code> using <code>≥ 150 °C</code>-rated NTC thermistor or active thermistor IC feedback.</td>
 <td style="text-align: center;">T</td>
 <td style="text-align: left;"><a href="strs.html#str-03"><code>STR-03</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="sys-int-01"></a><span class="id-badge">SYS-INT-01</span></td>
 <td style="text-align: left;">Interface</td>
-<td style="text-align: left;">The controller PCB shall provide a single USB-C (or USB-B) interface to the Host PC for all motion, force, thermal, and diagnostic communications.</td>
+<td style="text-align: left;">The <code>ESP32-S3</code> controller PCB shall provide USB-C (<code>USB-CDC</code> / <code>WebSerial</code>) and Bluetooth Low Energy (<code>WebBLE</code>) host interfaces supporting Python API, Python GUI, and zero-install Web UI clients.</td>
 <td style="text-align: center;">I, D</td>
 <td style="text-align: left;"><a href="strs.html#str-05"><code>STR-05</code></a>, <a href="strs.html#str-08"><code>STR-08</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="sys-int-02"></a><span class="id-badge">SYS-INT-02</span></td>
 <td style="text-align: left;">Interface</td>
-<td style="text-align: left;">The controller PCB shall integrate a Dynamixel bus transceiver (<span class="info-needed-badge">INFO NEEDED: TTL/RS-485</span>) with keyed locking connectors (e.g., Molex/JST) directly on-board.</td>
+<td style="text-align: left;">The controller PCB shall integrate dual <code>TTL</code> and <code>RS-485</code> <code>12 V</code> Dynamixel headers, <code>3×</code> StepStick (<code>A4988</code>-compatible) stepper driver sockets with <code>JST</code> motor headers, and <code>3×</code> <code>JST</code> axis limit-switch headers directly on-board.</td>
 <td style="text-align: center;">I, T</td>
-<td style="text-align: left;"><a href="strs.html#str-05"><code>STR-05</code></a>, <a href="#sys-const-01"><code>SYS-CONST-01</code></a></td>
+<td style="text-align: left;"><a href="strs.html#str-01"><code>STR-01</code></a>, <a href="strs.html#str-05"><code>STR-05</code></a>, <a href="#sys-const-01"><code>SYS-CONST-01</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="sys-int-03"></a><span class="id-badge">SYS-INT-03</span></td>
 <td style="text-align: left;">Interface</td>
-<td style="text-align: left;">All external sensors (load cell, limit switches, temperature sensor) and actuators (motors, heater) shall connect via keyed, strain-relieved connectors preventing reverse/mismated insertion.</td>
+<td style="text-align: left;">Power input shall use a polarized <strong><code>XT30</code></strong> <code>12 V DC</code> (<code>5 A</code> nominal) connector (with optional DC barrel-jack adapter), and all external sensors/actuators shall use keyed, hand-crimpable <code>JST</code> connectors.</td>
 <td style="text-align: center;">I</td>
 <td style="text-align: left;"><a href="strs.html#str-05"><code>STR-05</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="sys-int-04"></a><span class="id-badge">SYS-INT-04</span></td>
 <td style="text-align: left;">Interface</td>
-<td style="text-align: left;">The system shall expose an auxiliary sync/expansion header (<span class="info-needed-badge">INFO NEEDED: e.g., 3.3V/5V I2C/SPI + digital trigger</span>) for external SUTs such as 3-axis magnetic sensors.</td>
+<td style="text-align: left;">The system shall communicate natively with <code>STM32</code>-based external SUTs (such as the <code>TLV</code> 3-axis magnetic sensor) via <code>Dynamixel 2.0</code> (<code>TTL</code> and <code>RS-485</code>) and expose 2 external module expansion ports.</td>
 <td style="text-align: center;">I, D</td>
 <td style="text-align: left;"><a href="strs.html#str-08"><code>STR-08</code></a>, <a href="strs.html#stk-01"><code>STK-01</code></a>, <a href="strs.html#stk-03"><code>STK-03</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="sys-qual-01"></a><span class="id-badge">SYS-QUAL-01</span></td>
 <td style="text-align: left;">Safety</td>
-<td style="text-align: left;">Pressing the physical E-Stop shall hardware-disconnect actuator and heater power within <code>≤ 100 ms</code> without relying on firmware execution.</td>
+<td style="text-align: left;">Pressing the physical E-Stop shall hardware-disconnect <code>12 V</code> Dynamixel/stepper actuator and <code>30 W</code> heater power within <code>≤ 100 ms</code> without relying on firmware execution.</td>
 <td style="text-align: center;">T</td>
 <td style="text-align: left;"><a href="strs.html#str-06"><code>STR-06</code></a>, <a href="strs.html#str-07"><code>STR-07</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="sys-qual-02"></a><span class="id-badge">SYS-QUAL-02</span></td>
 <td style="text-align: left;">Safety</td>
-<td style="text-align: left;">The controller shall halt motion within <code>≤ 50 ms</code> if any travel limit switch is triggered or measured force exceeds <span class="info-needed-badge">INFO NEEDED: e.g., 110% of configured load cell limit</span>.</td>
+<td style="text-align: left;">The controller shall halt motion within <code>≤ 50 ms</code> if any of the 3 axis limit switches is triggered or measured force reaches <code>≥ 100%</code> of the configured load cell rated capacity.</td>
 <td style="text-align: center;">T</td>
 <td style="text-align: left;"><a href="strs.html#str-06"><code>STR-06</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="sys-qual-03"></a><span class="id-badge">SYS-QUAL-03</span></td>
 <td style="text-align: left;">Safety</td>
-<td style="text-align: left;">The thermal subsystem shall include a hardware thermal cutoff (or independent comparator/fuse) and firmware open-sensor/watchdog fault logic that defaults the heater OFF upon any fault or host disconnect.</td>
+<td style="text-align: left;">The thermal subsystem shall include hardware over-temperature protection (<code>~135–150 °C</code> cutoff), hot-surface indication (<code>&gt; 50 °C</code>), and firmware over-temp (<code>&gt; 125 °C</code>)/open-sensor/watchdog fault logic that defaults the <code>30 W</code> PCB heater OFF upon any fault.</td>
 <td style="text-align: center;">I, T</td>
 <td style="text-align: left;"><a href="strs.html#str-07"><code>STR-07</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="sys-qual-04"></a><span class="id-badge">SYS-QUAL-04</span></td>
 <td style="text-align: left;">Safety/Elec</td>
-<td style="text-align: left;">All power rails shall include overcurrent protection (fuses/eFuses) and reverse-polarity protection, and the PCB shall be housed in a finger-safe enclosure (IP20 minimum).</td>
+<td style="text-align: left;">All <code>12 V</code>, <code>5 V</code>, and <code>3.3 V</code> power rails shall include overcurrent protection (fuses/eFuses) and reverse-polarity protection, and the PCB shall be housed in a finger-safe enclosure (IP20 minimum).</td>
 <td style="text-align: center;">I</td>
 <td style="text-align: left;"><a href="strs.html#str-07"><code>STR-07</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="sys-qual-05"></a><span class="id-badge">SYS-QUAL-05</span></td>
 <td style="text-align: left;">Reliability</td>
-<td style="text-align: left;">The system shall complete continuous <span class="info-needed-badge">INFO NEEDED: e.g., 8-hour</span> automated cycling tests with zero communication drops or corrupted data packets.</td>
+<td style="text-align: left;">The system shall execute continuous autonomous repetitive tests lasting <strong>up to <code>24 hours</code> per sample</strong>, persisting timestamped cycle data to onboard non-volatile storage (<code>microSD</code> / flash) with zero data loss across host sleep or reconnects.</td>
 <td style="text-align: center;">T</td>
-<td style="text-align: left;"><a href="strs.html#str-05"><code>STR-05</code></a></td>
+<td style="text-align: left;"><a href="strs.html#str-03"><code>STR-03</code></a>, <a href="strs.html#str-05"><code>STR-05</code></a>, <a href="strs.html#str-08"><code>STR-08</code></a></td>
 </tr>
 </tbody>
 </table></div>
@@ -354,30 +354,30 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><a id="tpm-01"></a><span class="id-badge">TPM-01</span></td>
-<td style="text-align: left;">Load cell noise floor (RMS)</td>
-<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: e.g., ≤ 0.005 N</span></td>
-<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: measure current</span></td>
+<td style="text-align: left;">Load cell sampling rate (Int / Ext)</td>
+<td style="text-align: left;"><code>10/80 Hz</code> onboard (<code>2× HX711</code>); <code>≥ 100 Hz</code> capable (<code>2× Ext</code>)</td>
+<td style="text-align: left;">Unshielded breakout</td>
 <td style="text-align: left;"><a href="#sys-perf-03"><code>SYS-PERF-03</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="tpm-02"></a><span class="id-badge">TPM-02</span></td>
-<td style="text-align: left;">Force-position timestamp skew</td>
-<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: e.g., ≤ 5 ms</span></td>
-<td style="text-align: left;"><code>[INFO NEEDED]</code></td>
-<td style="text-align: left;"><a href="#sys-func-02"><code>SYS-FUNC-02</code></a></td>
+<td style="text-align: left;">Autonomous repetitive run endurance</td>
+<td style="text-align: left;"><code>≥ 24 hours</code> continuous w/ <code>microSD</code> non-volatile log</td>
+<td style="text-align: left;">Host-tethered only</td>
+<td style="text-align: left;"><a href="#sys-func-02"><code>SYS-FUNC-02</code></a>, <a href="#sys-qual-05"><code>SYS-QUAL-05</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="tpm-03"></a><span class="id-badge">TPM-03</span></td>
-<td style="text-align: left;">Frame structural stiffness (N/mm)</td>
-<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: e.g., ≥ 500 N/mm</span></td>
-<td style="text-align: left;"><code>[INFO NEEDED]</code></td>
-<td style="text-align: left;"><a href="#sys-perf-04"><code>SYS-PERF-04</code></a></td>
+<td style="text-align: left;">Portable envelope &amp; linear speed</td>
+<td style="text-align: left;"><code>≤ 400 × 400 × 400 mm</code> (<code>2060</code>); <code>150 mm</code> @ <code>≤ 10 mm/s</code></td>
+<td style="text-align: left;">Unbounded prototype</td>
+<td style="text-align: left;"><a href="#sys-perf-01"><code>SYS-PERF-01</code></a>, <a href="#sys-perf-04"><code>SYS-PERF-04</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="tpm-04"></a><span class="id-badge">TPM-04</span></td>
-<td style="text-align: left;">Thermal steady-state ripple</td>
-<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: e.g., ±1.0 °C</span></td>
-<td style="text-align: left;"><code>[INFO NEEDED]</code></td>
+<td style="text-align: left;">Heater range, ambient &amp; power</td>
+<td style="text-align: left;"><code>Ambient (20–40 °C) to 120 °C</code>, <code>≤ 30 W</code> (<code>12 V</code> via <code>XT30</code> <code>5 A</code> rail)</td>
+<td style="text-align: left;">Ad-hoc / manual</td>
 <td style="text-align: left;"><a href="#sys-perf-05"><code>SYS-PERF-05</code></a></td>
 </tr>
 <tr>
@@ -398,8 +398,8 @@
 </ul>
 <h3 id="72-coupling-conflict-analysis">7.2 Coupling &amp; Conflict Analysis</h3>
 <ul>
-<li><em>Conflict / Coupling Check:</em> High-current heater PWM switching (<a href="#sys-func-04"><code>SYS-FUNC-04</code></a>) can inject electrical noise into microvolt-level load cell bridge measurements (<a href="#sys-perf-03"><code>SYS-PERF-03</code></a>) and magnetic SUTs (<a href="#sys-int-04"><code>SYS-INT-04</code></a>). <strong>Action:</strong> Allocate analog/digital ground partitioning, shielding, and low-frequency/zero-crossing heater switching to Architecture &amp; Design.</li>
-<li><em>Completeness Check:</em> Quantitative targets marked <code>[INFO NEEDED]</code> in <a href="#sys-perf-01"><code>SYS-PERF-01</code></a>–<code>05</code> and <a href="#sys-qual-05"><code>SYS-QUAL-05</code></a> must be finalized with stakeholders before architecture lock.</li>
+<li><em>Power &amp; Noise Coupling Check:</em> High mechanical reduction keeps actuator current within a <code>12 V, 5 A</code> (<code>60 W</code>) nominal supply alongside the <code>≤ 30 W</code> (<code>2.5 A</code>) PCB heater; using an <strong><code>XT30</code></strong> power inlet (<code>≥ 15 A</code> rated) eliminates DC barrel-jack contact heating while allowing a passive barrel-jack adapter when needed. Analog ground partitioning protects the 2 onboard <code>HX711</code> load-cell amplifiers from stepper/<code>RS-485</code>/heater switching noise.</li>
+<li><em>Long-Duration Reliability Check:</em> Running <code>24-hour</code> heat/cool adhesive fatigue tests (<a href="#sys-qual-05"><code>SYS-QUAL-05</code></a>) purely over browser <code>WebSerial</code>/<code>WebBLE</code> would be vulnerable to laptop sleep; executing the repetitive state machine natively on <code>ESP32-S3</code> with onboard <code>microSD</code>/flash CSV logging decouples test survival from host PC uptime.</li>
 </ul>
 <h3 id="73-key-technical-decisions">7.3 Key Technical Decisions</h3>
 <ul>
@@ -412,36 +412,36 @@
 <div class="mermaid">
 flowchart LR
   subgraph External["External Entities"]
-      AC["Lab Mains (220VAC)"]
-      PC["Host PC (Control & Logging SW)"]
+      DC["12V 5A DC PSU via XT30\n(+ Barrel Adapter Option)"]
+      PC["Host Client\n(Python API / GUI / WebSerial & WebBLE UI)"]
       OP["Human Operator"]
-      SUT["Specimen / SUT (e.g., 3-Axis Mag Sensor)"]
+      SUT["Specimen / TLV 3-Axis Mag SUT\n(STM32 · Dynamixel 2.0 TTL/RS-485)"]
   end
 
-  subgraph SoI["Configurable Force Bench (SoI)"]
-      PSU["Power & Safety Interlock\n(DC PSU + E-Stop + Fuses)"]
-      MB["Core Controller PCB\n(MCU + USB + Dynamixel Bus + Interlocks)"]
-      MOT["Kinematic Subsystem\n(2x Linear + 1x Rot Dynamixel + Limits)"]
-      AFE["Force Sensing Subsystem\n(Single-Axis Load Cell + AFE/ADC)"]
-      THM["Modular Thermal Subsystem\n(Heater + Temp Sensor + Cutoff)"]
-      MECH["Modular Mechanical Frame\n(Alu Extrusion + 3D-Printed Fixtures)"]
+  subgraph SoI["Configurable Force Bench (≤ 400×400×400 mm)"]
+      PSU["XT30 Power & Hardware E-Stop\n(12V Rail + Fuses + Relay Interlock)"]
+      MB["ESP32-S3 Core Mainboard\n(USB-C/BLE + microSD 24h Logger + 3x A4988)"]
+      MOT["3-DOF Stages & 3x Limits\n(2x 150mm ≤10mm/s Linear + ±180° Rotary)"]
+      AFE["Hybrid Force & Expansion\n(2x Onboard HX711 + 2x External Modules)"]
+      THM["Modular Thermal Fatigue Stage\n(≤ 30W 12V PCB Heater · Amb–120 °C · ≤24h)"]
+      MECH["Portable 2060 Alu Frame\n(M3/M5 3D-Printed Fixture Mounts)"]
   end
 
-  AC --> PSU
-  OP -->|"E-Stop / Setup"| PSU
-  OP -->|"Scripts / GUI"| PC
-  PC <-->|"USB (Single Cable)"| MB
-  PSU -->|"Protected Power"| MB
-  PSU -->|"Switched Actuator/Heater Power"| MOT
-  PSU -->|"Switched Heater Power"| THM
-  MB <-->|"Integrated TTL/RS-485 + Limits"| MOT
-  MB <-->|"Digital/Shielded Force Data"| AFE
-  MB <-->|"PID Control + Temp Feedback"| THM
-  MB <-.->|"Optional Sync/Aux Bus"| SUT
+  DC --> PSU
+  OP -->|"E-Stop / ≤15m Swap"| PSU
+  OP -->|"API / GUI / Web"| PC
+  PC <-->|"USB-C WebSerial / WebBLE"| MB
+  PSU -->|"Protected Logic Power"| MB
+  PSU -->|"E-Stop Switched 12V"| MOT
+  PSU -->|"E-Stop Switched 12V (≤30W)"| THM
+  MB <-->|"TTL/RS-485 + 3x Stepper + 3x Limits"| MOT
+  MB <-->|"2x HX711 (10/80Hz) + 2x Ext (≥100Hz)"| AFE
+  MB <-->|"PWM + Thermistor (Heat/Cool Cycles)"| THM
+  MB <-->|"Dynamixel 2.0 (TTL & RS-485)"| SUT
   MOT --- MECH
   AFE --- MECH
   THM --- MECH
-  MECH ---|"Mechanical Load & Mounting"| SUT
+  MECH ---|"M3/M5 Mechanical Load"| SUT
 
 </div>
 <ul>
@@ -458,37 +458,37 @@ flowchart LR
 <tbody>
 <tr>
 <td style="text-align: left;"><a id="arch-ent-01"></a><span class="id-badge">ARCH-ENT-01</span></td>
-<td style="text-align: left;">Modular Mechanical Frame &amp; Fixtures</td>
+<td style="text-align: left;">Portable <code>2060</code> Aluminum Frame &amp; <code>M3</code>/<code>M5</code> Fixtures</td>
 <td style="text-align: left;"><a href="#sys-perf-04"><code>SYS-PERF-04</code></a>, <a href="#sys-const-02"><code>SYS-CONST-02</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="arch-ent-02"></a><span class="id-badge">ARCH-ENT-02</span></td>
-<td style="text-align: left;">3-DOF Kinematic Actuation Subsystem</td>
+<td style="text-align: left;">3-DOF Kinematic Subsystem (Dynamixel + <code>3×</code> Stepper + <code>3×</code> Limits)</td>
 <td style="text-align: left;"><a href="#sys-func-01"><code>SYS-FUNC-01</code></a>, <a href="#sys-func-02"><code>SYS-FUNC-02</code></a>, <a href="#sys-perf-01"><code>SYS-PERF-01</code></a>, <a href="#sys-perf-02"><code>SYS-PERF-02</code></a>, <a href="#sys-const-01"><code>SYS-CONST-01</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="arch-ent-03"></a><span class="id-badge">ARCH-ENT-03</span></td>
-<td style="text-align: left;">Force Sensing &amp; AFE Subsystem</td>
+<td style="text-align: left;">Hybrid Force Sensing (<code>2×</code> Onboard <code>HX711</code> + <code>2×</code> Ext Module Ports)</td>
 <td style="text-align: left;"><a href="#sys-func-03"><code>SYS-FUNC-03</code></a>, <a href="#sys-perf-03"><code>SYS-PERF-03</code></a>, <a href="#sys-const-03"><code>SYS-CONST-03</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="arch-ent-04"></a><span class="id-badge">ARCH-ENT-04</span></td>
-<td style="text-align: left;">Core Controller PCB &amp; Firmware</td>
+<td style="text-align: left;"><code>ESP32-S3</code> Core PCB, <code>microSD</code> Logger &amp; Autonomous Firmware</td>
 <td style="text-align: left;"><a href="#sys-func-01"><code>SYS-FUNC-01</code></a>–<code>04</code>, <a href="#sys-int-01"><code>SYS-INT-01</code></a>–<code>04</code>, <a href="#sys-qual-02"><code>SYS-QUAL-02</code></a>, <a href="#sys-qual-05"><code>SYS-QUAL-05</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="arch-ent-05"></a><span class="id-badge">ARCH-ENT-05</span></td>
-<td style="text-align: left;">Modular Thermal Control Subsystem</td>
+<td style="text-align: left;">Modular <code>Ambient–120 °C</code> (<code>≤ 30 W</code>) Repetitive Thermal Subsystem</td>
 <td style="text-align: left;"><a href="#sys-func-04"><code>SYS-FUNC-04</code></a>, <a href="#sys-perf-05"><code>SYS-PERF-05</code></a>, <a href="#sys-qual-03"><code>SYS-QUAL-03</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="arch-ent-06"></a><span class="id-badge">ARCH-ENT-06</span></td>
-<td style="text-align: left;">Power Distribution &amp; Hardware Safety Interlock</td>
-<td style="text-align: left;"><a href="#sys-qual-01"><code>SYS-QUAL-01</code></a>, <a href="#sys-qual-03"><code>SYS-QUAL-03</code></a>, <a href="#sys-qual-04"><code>SYS-QUAL-04</code></a></td>
+<td style="text-align: left;"><code>XT30</code> <code>12 V</code> Power Distribution &amp; Hardware E-Stop Interlock</td>
+<td style="text-align: left;"><a href="#sys-int-03"><code>SYS-INT-03</code></a>, <a href="#sys-qual-01"><code>SYS-QUAL-01</code></a>, <a href="#sys-qual-03"><code>SYS-QUAL-03</code></a>, <a href="#sys-qual-04"><code>SYS-QUAL-04</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="arch-ent-07"></a><span class="id-badge">ARCH-ENT-07</span></td>
-<td style="text-align: left;">Host Control &amp; Data Logging Software</td>
+<td style="text-align: left;">Multi-Persona Host Suite (Python API, GUI &amp; <code>WebSerial</code>/<code>WebBLE</code> UI)</td>
 <td style="text-align: left;"><a href="#sys-func-02"><code>SYS-FUNC-02</code></a>, <a href="#sys-func-03"><code>SYS-FUNC-03</code></a>, <a href="#sys-int-01"><code>SYS-INT-01</code></a>, <a href="#sys-qual-05"><code>SYS-QUAL-05</code></a></td>
 </tr>
 </tbody>
@@ -500,7 +500,7 @@ flowchart LR
 <th style="text-align: left;">Design ID</th>
 <th style="text-align: left;">Design Element</th>
 <th style="text-align: left;">Parent Arch Entity</th>
-<th style="text-align: left;">Key Design Characteristics &amp; Margins (<code>[INFO NEEDED]</code> to be finalized)</th>
+<th style="text-align: left;">Key Design Characteristics &amp; Margins</th>
 </tr>
 </thead>
 <tbody>
@@ -508,37 +508,37 @@ flowchart LR
 <td style="text-align: left;"><a id="des-elm-01"></a><span class="id-badge">DES-ELM-01</span></td>
 <td style="text-align: left;">Core Controller PCB (<code>CFB-MAIN-v1</code>)</td>
 <td style="text-align: left;"><a href="#arch-ent-04"><code>ARCH-ENT-04</code></a>, <code>06</code></td>
-<td style="text-align: left;">4-layer FR-4 PCB (dedicated GND/PWR planes); USB-C w/ ESD protection; MCU; integrated Dynamixel transceiver; opto/RC-filtered limit switch inputs; E-Stop relay coil circuit; reverse-polarity &amp; fuse protection (≥ 25% current margin).</td>
+<td style="text-align: left;"><code>EasyEDA</code> 4-layer FR-4 PCB (<code>JLCPCB</code>); <code>ESP32-S3</code> (USB-C + BLE); <code>XT30</code> <code>12 V</code> (<code>5 A</code> nom.) inlet + E-Stop relay + fuses; dual <code>TTL</code>/<code>RS-485</code> Dynamixel transceivers; <code>3× A4988</code> StepStick sockets + bulk caps; <code>3×</code> NC limit inputs; <code>2×</code> onboard <code>HX711</code> AFEs + <code>2×</code> external module headers; <code>30 W</code> (<code>2.5 A</code>) heater MOSFET; onboard <code>microSD</code> slot; <code>JST</code> headers.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="des-elm-02"></a><span class="id-badge">DES-ELM-02</span></td>
-<td style="text-align: left;">Load Cell AFE Module (<code>CFB-AFE-v1</code>)</td>
+<td style="text-align: left;">Hybrid Load-Cell AFE (<code>2× HX711 + 2× Ext</code>)</td>
 <td style="text-align: left;"><a href="#arch-ent-03"><code>ARCH-ENT-03</code></a></td>
-<td style="text-align: left;">24-bit PGA ADC + low-noise LDO excitation reference; differential RC anti-aliasing filter; shielded 4/6-pin aviation or JST-XH locking connector; SPI/I2C digital link to <a href="#des-elm-01"><code>DES-ELM-01</code></a>.</td>
+<td style="text-align: left;">2× onboard <code>HX711</code> 24-bit load-cell amplifiers (<code>10 Hz</code> baseline / <code>80 Hz</code> fast mode via <code>RATE</code> jumper/GPIO) w/ filtered excitation + 2× external module ports (<code>JST</code>) supporting <code>≥ 100 Hz</code> remote AFE boards (<code>CS1237</code>/<code>ADS1220</code>).</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="des-elm-03"></a><span class="id-badge">DES-ELM-03</span></td>
-<td style="text-align: left;">Modular Thermal Controller (<code>CFB-THM-v1</code>)</td>
+<td style="text-align: left;">Modular PCB Heater Stage (<code>CFB-THM-v1</code>)</td>
 <td style="text-align: left;"><a href="#arch-ent-05"><code>ARCH-ENT-05</code></a></td>
-<td style="text-align: left;">Isolated heater driver (MOSFET/SSR rated ≥ 2× max heater current); RTD/thermocouple amplifier; hardware thermal cutoff switch; hot-surface LED indicator; thermal barrier spacer (PEEK/PTFE/mica) isolating frame &amp; load cell.</td>
+<td style="text-align: left;">Pizza's <code>≤ 30 W</code> (<code>12 V DC</code>) custom PCB heater (<strong><code>Ambient–120 °C</code></strong> repetitive heat/cool cycles) + <code>≥ 150 °C</code> NTC/active thermistor + <code>~135–150 °C</code> hardware thermal cutoff + hot-surface LED (<code>&gt; 50 °C</code>) + <strong><code>PEEK</code>/<code>PTFE</code>/<code>FR-4</code> thermal-barrier standoffs</strong> isolating <code>PLA</code>/<code>PETG</code> fixtures and load cell.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="des-elm-04"></a><span class="id-badge">DES-ELM-04</span></td>
-<td style="text-align: left;">Aluminum Frame, Stages &amp; Enclosure</td>
+<td style="text-align: left;">Portable <code>2060</code> Frame, Stages &amp; Enclosure</td>
 <td style="text-align: left;"><a href="#arch-ent-01"><code>ARCH-ENT-01</code></a>, <code>02</code></td>
-<td style="text-align: left;">Aluminum extrusion frame; 2x linear stages + 1x rotary stage with Dynamixel actuators; optical/mechanical endstops; 3D-printed/laser-cut IP20 electronics enclosure with panel-mount USB-C, power switch, and E-Stop.</td>
+<td style="text-align: left;"><code>Onshape</code> <code>2060</code> aluminum extrusion cube (<code>≤ 400 × 400 × 400 mm</code>); 2× <code>150 mm</code> (<code>1 mm/rev</code>, <code>≤ 10 mm/s</code>) linear stages + 1× <code>±180°</code> rotary stage + 3× axis limit switches; <code>M3</code>/<code>M5</code> fixture mounts; IP20 enclosure with <code>XT30</code>, USB-C, <code>microSD</code> access, and E-Stop.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="des-elm-05"></a><span class="id-badge">DES-ELM-05</span></td>
-<td style="text-align: left;">Embedded Firmware (<code>cfb-fw</code>)</td>
+<td style="text-align: left;"><code>ESP32-S3</code> Autonomous Firmware (<code>cfb-fw</code>)</td>
 <td style="text-align: left;"><a href="#arch-ent-04"><code>ARCH-ENT-04</code></a></td>
-<td style="text-align: left;">Deterministic control/sampling loop; Dynamixel Protocol 2.0/1.0 packet handler; hardware watchdog (timeout <span class="info-needed-badge">INFO NEEDED: e.g., 500 ms</span>); safety state machine; binary/JSON framed USB protocol.</td>
+<td style="text-align: left;">Dual-core RTOS: Core 1 runs deterministic stepper/Dynamixel trajectory, <code>3×</code> limit/force (<code>100%</code>) safety halt, and <code>10–100 Hz</code> sampling; Core 0 runs <code>≤ 24 h</code> autonomous repetitive thermal/fatigue state machine, flushed <code>microSD</code> CSV logging, and <code>USB-CDC</code> / <code>WebSerial</code> / <code>WebBLE</code> comms (<code>500 ms</code> watchdog).</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="des-elm-06"></a><span class="id-badge">DES-ELM-06</span></td>
-<td style="text-align: left;">Host Software (<code>cfb-host</code>)</td>
+<td style="text-align: left;">Multi-Persona Host Suite (<code>cfb-host</code>)</td>
 <td style="text-align: left;"><a href="#arch-ent-07"><code>ARCH-ENT-07</code></a></td>
-<td style="text-align: left;">Python package + optional GUI; trajectory/thermal profile runner; live plotting; CSV/HDF5 logger with metadata header (calibration factors, timestamp, user, fixture ID).</td>
+<td style="text-align: left;">(1) <strong>Python API</strong> (<code>cfb</code> SDK for Aon), (2) <strong>Python Desktop GUI</strong> (for Lian), and (3) <strong>Zero-Install Static Web App</strong> over <strong><code>WebSerial</code> (USB-C) &amp; <code>WebBLE</code></strong> (for Pizza, with live attach/detach &amp; <code>microSD</code> log download).</td>
 </tr>
 </tbody>
 </table></div>
@@ -557,67 +557,75 @@ flowchart LR
 <tbody>
 <tr>
 <td style="text-align: left;"><a id="des-icd-01"></a><span class="id-badge">DES-ICD-01</span></td>
-<td style="text-align: left;">Host PC</td>
-<td style="text-align: left;"><a href="#des-elm-01"><code>DES-ELM-01</code></a> (Main PCB)</td>
-<td style="text-align: left;">Panel-mount USB-C</td>
-<td style="text-align: left;">USB-CDC Serial</td>
-<td style="text-align: left;">5V logic/VBUS sense; ESD protected</td>
+<td style="text-align: left;">Host Client</td>
+<td style="text-align: left;"><a href="#des-elm-01"><code>DES-ELM-01</code></a> (<code>ESP32-S3</code>)</td>
+<td style="text-align: left;">Panel-mount USB-C &amp; BLE 5.0</td>
+<td style="text-align: left;"><code>USB-CDC</code> / <code>WebSerial</code> / <code>WebBLE</code></td>
+<td style="text-align: left;">5V VBUS ESD protected; attach/detach safe during <code>24 h</code> runs</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="des-icd-02"></a><span class="id-badge">DES-ICD-02</span></td>
 <td style="text-align: left;"><a href="#des-elm-01"><code>DES-ELM-01</code></a></td>
-<td style="text-align: left;">Dynamixel Motors (<a href="#des-elm-04"><code>DES-ELM-04</code></a>)</td>
-<td style="text-align: left;">Keyed Molex/JST 3- or 4-pin</td>
-<td style="text-align: left;">Half-duplex TTL or RS-485</td>
-<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: 12V or 24V, max A, baud</span></td>
+<td style="text-align: left;">Dynamixel Actuators (<a href="#des-elm-04"><code>DES-ELM-04</code></a>)</td>
+<td style="text-align: left;">Keyed <code>JST</code> / Dynamixel 3P &amp; 4P</td>
+<td style="text-align: left;">Dual <code>Half-Duplex TTL</code> &amp; <code>RS-485</code> (<code>Dynamixel 2.0</code>)</td>
+<td style="text-align: left;"><code>12 V DC</code> E-Stop switched rail; supports any <code>12 V</code> Dynamixel</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="des-icd-03"></a><span class="id-badge">DES-ICD-03</span></td>
 <td style="text-align: left;"><a href="#des-elm-01"><code>DES-ELM-01</code></a></td>
-<td style="text-align: left;"><a href="#des-elm-02"><code>DES-ELM-02</code></a> (Load Cell AFE)</td>
-<td style="text-align: left;">Shielded keyed 6-pin</td>
-<td style="text-align: left;">SPI / I2C + DRDY</td>
-<td style="text-align: left;">3.3V/5V low-noise rail</td>
+<td style="text-align: left;">Load Cells &amp; Ext Modules (<a href="#des-elm-02"><code>DES-ELM-02</code></a>)</td>
+<td style="text-align: left;">2× <code>JST</code> 4P (Onboard <code>HX711</code>) + 2× <code>JST</code> 5/6P (Ext)</td>
+<td style="text-align: left;">Analog Bridge (<code>10/80 Hz</code>) + Digital Ext (<code>≥ 100 Hz</code>)</td>
+<td style="text-align: left;">Filtered <code>HX711</code> excitation + <code>3.3 V</code>/<code>5 V</code> expansion power</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="des-icd-04"></a><span class="id-badge">DES-ICD-04</span></td>
 <td style="text-align: left;"><a href="#des-elm-01"><code>DES-ELM-01</code></a></td>
-<td style="text-align: left;"><a href="#des-elm-03"><code>DES-ELM-03</code></a> (Thermal Mod)</td>
-<td style="text-align: left;">Keyed power + signal conn</td>
-<td style="text-align: left;">PWM/Enable + SPI/Analog + Fault</td>
-<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: 24V DC, max A</span></td>
+<td style="text-align: left;">PCB Heater (<a href="#des-elm-03"><code>DES-ELM-03</code></a>)</td>
+<td style="text-align: left;">Keyed <code>JST</code> 2P power + 2/3P sensor</td>
+<td style="text-align: left;">Low-side MOSFET PWM + <code>≥ 150 °C</code> NTC/Active Thermistor</td>
+<td style="text-align: left;"><code>12 V DC</code>, <code>≤ 30 W</code> (<code>2.5 A</code> max), <strong><code>Ambient–120 °C</code></strong> repetitive cycling</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="des-icd-05"></a><span class="id-badge">DES-ICD-05</span></td>
-<td style="text-align: left;">Limit Switches</td>
+<td style="text-align: left;">3-Axis Limit Switches</td>
 <td style="text-align: left;"><a href="#des-elm-01"><code>DES-ELM-01</code></a></td>
-<td style="text-align: left;">Keyed JST-XH 3-pin</td>
-<td style="text-align: left;">Digital NC (Normally Closed)</td>
-<td style="text-align: left;">Fail-safe open-wire detection</td>
+<td style="text-align: left;">3× Keyed <code>JST</code> 3-pin (Axis 1, 2, 3)</td>
+<td style="text-align: left;">Digital NC (Normally Closed) w/ RC filter</td>
+<td style="text-align: left;">1 channel per axis; fail-safe open-wire halt (<code>≤ 50 ms</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="des-icd-06"></a><span class="id-badge">DES-ICD-06</span></td>
-<td style="text-align: left;">E-Stop Switch</td>
+<td style="text-align: left;"><code>12 V</code> PSU &amp; E-Stop</td>
 <td style="text-align: left;">Power Rail (<a href="#des-elm-01"><code>DES-ELM-01</code></a>)</td>
-<td style="text-align: left;">Panel-mount latching NC</td>
-<td style="text-align: left;">Hardwired relay coil interrupt</td>
-<td style="text-align: left;">Cuts motor &amp; heater power directly</td>
+<td style="text-align: left;"><strong><code>XT30</code></strong> Inlet (+ Barrel Adapter) &amp; NC E-Stop</td>
+<td style="text-align: left;">Hardwired power relay interrupt</td>
+<td style="text-align: left;"><code>12 V, 5 A</code> nominal input; E-Stop cuts motor &amp; heater rails in <code>≤ 100 ms</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="des-icd-07"></a><span class="id-badge">DES-ICD-07</span></td>
 <td style="text-align: left;"><a href="#des-elm-01"><code>DES-ELM-01</code></a></td>
-<td style="text-align: left;">External SUT (Aux)</td>
-<td style="text-align: left;">Keyed 6-pin header</td>
-<td style="text-align: left;">I2C/SPI + Sync Trigger</td>
-<td style="text-align: left;">3.3V logic, ESD protected</td>
+<td style="text-align: left;">External <code>TLV</code> Mag SUT</td>
+<td style="text-align: left;">Keyed <code>JST</code> / Dynamixel 3P &amp; 4P</td>
+<td style="text-align: left;"><code>Dynamixel 2.0</code> (<code>TTL</code> &amp; <code>RS-485</code>)</td>
+<td style="text-align: left;">Interfaces directly with <code>STM32</code>-based <code>TLV</code> 3-axis magnetic sensor</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="des-icd-08"></a><span class="id-badge">DES-ICD-08</span></td>
-<td style="text-align: left;"><a href="#des-elm-04"><code>DES-ELM-04</code></a></td>
+<td style="text-align: left;"><a href="#des-elm-04"><code>DES-ELM-04</code></a> (<code>2060</code> Frame)</td>
 <td style="text-align: left;">Custom 3D-Printed Fixtures</td>
-<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: M4/M5 bolt grid</span></td>
-<td style="text-align: left;">Mechanical datum</td>
-<td style="text-align: left;">Documented CAD template</td>
+<td style="text-align: left;"><code>M3</code> &amp; <code>M5</code> fastener pattern</td>
+<td style="text-align: left;">Mechanical T-slot / carriage datum</td>
+<td style="text-align: left;"><code>≤ 400 × 400 × 400 mm</code> envelope; <code>≤ 15 min</code> swap; <code>Onshape</code> template</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="des-icd-09"></a><span class="id-badge">DES-ICD-09</span></td>
+<td style="text-align: left;"><a href="#des-elm-01"><code>DES-ELM-01</code></a> (<code>3× A4988</code> Sockets)</td>
+<td style="text-align: left;">3-Axis Stepper Motors (<a href="#des-elm-04"><code>DES-ELM-04</code></a>)</td>
+<td style="text-align: left;">3× Keyed <code>JST</code> 4-pin (<code>1A, 1B, 2A, 2B</code>)</td>
+<td style="text-align: left;">Bipolar Stepper Coil Drive (<code>STEP</code>/<code>DIR</code>/<code>EN</code>)</td>
+<td style="text-align: left;"><code>12 V</code> VMOT (E-Stop switched) + <code>100 µF</code> per-socket bulk decoupling</td>
 </tr>
 </tbody>
 </table></div>
@@ -627,7 +635,7 @@ flowchart LR
   </div>
 
   <button id="back-to-top" class="back-to-top no-print" type="button" aria-label="Back to top">↑</button>
-  <script src="assets/doc-viewer.js?v=0.1.0"></script>
+  <script src="assets/doc-viewer.js?v=0.3.0"></script>
   <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
     mermaid.initialize({ startOnLoad: true, theme: 'neutral' });

@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stakeholder Requirements Specification (StRS) — Rev 0.1 | Configurable Force Bench</title>
+  <title>Stakeholder Requirements Specification (StRS) — Rev 0.3 | Configurable Force Bench</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/style.css?v=0.1.0" />
+  <link rel="stylesheet" href="assets/style.css?v=0.3.0" />
   <style>
     @page {
       size: A4 portrait;
@@ -24,7 +24,7 @@
         vertical-align: bottom;
       }
       @top-right {
-        content: "Rev 0.1 · Configurable Force Bench";
+        content: "Rev 0.3 · Configurable Force Bench";
         font-family: "Inter", "Segoe UI", Arial, sans-serif;
         font-size: 7.5pt;
         color: #64748b;
@@ -89,7 +89,7 @@
       <a class="btn" href="docs/StRS.md" target="_blank" rel="noopener" title="View source Markdown">.md</a>
       <button id="theme-toggle" class="btn" type="button">☾ Dark</button>
       <button id="print-pdf-btn" class="btn" type="button" title="Print directly from browser">🖨 Print</button>
-      <a class="btn btn-primary" href="pdf/02-strs-rev0.1.pdf" target="_blank" rel="noopener" title="Open/Download verified A4 PDF">⬇ Download PDF</a>
+      <a class="btn btn-primary" href="pdf/02-strs-rev0.3.pdf" target="_blank" rel="noopener" title="Open/Download verified A4 PDF">⬇ Download PDF</a>
     </div>
   </header>
 
@@ -124,7 +124,7 @@
         <header class="doc-cover">
           <div class="doc-cover-eyebrow">
             <span class="doc-code">DOC-02 / StRS</span>
-            <span class="rev-pill">Revision 0.1 · Working Draft (Pre-Baseline)</span>
+            <span class="rev-pill">Revision 0.3 · PDR Baseline Candidate (All 27 Q&amp;A Inputs Integrated)</span>
           </div>
           <h1>Stakeholder Requirements Specification (StRS)</h1>
           <p class="doc-cover-subtitle">Configurable Force Bench (CFB)</p>
@@ -135,11 +135,11 @@
             </div>
             <div class="meta-item">
               <span class="meta-label">Document Revision</span>
-              <span class="meta-value">Revision 0.1 (Working Draft (Pre-Baseline))</span>
+              <span class="meta-value">Revision 0.3 (PDR Baseline Candidate (All 27 Q&amp;A Inputs Integrated))</span>
             </div>
             <div class="meta-item">
               <span class="meta-label">Updated</span>
-              <span class="meta-value">2026-12-03</span>
+              <span class="meta-value">2026-12-06</span>
             </div>
             <div class="meta-item">
               <span class="meta-label">Source File</span>
@@ -200,30 +200,30 @@
 <tr>
 <td style="text-align: left;"><a id="stk-02"></a><span class="id-badge">STK-02</span></td>
 <td style="text-align: left;">Collaborating User (Materials/Adhesives)</td>
-<td style="text-align: left;">Pizza (VISTEC MSE)</td>
+<td style="text-align: left;">Pizza (PhD Student, VISTEC MSE)</td>
 <td style="text-align: left;">Operator, End User</td>
-<td style="text-align: left;">Automated repetitive measurements synchronized with programmable temperature control</td>
+<td style="text-align: left;">Autonomous <code>≤ 24h</code> repetitive adhesive measurements synchronized with <code>Ambient–120 °C</code> temperature control via zero-install Web UI</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="stk-03"></a><span class="id-badge">STK-03</span></td>
-<td style="text-align: left;">Upcoming Users</td>
-<td style="text-align: left;">Aon, Soft Robotics Researchers</td>
-<td style="text-align: left;">Future End User</td>
-<td style="text-align: left;">3-axis magnetic force sensor &amp; soft actuator characterization; easy onboarding</td>
+<td style="text-align: left;">Upcoming &amp; Additional Lab Users</td>
+<td style="text-align: left;">Aon, Lian, Soft Robotics Researchers</td>
+<td style="text-align: left;">End User</td>
+<td style="text-align: left;">3-axis magnetic force sensor (<code>TLV</code>/<code>STM32</code>) &amp; soft actuator characterization; Python API (Aon) &amp; Python GUI (Lian)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="stk-04"></a><span class="id-badge">STK-04</span></td>
 <td style="text-align: left;">System Owner / Acquirer</td>
-<td style="text-align: left;">BRAIN Robotics Lab PI (<span class="info-needed-badge">INFO NEEDED: Name</span>)</td>
+<td style="text-align: left;">Prof. Poramate Manoonpong (BRAIN Robotics Lab PI)</td>
 <td style="text-align: left;">Acquirer, Sponsor</td>
-<td style="text-align: left;">Budget compliance, research output, lab asset longevity, safety</td>
+<td style="text-align: left;">Budget compliance (<code>~10,000 THB/set</code>), research output, lab asset longevity, safety</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="stk-05"></a><span class="id-badge">STK-05</span></td>
-<td style="text-align: left;">Developers &amp; Maintainers</td>
-<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: Engineer/Student name(s)</span></td>
-<td style="text-align: left;">Developer, Producer, Maintainer, Trainer</td>
-<td style="text-align: left;">Clean PCB/CAD design, easy debugging, spare-parts availability, documentation</td>
+<td style="text-align: left;">Project Owner, Developer &amp; Maintainer</td>
+<td style="text-align: left;">Dhamdhawach Horsuwan (PhD Student)</td>
+<td style="text-align: left;">Project Owner, Developer, Producer, Maintainer, Trainer</td>
+<td style="text-align: left;">Clean <code>EasyEDA</code>/<code>Onshape</code> design, <code>JST</code> hand-crimp serviceability, fast 1-month build, documentation</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="stk-06"></a><span class="id-badge">STK-06</span></td>
@@ -235,7 +235,7 @@
 <tr>
 <td style="text-align: left;"><a id="stk-07"></a><span class="id-badge">STK-07</span></td>
 <td style="text-align: left;">External Suppliers</td>
-<td style="text-align: left;">PCB fab house, Dynamixel/sensor vendors</td>
+<td style="text-align: left;"><code>JLCPCB</code> (PCB fab), Dynamixel &amp; sensor vendors</td>
 <td style="text-align: left;">Supplier</td>
 <td style="text-align: left;">Standard manufacturable designs (DFM), COTS availability</td>
 </tr>
@@ -243,58 +243,58 @@
 </table></div>
 <h3 id="22-elicitation-conflict-resolution-strategy">2.2 Elicitation &amp; Conflict Resolution Strategy</h3>
 <ul>
-<li><strong>Elicitation Methods:</strong> Structured interviews with <a href="#stk-01"><code>STK-01</code></a>–<a href="#stk-04"><code>STK-04</code></a>, observation of existing prototype test runs, and review of past experimental failures (wiring disconnects, UTD2 setup issues, thermal drift).</li>
-<li><strong>Conflict Resolution:</strong> Prioritize shared core capabilities (kinematics, force sensing, reliability) over single-user-only features; accommodate specialized needs (rotational stiffness fixture, heating module) via modular mechanical and electrical expansion interfaces.</li>
-<li><strong>Validation Approach:</strong> Joint stakeholder review walkthrough of scenarios and requirements table prior to baseline sign-off.</li>
+<li><strong>Elicitation Methods:</strong> Direct stakeholder consultations and structured Q&amp;A with <a href="#stk-01"><code>STK-01</code></a>–<a href="#stk-05"><code>STK-05</code></a>, observation of existing prototype test runs, and review of past experimental friction (loose jumper disconnects, UTD2 setup overhead, software setup preferences).</li>
+<li><strong>Conflict Resolution:</strong> Prioritize shared core capabilities (kinematics, flexible force sensing, electrical reliability) over single-user-only hardware; accommodate specialized needs (rotational stiffness fixture, <code>30 W</code> PCB heating module, Python API vs. Python GUI vs. zero-install Web UI) via modular hardware interfaces and a multi-tier software stack.</li>
+<li><strong>Validation Approach:</strong> Joint stakeholder walkthrough of scenarios, requirements, and generated web/PDF specifications prior to PDR baseline sign-off.</li>
 </ul>
 <hr>
 <h2 id="3-operational-concept-context-of-use">3. Operational Concept &amp; Context of Use</h2>
 <h3 id="31-context-of-use">3.1 Context of Use</h3>
 <ul>
-<li>The Configurable Force Bench (<a href="brs.html#bma-sol-03"><code>BMA-SOL-03</code></a>) operates as a benchtop laboratory instrument in an indoor, climate-controlled university research laboratory (BRAIN Robotics Lab, VISTEC). Users mount a specimen or sensor under test (SUT) using either standard or 3D-printed fixtures onto the aluminum profile frame, connect the bench to a host computer via a single data interface (eliminating the external UTD2), execute manual or scripted multi-axis force/displacement/temperature profiles, and export time-synchronized data for offline analysis.</li>
+<li>The Configurable Force Bench (<a href="brs.html#bma-sol-03"><code>BMA-SOL-03</code></a>) operates as a compact, portable (<code>≤ 400 × 400 × 400 mm</code>) benchtop laboratory instrument in an indoor, climate-controlled university research laboratory (BRAIN Robotics Lab, VISTEC). Users mount a specimen or sensor under test (SUT) using standard or 3D-printed fixtures (<code>M3</code>/<code>M5</code> fasteners) onto the <code>2060</code> aluminum profile frame, connect the bench to a host computer via USB-C (or browser Web UI, eliminating the external UTD2), execute manual or scripted multi-axis force/displacement/temperature profiles via Python API, Python GUI, or Web UI, and export time-synchronized data for offline analysis.</li>
 </ul>
 <h3 id="32-operational-environment-intended-users">3.2 Operational Environment &amp; Intended Users</h3>
 <ul>
-<li><strong>Physical Environment:</strong> Indoor robotics lab benchtop; ambient temperature ~20–28 °C, relative humidity ~40–70% (non-condensing); standard lab power (<code>220–240 VAC, 50 Hz</code> in Thailand); potential EMI from nearby motors/power supplies; magnetic sensor testing requires minimizing stray ferromagnetic/EMI interference near the SUT (<span class="info-needed-badge">INFO NEEDED: confirm magnetic shielding/clearance needs for 3-axis magnetic sensors</span>).</li>
-<li><strong>Intended Users:</strong> Graduate students, postdocs, interns, and collaborating materials-science researchers. Technical skill varies from robotics/embedded experts (<a href="#stk-01"><code>STK-01</code></a>) to non-electrical materials researchers (<a href="#stk-02"><code>STK-02</code></a>). Fatigue/unattended operation applies during long thermal cycling runs.</li>
+<li><strong>Physical Environment:</strong> Indoor/tropical university laboratory benchtop with an <strong>ambient operating temperature range of <code>20–40 °C</code></strong> and relative humidity ~40–70% (non-condensing); lab mains (<code>220–240 VAC, 50 Hz</code>) stepped down externally to <code>12 V DC</code> (<code>5 A</code> nominal) via <strong><code>XT30</code></strong> inlet (with optional barrel-jack adapter). The <code>TLV</code> 3-axis magnetic sensor SUT communicates digitally via <code>STM32</code> over <code>Dynamixel 2.0</code> (<code>TTL</code>/<code>RS-485</code>) with no special external EMI/magnetic shielding clearance mandated beyond standard fixture separation.</li>
+<li><strong>Intended Users:</strong> PhD/Master's students, postdocs, and interns across IST and MSE (including Pizza, PhD student in MSE). Workflow preferences span Python scripting (<a href="#stk-03"><code>STK-03</code></a> Aon), Python desktop GUI (<a href="#stk-03"><code>STK-03</code></a> Lian), and zero-install <strong>WebSerial / WebBLE</strong> browser UI with unattended <code>≤ 24-hour</code> repetitive test operation (<a href="#stk-02"><code>STK-02</code></a> Pizza).</li>
 </ul>
 <h3 id="33-human-system-interactions-usability-factors">3.3 Human-System Interactions &amp; Usability Factors</h3>
 <ul>
-<li><strong>Physical Interactions:</strong> Mounting/unmounting 3D-printed fixtures (tool-accessible fasteners, clear mounting datum), plugging/unplugging keyed/locking sensor and heater cables (mistake-proofing / Poka-Yoke), pressing Emergency Stop (E-Stop) button, observing status LEDs (Power, Ready, Heating/Hot, Fault).</li>
-<li><strong>Software/Cognitive Interactions:</strong> Single-cable PC connection, intuitive GUI or documented Python API for scripting custom trajectories/thermal profiles, clear live plots and error messages, minimal onboarding time (<span class="info-needed-badge">INFO NEEDED: preferred host software interface — Python library, GUI, ROS2, MATLAB?</span>).</li>
+<li><strong>Physical Interactions:</strong> Relocating the portable <code>≤ 400 × 400 × 400 mm</code> bench; mounting/unmounting 3D-printed fixtures (<code>M3</code>/<code>M5</code> fasteners, <code>≤ 15 min</code> swap); plugging <code>12 V</code> power into the polarized <strong><code>XT30</code></strong> inlet; plugging/unplugging keyed, hand-crimpable <code>JST</code> sensor, stepper/Dynamixel actuator, 3-axis limit-switch, and <code>30 W</code> (<code>120 °C</code>) heater cables; inserting/removing <code>microSD</code> card or syncing logs; pressing the physical Emergency Stop (E-Stop) button; observing status LEDs (Power, Ready, <strong>Hot Surface <code>&gt; 50 °C</code></strong>, Fault).</li>
+<li><strong>Software/Cognitive Interactions:</strong> Multi-modal host access tailored to each researcher persona: (1) <strong>Python API</strong> for custom scripted experiments (Aon), (2) <strong>Python Desktop GUI</strong> for interactive bench operation and plotting (Lian), and (3) <strong>Zero-Install Browser Web UI over WebSerial (USB-C) or WebBLE</strong> supporting start/monitor/download of <code>≤ 24-hour</code> autonomous repetitive tests (Pizza).</li>
 </ul>
 <hr>
 <h2 id="4-operational-support-failure-scenarios">4. Operational, Support &amp; Failure Scenarios</h2>
 <ul>
-<li><strong><a id="sc-01"></a>SC-01 (Normal — 2D/3D Force Sensor Calibration):</strong> Operator (<a href="#stk-01"><code>STK-01</code></a> / <a href="#stk-03"><code>STK-03</code></a>) mounts a 3-axis magnetic force sensor and probe fixture, homes the 2 linear stages and 1 rotational axis, runs an automated 3D grid indentation/loading script, and logs synchronized position, angle, reference load cell force, and SUT readings to CSV/file.</li>
-<li><strong><a id="sc-02"></a>SC-02 (Normal — Rotational Stiffness Testing):</strong> Operator (<a href="#stk-01"><code>STK-01</code></a>, P'Harn) swaps in a custom 3D-printed double-spiral fixture onto the aluminum profile base, runs controlled displacement/rotation sweeps, and records force-displacement curves.</li>
-<li><strong><a id="sc-03"></a>SC-03 (Normal — Automated Thermal-Cycled Adhesive Evaluation):</strong> Operator (<a href="#stk-02"><code>STK-02</code></a>, Pizza) attaches the heating module and adhesive sample, configures a programmable temperature profile + repetitive pull/shear measurement cycles, and runs the test automatically over an extended period (<span class="info-needed-badge">INFO NEEDED: typical test duration, e.g., 1–8 hours</span>).</li>
-<li><strong><a id="sc-04"></a>SC-04 (Support — Fixture Reconfiguration &amp; Calibration):</strong> Operator swaps load cell or 3D-printed fixture and performs zero/tare and known-weight calibration check.</li>
-<li><strong><a id="sc-05"></a>SC-05 (Failure/Abuse — Over-Force / Collision):</strong> Misconfigured script commands stage beyond mechanical limit or exceeds load cell rated capacity → system must detect limit switch / force threshold, immediately halt motion, and protect load cell and specimen.</li>
-<li><strong><a id="sc-06"></a>SC-06 (Failure/Abuse — Thermal Runaway / Sensor Disconnect):</strong> Thermocouple/thermistor detaches during adhesive heating → system must detect out-of-range temperature or open sensor, cut heater power immediately, and raise an alert.</li>
-<li><strong><a id="sc-07"></a>SC-07 (Failure/Abuse — Host PC Disconnect / Power Loss):</strong> USB cable unplugged or power lost mid-run → actuators stop safely, heater defaults OFF, and partial data logged up to failure is preserved.</li>
+<li><strong><a id="sc-01"></a>SC-01 (Normal — 2D/3D Force Sensor Calibration):</strong> Operator (<a href="#stk-01"><code>STK-01</code></a> / <a href="#stk-03"><code>STK-03</code></a>) mounts an <code>STM32</code>-based <code>TLV</code> 3-axis magnetic force sensor (connected via <code>Dynamixel 2.0</code> <code>TTL</code> or <code>RS-485</code>) and probe fixture, homes the 2 linear stages (<code>150 mm</code>, <code>≤ 10 mm/s</code>) and 1 rotational axis (<code>±180°</code>) via the 3 dedicated limit-switch channels, runs an automated 3D grid indentation/loading script, and logs synchronized position, angle, reference load cell force (<code>10–100 Hz</code>), and SUT readings to CSV/file.</li>
+<li><strong><a id="sc-02"></a>SC-02 (Normal — Rotational Stiffness Testing):</strong> Operator (<a href="#stk-01"><code>STK-01</code></a>, P'Harn) swaps in a custom 3D-printed double-spiral fixture (<code>≤ 15 min</code> swap using <code>M3</code>/<code>M5</code> mounts) onto the <code>2060</code> aluminum profile base, runs controlled displacement/rotation sweeps (via <code>12 V</code> Dynamixel or <code>A4988</code> StepStick stepper stage), and records force-displacement curves.</li>
+<li><strong><a id="sc-03"></a>SC-03 (Normal — Autonomous 24-Hour Repetitive Thermal-Adhesive Fatigue Test):</strong> Operator (<a href="#stk-02"><code>STK-02</code></a>, Pizza — PhD student, MSE) attaches the <code>≤ 30 W</code> PCB heating module and adhesive specimen, connects via the zero-install <strong>WebSerial (USB-C) or WebBLE</strong> browser UI, configures a repetitive heat-up (<strong><code>Ambient (20–40 °C) to 120 °C</code></strong>), cool-down, and pull/shear loading cycle <strong>until adhesive failure (up to <code>24 hours</code> per sample)</strong>, and starts autonomous execution on the <code>ESP32-S3</code> with continuous non-volatile cycle logging to onboard <code>microSD</code>/flash.</li>
+<li><strong><a id="sc-04"></a>SC-04 (Support — Fixture Reconfiguration &amp; Calibration):</strong> Operator swaps an interchangeable single-axis load cell (onboard <code>HX711</code> or external module port) or 3D-printed fixture and performs software zero/tare and known-weight calibration check.</li>
+<li><strong><a id="sc-05"></a>SC-05 (Failure/Abuse — Over-Force / Collision):</strong> Misconfigured script commands stage beyond mechanical limit or reaches <code>100%</code> of the configured load cell rated capacity → system detects one of the 3 axis limit switches or force threshold, immediately halts motion, and protects load cell and specimen.</li>
+<li><strong><a id="sc-06"></a>SC-06 (Failure/Abuse — Thermal Runaway / Sensor Disconnect):</strong> Thermistor/active-thermistor detaches or exceeds the <strong><code>&gt; 125–135 °C</code> over-temperature safety threshold</strong> during <code>120 °C</code> adhesive heating → system detects out-of-range temperature or open sensor, cuts <code>30 W</code> PCB heater power immediately, illuminates fault/hot warning, and raises an alert.</li>
+<li><strong><a id="sc-07"></a>SC-07 (Failure/Abuse — Host PC Disconnect / Power Loss During Long Run):</strong> If a browser tab closes or USB/BLE disconnects mid-way through a <code>24-hour</code> autonomous repetitive test, <code>ESP32-S3</code> continues safe autonomous execution and logs to onboard <code>microSD</code>/flash; if <code>12 V</code> power is lost or interactive jog connection drops, actuators stop safely, heater defaults OFF, and all previously completed cycle logs remain preserved in non-volatile storage.</li>
 </ul>
 <hr>
 <h2 id="5-external-interface-boundaries-constraints">5. External Interface Boundaries &amp; Constraints</h2>
 <h3 id="51-external-interface-boundaries">5.1 External Interface Boundaries</h3>
 <ol>
-<li><strong>Electrical Power Boundary:</strong> Lab AC mains (<code>220 VAC, 50 Hz</code>) → external/internal DC PSU(s) supplying logic, motors, and heater.</li>
-<li><strong>Host Computer Data Boundary:</strong> Single USB (or Ethernet) interface between CFB Controller PCB and Host PC.</li>
+<li><strong>Electrical Power Boundary:</strong> <code>12 V DC</code> (<code>5 A</code> nominal) input via polarized <strong><code>XT30</code></strong> connector (with optional <code>XT30</code>-to-barrel-jack adapter) supplying logic, <code>12 V</code> Dynamixel/stepper actuators, and <code>≤ 30 W</code> PCB heater.</li>
+<li><strong>Host Computer / Client Data Boundary:</strong> Single USB-C cable (<code>USB-CDC</code> / <code>WebSerial</code>) and <strong><code>ESP32-S3</code> Bluetooth Low Energy (<code>WebBLE</code>)</strong> wireless link between CFB Controller PCB and Host PC/browser.</li>
 <li><strong>Specimen / Sensor Under Test (SUT) Boundary:</strong>
-   * <em>Mechanical:</em> Standardized mounting interface on aluminum frame / stage carriage for 3D-printed fixtures.
-   * <em>Electrical/Data (Optional):</em> Auxiliary I2C/SPI/ADC or sync-trigger port for reading/synchronizing external SUTs (e.g., 3-axis magnetic sensor). <span class="info-needed-badge">INFO NEEDED: Does the CFB PCB read the 3-axis magnetic sensor directly, or does the SUT connect separately to the host PC?</span></li>
-<li><strong>Human-Machine Interface (HMI) Boundary:</strong> Physical E-Stop, status indicators, and Host PC control software.</li>
-<li><strong>Thermal / Environmental Boundary:</strong> Heat dissipation to lab ambient air; localized thermal contact with adhesive test specimen.</li>
+   * <em>Mechanical:</em> Standardized <code>M3</code> / <code>M5</code> mounting pattern on the <code>2060</code> aluminum extrusion frame and stage carriages.
+   * <em>Electrical/Data:</em> Onboard <strong>dual <code>TTL</code> and <code>RS-485</code> Dynamixel 2.0 buses</strong> directly interface with <code>STM32</code>-based <code>TLV</code> 3-axis magnetic sensor SUTs alongside actuators, supplemented by <strong>2 external module expansion channels</strong>.</li>
+<li><strong>Human-Machine Interface (HMI) Boundary:</strong> Physical E-Stop, status/hot-surface indicators, <code>microSD</code> non-volatile log media, and multi-persona Host Software (Python API, Python GUI, Zero-Install WebSerial/WebBLE UI).</li>
+<li><strong>Thermal / Environmental Boundary:</strong> <strong><code>20–40 °C</code> ambient operating range</strong>; localized <strong><code>Ambient–120 °C</code> (<code>≤ 30 W</code>)</strong> conductive heating and ambient cool-down cycles at Pizza's adhesive test stage over up to <code>24 hours</code> per sample.</li>
 </ol>
 <h3 id="52-system-constraints">5.2 System Constraints</h3>
 <ul>
-<li><a id="con-01"></a><code>CON-01</code>: Must retain the modular aluminum extrusion frame and support 3D-printed custom fixtures.</li>
-<li><a id="con-02"></a><code>CON-02</code>: Must support existing Dynamixel motors <strong>without</strong> requiring an external UTD2/U2D2 dongle (bus transceiver integrated onto dedicated PCB). <span class="info-needed-badge">INFO NEEDED: Specify exact Dynamixel model(s) and protocol — TTL vs. RS-485, Protocol 1.0 vs. 2.0, voltage 12V vs. 24V</span></li>
-<li><a id="con-03"></a><code>CON-03</code>: Must use cost-effective single-axis load cell(s) rather than expensive commercial 6-axis F/T sensors. <span class="info-needed-badge">INFO NEEDED: Specify load cell capacity/model(s) currently used</span></li>
-<li><a id="con-04"></a><code>CON-04</code>: Must replace loose jumper wires and off-the-shelf breakout boards with dedicated custom PCB(s) and reliable connectors.</li>
-<li><a id="con-05"></a><code>CON-05</code>: Budget constraint: <span class="info-needed-badge">INFO NEEDED: Maximum total BOM + PCB fabrication budget</span>.</li>
-<li><a id="con-06"></a><code>CON-06</code>: Schedule constraint: <span class="info-needed-badge">INFO NEEDED: Target delivery date / milestone dates</span>.</li>
-<li><a id="con-07"></a><code>CON-07</code>: Benchtop footprint constraint: <span class="info-needed-badge">INFO NEEDED: Maximum bench dimensions / weight</span>.</li>
+<li><a id="con-01"></a><code>CON-01</code>: Must retain a modular <strong><code>2060</code> aluminum extrusion</strong> frame and support 3D-printed custom fixtures using <strong><code>M3</code> and <code>M5</code></strong> fasteners.</li>
+<li><a id="con-02"></a><code>CON-02</code>: Must support <strong>both <code>12 V</code> Dynamixel</strong> actuators (<strong><code>Half-Duplex TTL</code> and <code>RS-485</code></strong>, eliminating external UTD2) <strong>and <code>3-channel</code> stepper motors</strong> (<strong><code>3× A4988</code>-compatible StepStick sockets</strong>) plus <strong><code>3</code> dedicated limit-switch channels (1 per axis)</strong> on the custom PCB.</li>
+<li><a id="con-03"></a><code>CON-03</code>: Must use interchangeable single-axis load cells via <strong>2 onboard load-cell amplifiers (<code>HX711</code> <code>10/80 Hz</code> baseline)</strong> plus <strong>2 external module channels</strong> (<code>≥ 100 Hz</code> capable) rather than expensive commercial 6-axis F/T sensors.</li>
+<li><a id="con-04"></a><code>CON-04</code>: Must replace loose jumper wires and off-the-shelf breakout boards with dedicated custom PCB(s) (<code>EasyEDA</code> / <code>JLCPCB</code>), <strong><code>XT30</code></strong> <code>12 V</code> power inlet, and hand-crimpable <strong><code>JST</code></strong> signal/motor connectors.</li>
+<li><a id="con-05"></a><code>CON-05</code>: Budget constraint: Confirmed target <strong><code>≤ 10,000 THB per bench set</code></strong> for custom PCB fabrication, electronics, connectors, and enclosure.</li>
+<li><a id="con-06"></a><code>CON-06</code>: Schedule constraint: <strong>PDR in 1 week</strong>, <strong>CDR in +1 week (Week 2)</strong>, <strong>working bench in 1 month</strong>, and <strong>adoption across 4+ projects within 6 months</strong>.</li>
+<li><a id="con-07"></a><code>CON-07</code>: Portability &amp; footprint constraint: Maximum overall dimensions <strong><code>≤ 400 × 400 × 400 mm</code> (<code>40 × 40 × 40 cm</code> cube)</strong> optimized for benchtop portability.</li>
 </ul>
 <hr>
 <h2 id="6-prioritized-stakeholder-needs">6. Prioritized Stakeholder Needs</h2>
@@ -392,70 +392,70 @@
 <tr>
 <td style="text-align: left;"><a id="str-01"></a><span class="id-badge">STR-01</span></td>
 <td style="text-align: left;">Operational / Kinematic</td>
-<td style="text-align: left;">The system shall provide programmable 2-axis linear translation and 1-axis rotational positioning to enable 2D and 3D force-displacement characterization.</td>
+<td style="text-align: left;">The system shall provide programmable 2-axis linear translation (<code>150 mm</code> per axis, <code>≤ 10 mm/s</code>) and 1-axis rotational positioning (<code>±180°</code>) supporting <code>12 V</code> Dynamixel and <code>3-axis</code> stepper actuation with 3 dedicated limit-switch channels.</td>
 <td style="text-align: left;">Core measurement kinematics</td>
-<td style="text-align: left;"><a href="#stn-01"><code>STN-01</code></a></td>
+<td style="text-align: left;"><a href="#stn-01"><code>STN-01</code></a>, <a href="#con-02"><code>CON-02</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="str-02"></a><span class="id-badge">STR-02</span></td>
 <td style="text-align: left;">Force Measurement</td>
-<td style="text-align: left;">The system shall measure applied force using an interchangeable single-axis load cell within <span class="info-needed-badge">INFO NEEDED: force range, e.g., 0–50 N</span> and accuracy <span class="info-needed-badge">INFO NEEDED: e.g., ±0.5% FS</span>.</td>
-<td style="text-align: left;">Cost-effective sensing</td>
+<td style="text-align: left;">The system shall measure applied force using interchangeable, user-calibrated single-axis load cells across <strong>2 onboard load-cell amplifiers (<code>HX711</code> <code>10/80 Hz</code> baseline)</strong> and <strong>2 external module ports (<code>≥ 100 Hz</code> capable)</strong>.</td>
+<td style="text-align: left;">Cost-effective, expandable sensing</td>
 <td style="text-align: left;"><a href="#stn-02"><code>STN-02</code></a>, <a href="#con-03"><code>CON-03</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="str-03"></a><span class="id-badge">STR-03</span></td>
-<td style="text-align: left;">Thermal Cycling</td>
-<td style="text-align: left;">The system shall support a modular, programmable temperature-controlled stage synchronized with automated repetitive force-displacement cycles over <span class="info-needed-badge">INFO NEEDED: temp range, e.g., Ambient–150 °C</span> with stability <span class="info-needed-badge">INFO NEEDED: ±X °C</span>.</td>
-<td style="text-align: left;">Adhesive testing</td>
+<td style="text-align: left;">Thermal &amp; Fatigue Cycling</td>
+<td style="text-align: left;">The system shall support a modular <strong><code>Ambient (20–40 °C) to 120 °C</code></strong> (<code>≤ 30 W</code> PCB heater + high-temperature thermistor) stage synchronized with autonomous repetitive heat/cool/force-displacement cycles <strong>up to <code>24 hours</code> per sample until adhesive failure</strong>.</td>
+<td style="text-align: left;">Adhesive fatigue testing (Pizza, MSE)</td>
 <td style="text-align: left;"><a href="#stn-05"><code>STN-05</code></a>, <a href="#sc-03"><code>SC-03</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="str-04"></a><span class="id-badge">STR-04</span></td>
-<td style="text-align: left;">Modularity</td>
-<td style="text-align: left;">The system shall preserve an aluminum-profile structural frame with standardized mounting interfaces allowing users to swap 3D-printed custom fixtures in under <span class="info-needed-badge">INFO NEEDED: e.g., 15 minutes</span>.</td>
+<td style="text-align: left;">Modularity &amp; Portability</td>
+<td style="text-align: left;">The system shall preserve a portable <code>2060</code> aluminum-profile structural frame (<code>≤ 400 × 400 × 400 mm</code>) with standardized <code>M3</code>/<code>M5</code> mounting interfaces allowing users to swap 3D-printed custom fixtures in <code>≤ 15 minutes</code>.</td>
 <td style="text-align: left;">Multi-project adaptability</td>
-<td style="text-align: left;"><a href="#stn-04"><code>STN-04</code></a>, <a href="#con-01"><code>CON-01</code></a></td>
+<td style="text-align: left;"><a href="#stn-04"><code>STN-04</code></a>, <a href="#con-01"><code>CON-01</code></a>, <a href="#con-07"><code>CON-07</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="str-05"></a><span class="id-badge">STR-05</span></td>
 <td style="text-align: left;">Reliability &amp; Integration</td>
-<td style="text-align: left;">The system shall integrate motor communication (eliminating external UTD2), sensor acquisition, and control electronics onto dedicated PCB(s) using secure, keyed connectors.</td>
+<td style="text-align: left;">The system shall integrate <code>12 V</code> (<code>XT30</code>) power, dual <code>TTL</code>/<code>RS-485</code> Dynamixel 2.0, <code>3×</code> StepStick (<code>A4988</code>) sockets, <code>2×</code> onboard load-cell AFEs, and <code>ESP32-S3</code> control electronics onto dedicated PCB(s) with hand-crimpable <code>JST</code> connectors.</td>
 <td style="text-align: left;">Eliminates prototype fragility</td>
 <td style="text-align: left;"><a href="#stn-03"><code>STN-03</code></a>, <a href="#con-02"><code>CON-02</code></a>, <a href="#con-04"><code>CON-04</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="str-06"></a><span class="id-badge">STR-06</span></td>
 <td style="text-align: left;">Safety (Mechanical)</td>
-<td style="text-align: left;">The system shall prevent stage over-travel and load-cell overload through hardware/software limits and provide a readily accessible physical Emergency Stop that immediately removes actuator power.</td>
+<td style="text-align: left;">The system shall prevent stage over-travel (via 3 axis limit switches) and load-cell overload (<code>100%</code> of configured rated capacity) and provide a physical Emergency Stop that immediately removes actuator power.</td>
 <td style="text-align: left;">Critical Quality: Safety</td>
 <td style="text-align: left;"><a href="#stn-06"><code>STN-06</code></a>, <a href="#sc-05"><code>SC-05</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="str-07"></a><span class="id-badge">STR-07</span></td>
 <td style="text-align: left;">Safety (Thermal/Electrical)</td>
-<td style="text-align: left;">The system shall automatically de-energize the heating element upon over-temperature, temperature-sensor fault, or controller disconnect, and provide overcurrent protection on all power rails.</td>
+<td style="text-align: left;">The system shall automatically de-energize the <code>30 W</code> (<code>120 °C</code>) PCB heating element upon over-temperature (<code>&gt; 125–135 °C</code> safety cutoff), sensor fault, or power fault, provide hot-surface warning (<code>&gt; 50 °C</code>), and protect all power rails against overcurrent.</td>
 <td style="text-align: left;">Critical Quality: Safety/Health</td>
 <td style="text-align: left;"><a href="#stn-06"><code>STN-06</code></a>, <a href="#sc-06"><code>SC-06</code></a>, <a href="#sc-07"><code>SC-07</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="str-08"></a><span class="id-badge">STR-08</span></td>
-<td style="text-align: left;">Usability &amp; Data</td>
-<td style="text-align: left;">The system shall provide a single-cable host interface, intuitive experiment configuration/scripting, and time-synchronized export of position, angle, force, temperature, and optional SUT data.</td>
-<td style="text-align: left;">Critical Quality: Usability</td>
-<td style="text-align: left;"><a href="#stn-07"><code>STN-07</code></a>, <a href="#sc-01"><code>SC-01</code></a>–<a href="#sc-03"><code>SC-03</code></a></td>
+<td style="text-align: left;">Usability &amp; Data Persistence</td>
+<td style="text-align: left;">The system shall provide Python API (Aon), Python Desktop GUI (Lian), and zero-install <strong>WebSerial / WebBLE</strong> Web UI (Pizza), plus onboard non-volatile logging (<code>microSD</code>/flash) ensuring zero data loss across <code>≤ 24-hour</code> repetitive runs.</td>
+<td style="text-align: left;">Critical Quality: Usability &amp; Reliability</td>
+<td style="text-align: left;"><a href="#stn-07"><code>STN-07</code></a>, <a href="#sc-01"><code>SC-01</code></a>–<a href="#sc-03"><code>SC-03</code></a>, <a href="#sc-07"><code>SC-07</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="str-09"></a><span class="id-badge">STR-09</span></td>
 <td style="text-align: left;">Maintainability</td>
-<td style="text-align: left;">The system shall be accompanied by complete assembly instructions, schematics, wiring diagrams, calibration SOP, and source code under version control.</td>
+<td style="text-align: left;">The system shall be accompanied by complete assembly instructions, <code>EasyEDA</code> schematics, <code>Onshape</code> CAD templates, <code>JST</code>/<code>XT30</code> wiring diagrams, calibration SOP, and source code under version control, enabling fault recovery in <code>≤ 30 minutes</code>.</td>
 <td style="text-align: left;">Critical Quality: Supportability</td>
 <td style="text-align: left;"><a href="#stn-08"><code>STN-08</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="str-10"></a><span class="id-badge">STR-10</span></td>
 <td style="text-align: left;">Affordability</td>
-<td style="text-align: left;">The total incremental cost for PCB fabrication, electronics, and enclosure upgrades shall not exceed <span class="info-needed-badge">INFO NEEDED: budget limit</span>.</td>
+<td style="text-align: left;">The total incremental cost per bench set for PCB fabrication (<code>JLCPCB</code>), electronics, connectors, and enclosure upgrades shall not exceed <strong><code>10,000 THB</code></strong>.</td>
 <td style="text-align: left;">Stakeholder constraint</td>
 <td style="text-align: left;"><a href="#stk-04"><code>STK-04</code></a>, <a href="#con-05"><code>CON-05</code></a></td>
 </tr>
@@ -477,35 +477,35 @@
 <tr>
 <td style="text-align: left;"><a id="moe-01"></a><span class="id-badge">MOE-01</span></td>
 <td style="text-align: center;">MOE</td>
-<td style="text-align: left;">Multi-axis force calibration repeatability (CV or RMSE across repeated runs)</td>
-<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: e.g., &lt; 1% FS</span></td>
+<td style="text-align: left;">Multi-axis force calibration repeatability (RMSE across repeated runs)</td>
+<td style="text-align: left;">Sensor-dependent (calibrated to installed load cell &amp; SUT)</td>
 <td style="text-align: left;"><a href="#str-01"><code>STR-01</code></a>, <a href="#str-02"><code>STR-02</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="moe-02"></a><span class="id-badge">MOE-02</span></td>
 <td style="text-align: center;">MOE</td>
-<td style="text-align: left;">Automated thermal-cycled test completion rate (unattended runs without fault)</td>
-<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: e.g., ≥ 99% over N cycles</span></td>
-<td style="text-align: left;"><a href="#str-03"><code>STR-03</code></a>, <a href="#str-05"><code>STR-05</code></a></td>
+<td style="text-align: left;">Autonomous <code>Ambient–120 °C</code> repetitive adhesive test completion &amp; data retention (<code>≤ 24 h</code>/sample)</td>
+<td style="text-align: left;"><code>100%</code> cycle-log retention over <code>≤ 24 h</code> continuous heat/cool-to-failure runs</td>
+<td style="text-align: left;"><a href="#str-03"><code>STR-03</code></a>, <a href="#str-05"><code>STR-05</code></a>, <a href="#str-08"><code>STR-08</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="mos-01"></a><span class="id-badge">MOS-01</span></td>
 <td style="text-align: center;">MOS</td>
-<td style="text-align: left;">Mean time to reconfigure fixture &amp; start new test</td>
-<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: e.g., ≤ 15 min</span></td>
+<td style="text-align: left;">Mean time to reconfigure 3D-printed fixture &amp; start new test</td>
+<td style="text-align: left;"><code>≤ 15 min</code></td>
 <td style="text-align: left;"><a href="#str-04"><code>STR-04</code></a>, <a href="#str-08"><code>STR-08</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="mos-02"></a><span class="id-badge">MOS-02</span></td>
 <td style="text-align: center;">MOS</td>
-<td style="text-align: left;">Mean time to diagnose/recover from a hardware/sensor fault</td>
-<td style="text-align: left;"><span class="info-needed-badge">INFO NEEDED: e.g., ≤ 30 min</span></td>
+<td style="text-align: left;">Mean time to diagnose/recover from a hardware/sensor/connector fault</td>
+<td style="text-align: left;"><code>≤ 30 min</code></td>
 <td style="text-align: left;"><a href="#str-09"><code>STR-09</code></a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><a id="mos-03"></a><span class="id-badge">MOS-03</span></td>
 <td style="text-align: center;">MOS</td>
-<td style="text-align: left;">Safety trip response (E-Stop / over-temp / over-force)</td>
+<td style="text-align: left;">Safety trip response (E-Stop / <code>&gt; 125–135 °C</code> over-temp / <code>100%</code> load-cell overload / 3-axis limits)</td>
 <td style="text-align: left;">100% pass on all fault injection tests</td>
 <td style="text-align: left;"><a href="#str-06"><code>STR-06</code></a>, <a href="#str-07"><code>STR-07</code></a></td>
 </tr>
@@ -515,19 +515,18 @@
 <h2 id="9-requirements-analysis-open-issues-agreement">9. Requirements Analysis, Open Issues &amp; Agreement</h2>
 <h3 id="91-quality-consistency-audit">9.1 Quality &amp; Consistency Audit</h3>
 <ul>
-<li><em>Completeness / Ambiguity Check:</em> <a href="#str-02"><code>STR-02</code></a>, <a href="#str-03"><code>STR-03</code></a>, <a href="#str-04"><code>STR-04</code></a>, and <a href="#str-10"><code>STR-10</code></a> currently contain <code>[INFO NEEDED]</code> placeholders; these must be quantified before baselining to satisfy <em>unambiguous</em> and <em>verifiable</em> criteria.</li>
-<li><em>Implementation Independence:</em> <a href="#str-05"><code>STR-05</code></a> references dedicated PCBs and elimination of UTD2 as explicit stakeholder-imposed constraints (<a href="#con-02"><code>CON-02</code></a>, <a href="#con-04"><code>CON-04</code></a>); this is acceptable under ISO 15288 when traced to documented constraints.</li>
-<li><em>Consistency Check:</em> Verify that the thermal stage (<a href="#str-03"><code>STR-03</code></a>) does not violate the thermal limits of adjacent 3D-printed PLA/PETG fixtures (<a href="#str-04"><code>STR-04</code></a>) or load cell temperature drift (<a href="#str-02"><code>STR-02</code></a>) — requires thermal isolation design.</li>
+<li><em>Completeness / Ambiguity Check:</em> All 10 stakeholder requirements (<a href="#str-01"><code>STR-01</code></a>–<a href="#str-10"><code>STR-10</code></a>) are fully quantified and bounded in <code>Rev 0.3</code> (<code>20–40 °C</code> ambient operating range, <code>150 mm</code> / <code>≤ 10 mm/s</code> / <code>±180°</code> kinematics, <code>3×</code> limit switches, <code>2</code> onboard <code>HX711</code> + <code>2</code> external <code>≥ 100 Hz</code>-capable channels, <code>Ambient–120 °C</code> <code>30 W</code> heater up to <code>24 h</code> per sample, <code>≤ 15 min</code> fixture swap, <code>≤ 30 min</code> fault recovery, <code>10,000 THB/set</code> budget).</li>
+<li><em>Implementation Independence:</em> <a href="#str-05"><code>STR-05</code></a>, <a href="#str-08"><code>STR-08</code></a>, and <a href="#str-09"><code>STR-09</code></a> capture explicit stakeholder-imposed platform constraints (<code>ESP32-S3</code>, <code>TTL</code>/<code>RS-485</code> + <code>A4988</code> sockets, <code>XT30</code>/<code>JST</code>, <code>WebSerial</code>/<code>WebBLE</code>) traced to <a href="#con-02"><code>CON-02</code></a>–<a href="#con-04"><code>CON-04</code></a>.</li>
+<li><em>Thermal &amp; Mechanical Consistency Check:</em> Because Pizza's PCB heater reaches <strong><code>120 °C</code></strong> (<a href="#str-03"><code>STR-03</code></a>), standard 3D-printed <strong><code>PLA</code> (<code>T_g ≈ 60 °C</code>) and <code>PETG</code> (<code>T_g ≈ 80 °C</code>)</strong> fixtures (<a href="#str-04"><code>STR-04</code></a>) would soften if directly contacting the heater, and heat conduction would cause load-cell zero-drift (<a href="#str-02"><code>STR-02</code></a>). <strong>Mandatory Design Allocation:</strong> <a href="syrs.html#des-elm-03"><code>DES-ELM-03</code></a> must use high-temperature thermal-insulating standoffs (<code>PEEK</code>, <code>PTFE</code>, <code>FR-4</code> fiberglass, ceramic, or mica) between the <code>120 °C</code> PCB heater and any 3D-printed mounts or load cells, plus a <code>≥ 150 °C</code>-rated temperature sensor.</li>
 </ul>
 <h3 id="92-open-issues">9.2 Open Issues</h3>
 <ul>
-<li>Open Issue #1: Quantify force range/resolution, stage travel/resolution, temperature range, and budget (<a href="#str-02"><code>STR-02</code></a>, <a href="#str-03"><code>STR-03</code></a>, <a href="#str-10"><code>STR-10</code></a>).</li>
-<li>Open Issue #2: Clarify whether 3-axis magnetic sensor (<a href="#stk-01"><code>STK-01</code></a>/<a href="#stk-03"><code>STK-03</code></a>) data acquisition is integrated into the CFB PCB or synced via trigger/PC software (<a href="#str-08"><code>STR-08</code></a>).</li>
+<li><em>All Technical Issues Resolved (<code>Rev 0.3</code>):</em> Clarified <code>20–40 °C</code> ambient operating range vs. <code>Ambient–120 °C</code> (<code>≤ 30 W</code>) PCB heater for Pizza (MSE PhD student), <code>2</code> onboard <code>HX711</code> load-cell amplifiers + <code>2</code> external module ports (<code>Q-22</code>), <code>3× A4988</code> StepStick sockets + <code>3×</code> axis limit channels (<code>Q-22</code>), <code>≤ 10 mm/s</code> linear speed (<code>Q-23</code>), <code>XT30</code> <code>12 V</code> (<code>5 A</code> nom.) inlet (<code>Q-24</code>), <code>WebSerial</code> + <code>WebBLE</code> + <code>≤ 24 h</code> autonomous <code>microSD</code> logging (<code>Q-26</code>), and <code>10,000 THB</code> budget (<code>Q-27</code>).</li>
 </ul>
 <h3 id="93-stakeholder-review-agreement">9.3 Stakeholder Review &amp; Agreement</h3>
 <ul>
-<li><strong>Validation Review:</strong> * <span class="info-needed-badge">INFO NEEDED: Schedule review meeting with P'Harn, Meng, Gem, Pizza, Aon, and Lab PI to confirm quantitative targets in STR-01 through STR-10</span></li>
-<li><strong>Sign-Off Status:</strong> <span class="info-needed-badge">INFO NEEDED: Sign-off table — Stakeholder Name, Role, Date, Status (Pending/Approved)</span></li>
+<li><strong>Validation Review:</strong> * Rounds 1 &amp; 2 stakeholder and engineering inputs (<code>Q-01</code>–<code>Q-27</code>) completed (<code>2026-12-06</code>); <span class="info-needed-badge">INFO NEEDED: Conduct PDR walkthrough with Prof. Poramate, P'Harn, Pizza, Aon, and Lian to baseline StRS Rev 0.3</span>.</li>
+<li><strong>Sign-Off Status:</strong> <span class="info-needed-badge">INFO NEEDED: PDR Sign-off — Dhamdhawach Horsuwan (Project Owner) &amp; Prof. Poramate Manoonpong (Lab PI)</span></li>
 <li><strong>Key Decisions:</strong> * <a id="str-dec-01"></a><code>STR-DEC-01</code>: Heating capability is specified as a <em>modular</em> subsystem (<a href="#str-03"><code>STR-03</code></a>) rather than permanently heated bed, so non-thermal users (<a href="#stk-01"><code>STK-01</code></a>, <a href="#stk-03"><code>STK-03</code></a>) are not encumbered by thermal hardware or magnetic interference.</li>
 <li><strong>Baseline Artefacts:</strong> Baseline Candidates: (1) Stakeholder Register, (2) Operational Concept &amp; Scenarios (<a href="#sc-01"><code>SC-01</code></a>–<a href="#sc-07"><code>SC-07</code></a>), (3) Prioritized Stakeholder Needs (<code>STN-*</code>), (4) Stakeholder Requirements Specification (<code>STR-*</code>) &amp; MOEs/MOSs.</li>
 <li><strong>Downstream Specification:</strong> <a href="syrs.html">System Requirements Specification (SyRS)</a> · <a href="rtm.html">Traceability Matrix (RTM)</a></li>
@@ -538,7 +537,7 @@
   </div>
 
   <button id="back-to-top" class="back-to-top no-print" type="button" aria-label="Back to top">↑</button>
-  <script src="assets/doc-viewer.js?v=0.1.0"></script>
+  <script src="assets/doc-viewer.js?v=0.3.0"></script>
 
 </body>
 </html>

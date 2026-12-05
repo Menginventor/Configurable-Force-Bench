@@ -732,7 +732,7 @@ This site publishes the linked **ISO/IEC/IEEE 15288:2023** & **ISO/IEC/IEEE 2914
 | :--- | :--- | :--- | :---: | :--- |
 | **Business Requirements Specification (BRS)** | `CFB-BRS-001` | ISO 15288 §6.4.1 / ISO 29148 §9.2 | Problem, SWOT, 4 Solution Classes | [Open BRS →](BRS.md) |
 | **Stakeholder Requirements Specification (StRS)** | `CFB-StRS-001` | ISO 15288 §6.4.2 / ISO 29148 §9.3 | {counts['str']} Stakeholder Reqs · {counts['stn']} Needs | [Open StRS →](StRS.md) |
-| **System Requirements Specification (SyRS / SYS)** | `CFB-SyRS-001` | ISO 15288 §6.4.3 / ISO 29148 §9.4 | {counts['sys']} System Reqs · 8 ICDs | [Open SyRS →](SyRS.md) |
+| **System Requirements Specification (SyRS / SYS)** | `CFB-SyRS-001` | ISO 15288 §6.4.3 / ISO 29148 §9.4 | {counts['sys']} System Reqs · 9 ICDs | [Open SyRS →](SyRS.md) |
 | **Requirements Traceability Matrix (RTM)** | `CFB-RTM-001` | ISO 15288 §6.4.1–6.4.5 | {counts['open']} Open `[INFO NEEDED]` Items | [Open RTM →](RTM.md) |
 
 ---

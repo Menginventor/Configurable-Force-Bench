@@ -2,9 +2,9 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Target Worksheet** | [System_Process_Design_Worksheet.md](System_Process_Design_Worksheet.md) (`Rev 0.1` → `Rev 0.2`) |
-| **Purpose** | Collect all missing quantitative parameters, hardware specs, and decisions to resolve the 89 `[INFO NEEDED]` placeholders across BRS, StRS, SyRS, and Design Definition. |
-| **How to Use** | Fill in the **Answer:** line under each question (or leave a note/estimate), save this file, and tell the assistant to apply your answers to the worksheet and rebuild the site. |
+| **Target Worksheet** | [System_Process_Design_Worksheet.md](System_Process_Design_Worksheet.md) (`Rev 0.3` PDR Baseline Candidate — `27/27` Answered) |
+| **Purpose** | Complete record of all 27 stakeholder & engineering Q&A decisions (`Q-01`–`Q-27`) plus the live PDR/CDR implementation To-Do tracker. |
+| **How to Use** | All 27 discovery questions are answered (`Q-21`/`Q-27` trade-off weights deferred to PDR). Track schematic, CAD, and firmware build tasks in the **Problems & To-Do** tab. |
 
 ---
 
@@ -77,15 +77,15 @@
 - What is the leadscrew pitch / belt drive type, target positioning repeatability (e.g., `±0.05 mm`), and required speed range (e.g., `0.5–20 mm/s`)?
 
 **Answer:**
-- Travel range (Axis 1 / Axis 2): 
-- Drive mechanism & repeatability: 
-- Speed range: 
+- Travel range (Axis 1 / Axis 2): 150 mm`
+- Drive mechanism & repeatability: leadscrew 1mm/rev
+- Speed range: 100/sec max
 
 ### Q-08 — Rotational Stage Specifications
 *Unlocks: `SYS-PERF-02`*
 - Required angular range (e.g., `0–360°` continuous or `±180°`) and angular repeatability (e.g., `±0.2°`)?
 
-**Answer:** 
+**Answer:** ±180°, repeatabillity and resolution depend on actuator i.e. dynamixel or stepper motor
 
 ### Q-09 — Aluminum Frame, Footprint & Fixture Mounting Pattern
 *Unlocks: `CON-07`, `SYS-CONST-02`, `SYS-PERF-04`, `TPM-03`, `DES-ICD-08`*
@@ -95,10 +95,10 @@
 - Preferred standardized bolt pattern for 3D-printed custom fixtures (e.g., `M4` or `M5` grid at `20 mm` spacing)?
 
 **Answer:**
-- Profile size: 
-- Max dimensions & weight: 
-- Max deflection / stiffness: 
-- Fixture bolt pattern: 
+- Profile size: 2060
+- Max dimensions & weight: 40 by 40 by 40 cube, fucusing on portabillity
+- Max deflection / stiffness: NA
+- Fixture bolt pattern: M3 M5 based
 
 ---
 
@@ -113,21 +113,21 @@
 - Overload software halt threshold (e.g., `100%` or `110%` of rated load cell capacity)?
 
 **Answer:**
-- Load cell model(s) & capacity: 
-- Accuracy, resolution & noise floor: 
-- Sampling rate: 
-- Overload halt threshold: 
+- Load cell model(s) & capacity: flexible, changible
+- Accuracy, resolution & noise floor: not specify, user can change
+- Sampling rate: > 10 Hz, 100 Hz is preferable
+- Overload halt threshold: 100%
 
 ### Q-11 — Calibration Repeatability Target (`MOE-01`)
 *Unlocks: `MOE-01`*
 - What repeatability metric/target defines a successful 2D/3D sensor calibration run (e.g., `< 1% FS` RMSE across 5 repeated sweeps)?
 
-**Answer:** 
+**Answer:** NA depend on sensor itself
 
 ---
 
 ## Part 4: Thermal Cycling & Adhesive Testing (Pizza's Use Case)
-*Suggested Respondent: Pizza (`STK-02`)*
+*Suggested Respondent: Pizza — PhD Student, VISTEC MSE (`STK-02`)*
 
 ### Q-12 — Temperature Range, Accuracy & Ramp Profile
 *Unlocks: `STR-03`, `SYS-PERF-05`, `TPM-04`*
@@ -136,9 +136,9 @@
 - Desired heating ramp rate (e.g., `5 °C/min`) and active cooling needed (fan) or passive cool-down?
 
 **Answer:**
-- Temperature range: 
-- Steady-state accuracy: 
-- Ramp rate & cooling preference: 
+- Temperature range: Ambient operating temp 20 to 40 °C; Pizza's PCB heater goes up to 120 °C
+- Steady-state accuracy: NA
+- Ramp rate & cooling preference: NA
 
 ### Q-13 — Heater Hardware & Test Duration
 *Unlocks: `SC-03`, `MOE-02`, `SYS-QUAL-05`, `DES-ICD-04`, 6.4.5 b.5*
@@ -147,9 +147,9 @@
 - Typical continuous automated test duration (e.g., `2 hours`, `8 hours`, `overnight 12 hours`) and required completion reliability (e.g., `≥ 99%`)?
 
 **Answer:**
-- Heater type, voltage & power (W): 
-- Temperature sensor type: 
-- Typical run duration & reliability target: 
+- Heater type, voltage & power (W): PCB heater 30W max (specific to Pizza's project)
+- Temperature sensor type: thermistor or active thermistor
+- Typical run duration & reliability target: NA
 
 ---
 
@@ -163,16 +163,16 @@
 - Maximum acceptable timestamp skew between force, position, and SUT readings (`TPM-02`, e.g., `≤ 5 ms`)?
 
 **Answer:**
-- Connection method (Direct PCB I2C/SPI vs. Separate PC + Sync Trigger): 
-- Magnetic/EMI clearance needs: 
-- Max timestamp skew: 
+- Connection method (Direct PCB I2C/SPI vs. Separate PC + Sync Trigger): For now, tlv sensor got it own microcontroller based on stm32 and interface using dynamixel2,0 protocol for both ttl and rs485
+- Magnetic/EMI clearance needs: NA
+- Max timestamp skew: NA
 
 ### Q-15 — Host Software Interface & Existing Lab Stack
 *Unlocks: 6.4.2 b.4, 6.4.4 b.7*
 - What host software interface do users prefer? (Select all that apply: `Python API/scripts`, `Desktop GUI (PyQt/Tkinter/Web)`, `ROS2`, `MATLAB`)
 - Do you already have existing Python/Dynamixel SDK scripts that the new controller should remain compatible with?
 
-**Answer:** 
+**Answer:** Aon: Python API, Lian: Python GUI, Pizza: No install web based
 
 ---
 
@@ -183,7 +183,7 @@
 *Unlocks: 6.4.3 a.1*
 - Should the bench use an **external DC power brick/bench PSU** (e.g., 12V/24V DC input to the enclosure — safer, no mains wiring inside) or an **internal AC-DC PSU** (`220 VAC` IEC inlet)?
 
-**Answer:** 
+**Answer:** DC barrel jack inlet or SMPSU
 
 ### Q-17 — PCB Architecture Preference
 *Unlocks: 6.4.4 c.5, `ARCH-DEC-01`*
@@ -191,7 +191,7 @@
   - **`ARCH-CAND-01`**: Single all-in-one Controller PCB (simplest, 1 board to fab).
   - **`ARCH-CAND-02`**: Core Mainboard + Remote Load-Cell AFE board (mounted close to load cell for lower noise) + Optional plug-in Thermal board.
 
-**Answer:** 
+**Answer:** support both, 2 internal, 2 external
 
 ### Q-18 — Component & Firmware Preferences
 *Unlocks: 6.4.5 a.2, 6.4.5 b.3, 6.4.5 b.5, `DES-DEC-02`*
@@ -201,10 +201,10 @@
 - Firmware safety watchdog timeout target (e.g., `500 ms` or `1000 ms`)?
 
 **Answer:**
-- MCU: 
-- Load Cell ADC: 
-- Connectors: 
-- Watchdog timeout: 
+- MCU: ESP32-S3
+- Load Cell ADC: NA
+- Connectors: JST for easy hand crimp
+- Watchdog timeout: NA
 
 ### Q-19 — ECAD, MCAD & Fabrication Tools
 *Unlocks: 6.4.1 c.1, 6.4.4 a.4, 6.4.5 a.5, 6.4.5 a.6*
@@ -214,10 +214,10 @@
 - Confirm lab test equipment available (oscilloscope, multimeter, calibration weights):
 
 **Answer:**
-- ECAD: 
-- MCAD: 
-- PCB Fab: 
-- Test Equipment: 
+- ECAD: EasyEDA
+- MCAD: Onshape
+- PCB Fab: JLCPCB
+- Test Equipment: we have all: oscilloscope, multimeter, calibration weights
 
 ---
 
@@ -230,22 +230,85 @@
 - Target mean time to diagnose/recover from a sensor or connector fault (`MOS-02`, e.g., `≤ 30 min`):
 
 **Answer:**
-- Fixture swap time: 
-- Fault recovery time: 
+- Fixture swap time: ≤ 15 min
+- Fault recovery time: ≤ 30 min
 
 ### Q-21 — Trade-Off Matrix Confirmation
 *Unlocks: 6.4.1 d.1*
 - Are the draft solution-class trade-off weights acceptable (`Affordability 30%`, `Reliability 25%`, `Modularity 20%`, `Lead Time 15%`, `Feasibility 10%`), or would you like to adjust them?
 
+**Answer:** TBD
+
+---
+
+## Part 8: Round 2 Pre-PDR Engineering Clarifications (Rev 0.2 → Rev 0.3)
+*Suggested Respondent: Dhamdhawach Horsuwan (`STK-05`)*
+
+### Q-22 — "2 Internal, 2 External" Channel Scope & Stepper Option
+*Unlocks: `ARCH-DEC-01`, `DES-ELM-01`, `DES-ELM-02`*
+- In `Q-17` you specified **"support both, 2 internal, 2 external"**, and in `Q-08` you noted the actuator could be a **Dynamixel or stepper motor**:
+  - Does `2 internal, 2 external` mean **2 onboard Load-Cell AFE channels** on the Main PCB + **2 external remote Load-Cell AFE ports**, or does it refer to motor/sensor ports?
+  - Should `CFB-MAIN-v1` also include onboard **stepper driver sockets** (e.g., `TMC2209` StepStick), or only `12 V` Dynamixel (`TTL` + `RS-485`) ports?
+
 **Answer:**
+- 2 internal / 2 external channel meaning: 2 onboard loadcell amplifier, 2-external module
+- Onboard stepper driver support needed?: 3-ch stepper driver sockets like A4988, also we should have chanell for limit switch one for each axis (3 in total)
+
+### Q-23 — Linear Stage Speed vs. 1 mm/rev Leadscrew Physics
+*Unlocks: `SYS-PERF-01`*
+- With a **`1 mm/rev` leadscrew** (`Q-07`), achieving `100 mm/s` linear speed would require **`100 rev/s` (`6,000 RPM`)** — whereas `12 V` Dynamixels typically run at `~50–100 RPM` (`~0.8–1.7 mm/s`) and steppers typically run up to `~10–25 rev/s` (`10–25 mm/s`).
+- Did `100/sec max` mean **`100 mm/min` (`~1.67 mm/s`)**, **`10 mm/s`**, or will a higher-lead screw / high-speed motor be used?
+
+**Answer:** max 10 mm/s or limit on motor
+
+### Q-24 — 12V Power Connector Sizing (30W Heater + 3 Actuators)
+*Unlocks: 6.4.3 a.1, `DES-ELM-01`, `DES-ICD-06`*
+- Pizza's `30 W` PCB heater draws **`2.5 A` at `12 V`**, plus 3× `12 V` motors under load (`~3–6 A` peak) = **`~6–9 A` total (`75–110 W`)**.
+- Standard `5.5 × 2.1 mm` DC barrel jacks are rated for **`≤ 5 A`**. Should we place **both a DC barrel jack (for light/non-thermal use) AND a high-current inlet (`XT30` / screw terminal / `JST-VH`)** for an external `12 V 10 A` SMPSU?
+
+**Answer:** normally 12V 5A is enough, since the gear ratio is very high, however, use XT-30 is generally better, we could use adaptor if needed.
+
+### Q-25 — 24-Bit Load-Cell ADC Part Selection (≥ 100 Hz)
+*Unlocks: 6.4.5 a.2, `DES-ELM-02`, `DES-DEC-02`*
+- You requested **`> 10 Hz, 100 Hz preferable`** load-cell sampling (`Q-10`), while Load-Cell ADC was left `NA` (`Q-18`). Standard `HX711` maxes out at `80 Hz`.
+- Which `JLCPCB`-stocked 24-bit PGA ADC do you prefer: **`CS1237`** (~$0.30, 10/40/640/1280 Hz, 2-wire), **`ADS1220`** (~$3.50, 20–2000 SPS, precision SPI), or **`ADS1256`** (up to 30 kSPS, 8-ch mux)?
+
+**Answer:** HX711 10 Hz basedline is good and acceptable, but we could aim for 100 Hz
+
+### Q-26 — Zero-Install Web UI Connection Mode for Pizza
+*Unlocks: 6.4.4 b.7, `DES-ELM-06`, `DES-ICD-01`*
+- Since the controller uses **`ESP32-S3`** (`Q-18`) and Pizza prefers a **no-install web-based UI** (`Q-15`), which connection mode should we build?
+  - **Option A — Browser WebSerial over USB-C:** Static web page (works offline / from GitHub Pages in Chrome/Edge) talking over the single USB-C cable, zero Wi-Fi setup.
+  - **Option B — `ESP32-S3` Wi-Fi Local Web Server:** Hosted directly by `ESP32-S3` (`http://cfb.local`), works from any browser/tablet wirelessly.
+  - **Option C — Support Both** (shared frontend UI over WebSerial USB-C + Wi-Fi WebSocket).
+
+**Answer:**
+For web WebSerial (USB) or web BLE.
+Also some mode called repetitive test, required long long, maybe upto 24 Hrs per sample. due to it need to heat up and cool down untill the adhesive fail. so we need the reliable way to operate and store data.
+
+### Q-27 — Budget Currency & Solution Trade-Off Weights
+*Unlocks: 6.4.1 b.1, 6.4.1 d.1, `CON-05`, `STR-10`*
+- Please confirm `10,000 per set` (`Q-03`) is **`10,000 THB`** (~$290 USD), and when ready for PDR (`Q-21`), confirm or adjust the solution-class trade-off weights (`Affordability 30%`, `Reliability 25%`, `Modularity 20%`, `Lead Time 15%`, `Feasibility 10%`).
+
+**Answer:**
+- Confirm budget currency (THB vs. USD): 10,000 THB
+- Trade-off weights (Approve 30/25/20/15/10% or adjust): TBD
 
 ---
 
 ## Open Problems & To-Do List
-*Last updated via Local Web Interface: 2026-12-04 00:45:00*
+*Last updated via Rev 0.3 Integration: 2026-12-06 00:10:00*
 
 | Status | ID | Priority | Category | Item | Notes |
 | :---: | :--- | :---: | :--- | :--- | :--- |
-| ⬜ Open | `TODO-01` | High | Hardware | Confirm Dynamixel motor model, voltage (12V/24V), and TTL/RS-485 bus type | Needed before schematic capture (Q-06) |
-| ⬜ Open | `TODO-02` | High | Stakeholder | Collect Pizza's thermal range, heater wattage, and test duration requirements | Blocks thermal module power/safety design (Q-12, Q-13) |
-| ⬜ Open | `TODO-03` | Medium | Architecture | Decide between Single All-in-One PCB (ARCH-CAND-01) vs. Mainboard + Remote AFE (ARCH-CAND-02) | Key PDR decision (Q-17) |
+| ⬜ Open | `TODO-08` | High | Hardware | Draft `CFB-MAIN-v1` schematic in EasyEDA (`ESP32-S3`, `XT30` 12V, dual `TTL`/`RS-485`, `3× A4988` sockets, `3×` NC limits, `2× HX711` + `2×` Ext, `30W` heater MOSFET, `microSD`, E-Stop) | Target CDR in Week 2 (`DES-ELM-01`) |
+| ⬜ Open | `TODO-09` | High | Mechanical | Finalize Onshape `2060` portable cube (`≤ 400×400×400 mm`), `150 mm` (`≤ 10 mm/s`) stages, 3-axis limit mounts, `M3`/`M5` fixture template, and `PEEK`/`PTFE`/`FR-4` thermal standoffs for `120 °C` heater | Target CDR in Week 2 (`DES-ELM-03`, `DES-ELM-04`) |
+| ⬜ Open | `TODO-10` | Medium | Firmware | Implement `ESP32-S3` firmware with `≤ 24h` autonomous repetitive fatigue engine (`Amb–120 °C`), `microSD` CSV logging, `Dynamixel 2.0` (`TLV` + servo) + stepper control, and `WebSerial`/`WebBLE` | Supports Pizza's 24h adhesive fatigue mode (`DES-ELM-05`, `DES-ELM-06`) |
+| ⬜ Open | `TODO-11` | Low | Stakeholder | Finalize provisional solution trade-off weights (`Q-21`/`Q-27`) and complete Week-1 PDR sign-off with Prof. Poramate Manoonpong | Formal PDR gate (`CFB-BRS-001`, `CFB-StRS-001`, `CFB-SyRS-001`) |
+| ✅ Done | `TODO-04` | High | Architecture | Clarify "2 internal, 2 external" channel scope & stepper driver need | Resolved in Rev 0.3: 2 onboard HX711 + 2 ext modules; 3× A4988 sockets + 3× axis limits (Q-22) |
+| ✅ Done | `TODO-05` | High | Mechanical | Reconcile 100/sec linear speed target with 1 mm/rev leadscrew RPM limit | Resolved in Rev 0.3: max 10 mm/s or motor limit (Q-23) |
+| ✅ Done | `TODO-06` | High | Hardware | Size 12V power inlet for 30W heater + 3 motors & select ≥100 Hz 24-bit ADC IC | Resolved in Rev 0.3: XT30 12V 5A inlet (+ barrel adapter); HX711 10/80Hz baseline + ≥100Hz ext (Q-24, Q-25) |
+| ✅ Done | `TODO-07` | Medium | Software | Choose ESP32-S3 Zero-Install Web UI mode (WebSerial USB-C vs. Wi-Fi) for Pizza | Resolved in Rev 0.3: WebSerial (USB) + WebBLE + ≤24h autonomous microSD logging (Q-26) |
+| ✅ Done | `TODO-01` | High | Hardware | Confirm Dynamixel motor model, voltage (12V/24V), and TTL/RS-485 bus type | Resolved in Rev 0.2: 12V rail, any 12V Dynamixel, dual TTL + RS-485 (Q-06) |
+| ✅ Done | `TODO-02` | High | Stakeholder | Collect Pizza's thermal range, heater wattage, and test duration requirements | Resolved in Rev 0.3: Ambient 20–40 °C; Pizza's PCB heater up to 120 °C (≤30W), ≤24h cycles (Q-12, Q-13, Q-26) |
+| ✅ Done | `TODO-03` | Medium | Architecture | Decide between Single All-in-One PCB (ARCH-CAND-01) vs. Mainboard + Remote AFE (ARCH-CAND-02) | Resolved in Rev 0.2: Hybrid ARCH-HYB-01 supporting 2 internal + 2 external (Q-17) |

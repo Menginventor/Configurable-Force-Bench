@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04 00:45:00",
+  "updated_at": "2026-12-06 00:10:00",
   "worksheet": "System_Process_Design_Worksheet.md",
   "answers": {
     "Q-01": {
@@ -22,84 +22,160 @@
       "Bus type, Protocol & baud rate": "both RS-485, TTL "
     },
     "Q-07": {
-      "Travel range (Axis 1 / Axis 2)": "",
-      "Drive mechanism & repeatability": "",
-      "Speed range": ""
+      "Travel range (Axis 1 / Axis 2)": "150 mm`",
+      "Drive mechanism & repeatability": "leadscrew 1mm/rev",
+      "Speed range": "100/sec max"
     },
-    "Q-08": "",
+    "Q-08": "±180°, repeatabillity and resolution depend on actuator i.e. dynamixel or stepper motor",
     "Q-09": {
-      "Profile size": "",
-      "Max dimensions & weight": "",
-      "Max deflection / stiffness": "",
-      "Fixture bolt pattern": ""
+      "Profile size": "2060",
+      "Max dimensions & weight": "40 by 40 by 40 cube, fucusing on portabillity",
+      "Max deflection / stiffness": "NA",
+      "Fixture bolt pattern": "M3 M5 based"
     },
     "Q-10": {
-      "Load cell model(s) & capacity": "",
-      "Accuracy, resolution & noise floor": "",
-      "Sampling rate": "",
-      "Overload halt threshold": ""
+      "Load cell model(s) & capacity": "flexible, changible",
+      "Accuracy, resolution & noise floor": "not specify, user can change",
+      "Sampling rate": "> 10 Hz, 100 Hz is preferable",
+      "Overload halt threshold": "100%"
     },
-    "Q-11": "",
+    "Q-11": "NA depend on sensor itself",
     "Q-12": {
-      "Temperature range": "",
-      "Steady-state accuracy": "",
-      "Ramp rate & cooling preference": ""
+      "Temperature range": "Ambient operating temp 20 to 40 °C; Pizza's PCB heater goes up to 120 °C",
+      "Steady-state accuracy": "NA",
+      "Ramp rate & cooling preference": "NA"
     },
     "Q-13": {
-      "Heater type, voltage & power (W)": "",
-      "Temperature sensor type": "",
-      "Typical run duration & reliability target": ""
+      "Heater type, voltage & power (W)": "PCB heater 30W max (specific to Pizza's project)",
+      "Temperature sensor type": "thermistor or active thermistor",
+      "Typical run duration & reliability target": "NA"
     },
     "Q-14": {
-      "Connection method (Direct PCB I2C/SPI vs. Separate PC + Sync Trigger)": "",
-      "Magnetic/EMI clearance needs": "",
-      "Max timestamp skew": ""
+      "Connection method (Direct PCB I2C/SPI vs. Separate PC + Sync Trigger)": "For now, tlv sensor got it own microcontroller based on stm32 and interface using dynamixel2,0 protocol for both ttl and rs485",
+      "Magnetic/EMI clearance needs": "NA",
+      "Max timestamp skew": "NA"
     },
-    "Q-15": "",
-    "Q-16": "",
-    "Q-17": "",
+    "Q-15": "Aon: Python API, Lian: Python GUI, Pizza: No install web based",
+    "Q-16": "DC barrel jack inlet or SMPSU ",
+    "Q-17": "support both, 2 internal, 2 external",
     "Q-18": {
-      "MCU": "",
-      "Load Cell ADC": "",
-      "Connectors": "",
-      "Watchdog timeout": ""
+      "MCU": "ESP32-S3",
+      "Load Cell ADC": "NA",
+      "Connectors": "JST for easy hand crimp",
+      "Watchdog timeout": "NA"
     },
     "Q-19": {
-      "ECAD": "",
-      "MCAD": "",
-      "PCB Fab": "",
-      "Test Equipment": ""
+      "ECAD": "EasyEDA",
+      "MCAD": "Onshape",
+      "PCB Fab": "JLCPCB",
+      "Test Equipment": "we have all: oscilloscope, multimeter, calibration weights"
     },
     "Q-20": {
-      "Fixture swap time": "",
-      "Fault recovery time": ""
+      "Fixture swap time": "≤ 15 min",
+      "Fault recovery time": "≤ 30 min"
     },
-    "Q-21": ""
+    "Q-21": "TBD",
+    "Q-22": {
+      "2 internal / 2 external channel meaning": "2 onboard loadcell amplifier, 2-external module",
+      "Onboard stepper driver support needed?": "3-ch stepper driver sockets like A4988, also we should have chanell for limit switch one for each axis (3 in total)"
+    },
+    "Q-23": "max 10 mm/s or limit on motor",
+    "Q-24": "normally 12V 5A is enough, since the gear ratio is very high, however, use XT-30 is generally better, we could use adaptor if needed.",
+    "Q-25": "HX711 10 Hz basedline is good and acceptable, but we could aim for 100 Hz",
+    "Q-26": "For web WebSerial (USB) or web BLE.\nAlso some mode called repetitive test, required long long, maybe upto 24 Hrs per sample. due to it need to heat up and cool down untill the adhesive fail. so we need the reliable way to operate and store data.",
+    "Q-27": {
+      "Confirm budget currency (THB vs. USD)": "10,000 THB",
+      "Trade-off weights (Approve 30/25/20/15/10% or adjust)": "TBD"
+    }
   },
   "todos": [
+    {
+      "id": "TODO-08",
+      "title": "Draft CFB-MAIN-v1 schematic in EasyEDA (ESP32-S3, XT30 12V, dual TTL/RS-485, 3x A4988 sockets, 3x NC limits, 2x HX711 + 2x Ext, 30W heater MOSFET, microSD, E-Stop)",
+      "category": "Hardware",
+      "priority": "High",
+      "done": false,
+      "notes": "Target CDR in Week 2 (DES-ELM-01)"
+    },
+    {
+      "id": "TODO-09",
+      "title": "Finalize Onshape 2060 portable cube (≤ 400×400×400 mm), 150 mm (≤ 10 mm/s) stages, 3-axis limit mounts, M3/M5 fixture template, and PEEK/PTFE/FR-4 thermal standoffs for 120 °C heater",
+      "category": "Mechanical",
+      "priority": "High",
+      "done": false,
+      "notes": "Target CDR in Week 2 (DES-ELM-03, DES-ELM-04)"
+    },
+    {
+      "id": "TODO-10",
+      "title": "Implement ESP32-S3 firmware with ≤ 24h autonomous repetitive fatigue engine (Amb–120 °C), microSD CSV logging, Dynamixel 2.0 (TLV + servo) + stepper control, and WebSerial/WebBLE",
+      "category": "Firmware",
+      "priority": "Medium",
+      "done": false,
+      "notes": "Supports Pizza's 24h adhesive fatigue mode (DES-ELM-05, DES-ELM-06)"
+    },
+    {
+      "id": "TODO-11",
+      "title": "Finalize provisional solution trade-off weights (Q-21/Q-27) and complete Week-1 PDR sign-off with Prof. Poramate Manoonpong",
+      "category": "Stakeholder",
+      "priority": "Low",
+      "done": false,
+      "notes": "Formal PDR gate (CFB-BRS-001, CFB-StRS-001, CFB-SyRS-001)"
+    },
+    {
+      "id": "TODO-04",
+      "title": "Clarify \"2 internal, 2 external\" channel scope & stepper driver need",
+      "category": "Architecture",
+      "priority": "High",
+      "done": true,
+      "notes": "Resolved in Rev 0.3: 2 onboard HX711 + 2 ext modules; 3× A4988 sockets + 3× axis limits (Q-22)"
+    },
+    {
+      "id": "TODO-05",
+      "title": "Reconcile 100/sec linear speed target with 1 mm/rev leadscrew RPM limit",
+      "category": "Mechanical",
+      "priority": "High",
+      "done": true,
+      "notes": "Resolved in Rev 0.3: max 10 mm/s or motor limit (Q-23)"
+    },
+    {
+      "id": "TODO-06",
+      "title": "Size 12V power inlet for 30W heater + 3 motors & select ≥100 Hz 24-bit ADC IC",
+      "category": "Hardware",
+      "priority": "High",
+      "done": true,
+      "notes": "Resolved in Rev 0.3: XT30 12V 5A inlet (+ barrel adapter); HX711 10/80Hz baseline + ≥100Hz ext (Q-24, Q-25)"
+    },
+    {
+      "id": "TODO-07",
+      "title": "Choose ESP32-S3 Zero-Install Web UI mode (WebSerial USB-C vs. Wi-Fi) for Pizza",
+      "category": "Software",
+      "priority": "Medium",
+      "done": true,
+      "notes": "Resolved in Rev 0.3: WebSerial (USB) + WebBLE + ≤24h autonomous microSD logging (Q-26)"
+    },
     {
       "id": "TODO-01",
       "title": "Confirm Dynamixel motor model, voltage (12V/24V), and TTL/RS-485 bus type",
       "category": "Hardware",
       "priority": "High",
-      "done": false,
-      "notes": "Needed before schematic capture (Q-06)"
+      "done": true,
+      "notes": "Resolved in Rev 0.2: 12V rail, any 12V Dynamixel, dual TTL + RS-485 (Q-06)"
     },
     {
       "id": "TODO-02",
       "title": "Collect Pizza's thermal range, heater wattage, and test duration requirements",
       "category": "Stakeholder",
       "priority": "High",
-      "done": false,
-      "notes": "Blocks thermal module power/safety design (Q-12, Q-13)"
+      "done": true,
+      "notes": "Resolved in Rev 0.3: Ambient 20–40 °C; Pizza's PCB heater up to 120 °C (≤30W), ≤24h cycles (Q-12, Q-13, Q-26)"
     },
     {
       "id": "TODO-03",
       "title": "Decide between Single All-in-One PCB (ARCH-CAND-01) vs. Mainboard + Remote AFE (ARCH-CAND-02)",
       "category": "Architecture",
       "priority": "Medium",
-      "done": false,
-      "notes": "Key PDR decision (Q-17)"
+      "done": true,
+      "notes": "Resolved in Rev 0.2: Hybrid ARCH-HYB-01 supporting 2 internal + 2 external (Q-17)"
     }
   ]
 }

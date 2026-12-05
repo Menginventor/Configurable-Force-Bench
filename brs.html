@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Business Requirements Specification (BRS) — Rev 0.1 | Configurable Force Bench</title>
+  <title>Business Requirements Specification (BRS) — Rev 0.3 | Configurable Force Bench</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/style.css?v=0.1.0" />
+  <link rel="stylesheet" href="assets/style.css?v=0.3.0" />
   <style>
     @page {
       size: A4 portrait;
@@ -24,7 +24,7 @@
         vertical-align: bottom;
       }
       @top-right {
-        content: "Rev 0.1 · Configurable Force Bench";
+        content: "Rev 0.3 · Configurable Force Bench";
         font-family: "Inter", "Segoe UI", Arial, sans-serif;
         font-size: 7.5pt;
         color: #64748b;
@@ -89,7 +89,7 @@
       <a class="btn" href="docs/BRS.md" target="_blank" rel="noopener" title="View source Markdown">.md</a>
       <button id="theme-toggle" class="btn" type="button">☾ Dark</button>
       <button id="print-pdf-btn" class="btn" type="button" title="Print directly from browser">🖨 Print</button>
-      <a class="btn btn-primary" href="pdf/01-brs-rev0.1.pdf" target="_blank" rel="noopener" title="Open/Download verified A4 PDF">⬇ Download PDF</a>
+      <a class="btn btn-primary" href="pdf/01-brs-rev0.3.pdf" target="_blank" rel="noopener" title="Open/Download verified A4 PDF">⬇ Download PDF</a>
     </div>
   </header>
 
@@ -120,7 +120,7 @@
         <header class="doc-cover">
           <div class="doc-cover-eyebrow">
             <span class="doc-code">DOC-01 / BRS</span>
-            <span class="rev-pill">Revision 0.1 · Working Draft (Pre-Baseline)</span>
+            <span class="rev-pill">Revision 0.3 · PDR Baseline Candidate (All 27 Q&amp;A Inputs Integrated)</span>
           </div>
           <h1>Business Requirements Specification (BRS)</h1>
           <p class="doc-cover-subtitle">Configurable Force Bench (CFB)</p>
@@ -131,11 +131,11 @@
             </div>
             <div class="meta-item">
               <span class="meta-label">Document Revision</span>
-              <span class="meta-value">Revision 0.1 (Working Draft (Pre-Baseline))</span>
+              <span class="meta-value">Revision 0.3 (PDR Baseline Candidate (All 27 Q&amp;A Inputs Integrated))</span>
             </div>
             <div class="meta-item">
               <span class="meta-label">Updated</span>
-              <span class="meta-value">2026-12-03</span>
+              <span class="meta-value">2026-12-06</span>
             </div>
             <div class="meta-item">
               <span class="meta-label">Source File</span>
@@ -172,7 +172,7 @@
 <p>Our laboratory frequently conducts force and displacement measurements across various research initiatives, including the characterization of compliant mechanisms. The platform supports several current users and scheduled applications:</p>
 <ul>
 <li><strong>Sensor Calibration:</strong> P'Harn (Postdoc), Meng (Master's student), and Gem (Intern) employ the bench to calibrate non-linear compliant force sensors using a 3-axis magnetic sensor.</li>
-<li><strong>Adhesive Evaluation:</strong> Pizza, a researcher at VISTEC's School of Materials Science and Engineering, uses the apparatus to test heat-activated adhesives.</li>
+<li><strong>Adhesive Evaluation:</strong> Pizza (PhD student at VISTEC's School of Materials Science and Engineering — MSE) uses the apparatus to test heat-activated adhesives up to <code>120 °C</code>.</li>
 <li><strong>Upcoming Projects:</strong> The system is planned for Aon’s 3-axis magnetic force sensor characterization and offers strong potential for soft robotics testing.</li>
 </ul>
 <p>The demonstrated reusability of this apparatus across various projects underscores its broad utility. While specific applications demand base-module modifications—such as P’Harn’s custom fixture for evaluating the 3-axis rotational stiffness of a double spiral mechanism—the core functional requirements remain consistent:</p>
@@ -186,7 +186,7 @@
 <h2 id="2-organizational-context-trade-space-analysis">2. Organizational Context &amp; Trade-Space Analysis</h2>
 <h3 id="21-organizational-strategy-capability-gaps">2.1 Organizational Strategy &amp; Capability Gaps</h3>
 <ul>
-<li><strong>Organizational Mission &amp; Vision:</strong> BRAIN Robotics Lab (IST, VISTEC) conducts experimental robotics research—including compliant mechanisms, soft robotics, and tactile/force sensing—and collaborates across VISTEC schools (e.g., School of Materials Science and Engineering). <span class="info-needed-badge">INFO NEEDED: Confirm official lab mission statement or grant/project strategic goals</span></li>
+<li><strong>Organizational Mission &amp; Vision:</strong> BRAIN Robotics Lab (IST, VISTEC), led by Prof. Poramate Manoonpong, conducts experimental robotics research—including compliant mechanisms, soft robotics, and tactile/force sensing—and collaborates across VISTEC schools (e.g., School of Materials Science and Engineering). While no formal standalone lab mission statement is defined specifically for support instrumentation, the Configurable Force Bench serves as shared, cross-project research infrastructure.</li>
 <li><strong>Identified Capability Gaps:</strong>
   1. Current force-displacement characterization relies on an ad-hoc prototype using loose jumper wires, breakout boards, and an external Dynamixel U2D2 (UTD2) adapter, causing intermittent failures, setup friction, and low repeatability across users.
   2. Multiple concurrent and upcoming research projects (sensor calibration, heat-activated adhesive testing, 3-axis magnetic sensor characterization, soft robotics) need reliable, shared, reconfigurable mechanical testing without buying separate single-purpose commercial machines.</li>
@@ -194,47 +194,46 @@
 <h3 id="22-business-analysis-strategy-enabling-systems">2.2 Business Analysis Strategy &amp; Enabling Systems</h3>
 <ul>
 <li><strong>Approach:</strong> Conduct an internal capability-gap review and SWOT/trade-space analysis based on active and planned VISTEC research use cases. Characterize life cycle concepts (acquisition, deployment, operation, support, retirement), enumerate candidate solution classes (commercial purchase, prototype hardening/redesign, external testing service, etc.), and evaluate them using a weighted multi-criteria decision matrix (cost, modularity, reliability, lead time, multi-user usability).</li>
-<li><strong>Governance / Approval:</strong> <span class="info-needed-badge">INFO NEEDED: Who approves the business analysis and budget? e.g., Lab PI / Advisor</span></li>
+<li><strong>Governance / Approval:</strong> Project owned and led by <strong>Dhamdhawach Horsuwan</strong> (PhD Student); business analysis, budget target, and milestone baselines reviewed and approved by BRAIN Robotics Lab PI <strong>Prof. Poramate Manoonpong</strong>.</li>
 </ul>
 <p><strong>Enabling Systems &amp; Access:</strong>
-* GitHub repository (<code>Configurable Force Bench</code>) for version-controlled engineering documents and decision records.
-* Lab project tracking / budget records (<span class="info-needed-badge">INFO NEEDED: e.g., VISTEC procurement portal, lab Notion/Google Drive, vendor catalogs</span>).
-* Stakeholder interview/meeting channels (lab meetings, direct consultations with P'Harn, Meng, Gem, Pizza, Aon).</p>
+* GitHub repository (<code>Configurable-Force-Bench</code>) for version-controlled engineering documents, generated HTML/PDF specifications, and decision records.
+* Local interactive Question Sheet &amp; To-Do web tool (<code>scripts/question_server.py</code>) and direct stakeholder feedback consultations (P'Harn, Meng, Gem, Pizza, Aon, Lian) — no separate external project-management portal required.</p>
 <h3 id="23-swot-trade-space-factors">2.3 SWOT &amp; Trade-Space Factors</h3>
 <ul>
-<li><strong>Strengths:</strong> Existing working prototype validates the 2D linear + 1D rotational kinematic concept and single-axis load cell cost-saving strategy; aluminum extrusion frame and 3D-printed fixtures already prove mechanical modularity; strong in-house robotics/electronics expertise.</li>
+<li><strong>Strengths:</strong> Existing working prototype validates the 2D linear + 1D rotational kinematic concept and single-axis load cell cost-saving strategy; <code>2060</code> aluminum extrusion frame and 3D-printed fixtures already prove mechanical modularity; strong in-house robotics/electronics expertise.</li>
 <li><strong>Weaknesses:</strong> Fragile wiring (loose jumpers and breakout boards), external UTD2/U2D2 dependency, lack of standardized documentation/UI for cross-disciplinary users, unverified thermal/electrical safety during unattended automated temperature cycling.</li>
-<li><strong>Opportunities:</strong> Serve as a shared multi-school VISTEC characterization asset (IST + MSE); accelerate publications for 4+ ongoing/planned projects; potential open-source hardware publication or replication for other labs.</li>
-<li><strong>Threats:</strong> Downtime delaying thesis/paper deadlines; component obsolescence or long procurement lead times; safety hazards (pinch points, thermal burns/fire from heated adhesive stage) if not engineered properly.</li>
-<li><strong>Trade-Space Drivers (Cost, Effectiveness, Safety, Usability):</strong> <span class="info-needed-badge">INFO NEEDED: Target budget cap in THB/USD and target completion date/semester</span></li>
+<li><strong>Opportunities:</strong> Serve as a compact, portable (<code>≤ 400 × 400 × 400 mm</code>), replicable multi-school VISTEC characterization asset (IST + MSE); accelerate publications for 4+ ongoing/planned projects at low unit cost (<code>~10,000 THB/set</code>).</li>
+<li><strong>Threats:</strong> Downtime delaying thesis/paper deadlines; component lead times; mechanical/electrical overload hazards if limit interlocks and power connectors are not engineered properly.</li>
+<li><strong>Trade-Space Drivers (Cost, Effectiveness, Safety, Usability):</strong> Confirmed incremental hardware/PCB/enclosure budget target of <strong><code>10,000 THB</code> per bench set</strong>; rapid delivery milestones (<strong>PDR: 1 week</strong>, <strong>CDR: +1 week</strong>, <strong>Working Bench: 1 month</strong>, <strong>4+ Project Adoption: within 6 months</strong>).</li>
 </ul>
 <hr>
 <h2 id="3-business-problem-opportunity-success-measures">3. Business Problem, Opportunity &amp; Success Measures</h2>
 <ul>
-<li><strong><a id="bma-prob-01"></a><code>BMA-PROB-01</code> (Operational Problem):</strong> Researchers across BRAIN Robotics Lab and collaborating VISTEC groups lack a reliable, safe, and easily reconfigurable benchtop capability for automated multi-axis (2D/3D) force-displacement and temperature-cycled characterization. Existing prototype hardware suffers from electrical unreliability, complex setup, and maintenance overhead that impede repeatable experimental data collection.</li>
-<li><strong><a id="bma-opp-01"></a><code>BMA-OPP-01</code> (Strategic Opportunity):</strong> Establish a cost-effective, modular, multi-user characterization capability that accommodates diverse specimen geometries and environmental conditions (including automated thermal cycling), reducing per-project test-rig engineering time and enabling higher-throughput experimental research.</li>
+<li><strong><a id="bma-prob-01"></a><code>BMA-PROB-01</code> (Operational Problem):</strong> Researchers across BRAIN Robotics Lab and collaborating VISTEC groups lack a reliable, safe, portable, and easily reconfigurable benchtop capability for automated multi-axis (2D/3D) force-displacement and long-duration (up to <code>24-hour</code>) temperature-cycled characterization. Existing prototype hardware suffers from electrical unreliability, complex setup, and maintenance overhead that impede repeatable experimental data collection.</li>
+<li><strong><a id="bma-opp-01"></a><code>BMA-OPP-01</code> (Strategic Opportunity):</strong> Establish a cost-effective, modular, multi-user characterization capability that accommodates diverse specimen geometries and environmental conditions (including <code>20–40 °C</code> ambient operation and autonomous <code>Ambient–120 °C</code> repetitive heat/cool-to-failure cycling), reducing per-project test-rig engineering time and enabling higher-throughput experimental research.</li>
 <li><strong>Critical Business Success Measures:</strong>
-  1. Reduction in experiment setup/troubleshooting time per user (<span class="info-needed-badge">INFO NEEDED: target metric, e.g., &lt; 15 min fixture swap</span>).
-  2. Hardware/electrical uptime during automated test runs (<span class="info-needed-badge">INFO NEEDED: e.g., &gt; 99% run completion without connection drop</span>).
-  3. Total acquisition/development cost significantly lower than commercial 3-axis testing systems (<span class="info-needed-badge">INFO NEEDED: budget target</span>).
-  4. Adoption by at least 4 distinct research projects within <span class="info-needed-badge">INFO NEEDED: timeframe, e.g., 6 months</span>.</li>
+  1. Reduction in experiment setup and custom fixture swap time per user to <strong><code>≤ 15 min</code></strong>.
+  2. Continuous standalone reliability and non-volatile data retention across <strong>up to <code>24-hour</code></strong> repetitive automated test runs (fault diagnosis/recovery <strong><code>≤ 30 min</code></strong>).
+  3. Total acquisition/development cost targeting <strong><code>≤ 10,000 THB per bench set</code></strong>—orders of magnitude below commercial multi-axis testing machines.
+  4. Adoption by <strong>at least 4 distinct research projects within 6 months</strong>.</li>
 </ul>
 <h3 id="31-prioritization-against-competing-needs">3.1 Prioritization Against Competing Needs</h3>
 <ul>
-<li><strong>Priority Level:</strong> High (foundational lab infrastructure supporting 4 active/upcoming researchers: P'Harn, Meng, Gem, Pizza, and Aon).</li>
-<li><strong>Comparison Against Competing Lab Needs:</strong> <span class="info-needed-badge">INFO NEEDED: How does this rank against other lab equipment/research priorities in terms of funding and engineering hours?</span></li>
+<li><strong>Priority Level:</strong> <strong>Medium (Shared Research Support Tool)</strong> — supports 5+ active/upcoming researchers (P'Harn, Meng, Gem, Pizza, Aon, Lian) across IST and MSE.</li>
+<li><strong>Comparison Against Competing Lab Needs:</strong> Positioned as an enabling laboratory support tool rather than a primary core-research grant deliverable; therefore, engineering scope prioritizes lean cost (<code>~10,000 THB/set</code>), fast turnaround (<code>1 month</code> to working bench), and COTS/JLCPCB manufacturability without diverting excessive resources from primary robotics research.</li>
 </ul>
 <hr>
 <h2 id="4-preliminary-life-cycle-operational-concepts">4. Preliminary Life Cycle &amp; Operational Concepts</h2>
 <ul>
-<li><strong>Major Stakeholder Groups (Preliminary):</strong> Lab PI / System Owner, Internal Researchers (P'Harn, Meng, Gem, Aon), External VISTEC Collaborators (Pizza / MSE), Developers/Maintainers, Lab Safety Officer.</li>
+<li><strong>Major Stakeholder Groups (Preliminary):</strong> Lab PI / System Owner (Prof. Poramate Manoonpong), Internal Researchers (P'Harn, Meng, Gem, Aon, Lian), External VISTEC Collaborators (Pizza — PhD Student, MSE), Project Owner / Developer / Maintainer (Dhamdhawach Horsuwan), Lab Safety Officer.</li>
 <li><strong>Preliminary Life Cycle Concepts:</strong></li>
-<li><em>Acquisition Concept:</em> In-house engineering and assembly using COTS mechanical/actuator/sensor parts combined with outsourced PCB fabrication/assembly (<span class="info-needed-badge">INFO NEEDED: e.g., JLCPCB/PCBWay</span>) and in-house 3D printing.</li>
-<li><em>Deployment Concept:</em> Benchtop installation in BRAIN Robotics Lab; shared workstation PC or user-laptop USB connection; standard lab AC power.</li>
-<li><em>Operational Concept (High-Level Modes):</em> Idle/Standby, Homing/Calibration, Manual Jog/Setup, Automated 2D/3D Force-Displacement Sweep, Automated Thermal-Cycled Adhesive Test, Fault/E-Stop.</li>
-<li><em>Support Concept:</em> Maintained by designated lab engineer/student; spare fuses, load cells, and modular 3D-printed fixtures kept on hand; versioned CAD/ECAD/software in GitHub.</li>
-<li><em>Retirement Concept:</em> Disassembly into reusable aluminum profiles, motors, and sensors; e-waste disposal of PCBs per VISTEC environmental/safety guidelines.</li>
-<li><strong>Preliminary Hazards &amp; Vulnerabilities:</strong> Mechanical pinch/crush hazards from motorized stages; thermal burn/fire hazard from heated adhesive stage; electrical short/overcurrent; data loss or corrupted calibration files during long runs.</li>
+<li><em>Acquisition Concept:</em> In-house ECAD (<code>EasyEDA</code>) and MCAD (<code>Onshape</code>) design combined with outsourced PCB fabrication/assembly via <strong><code>JLCPCB</code></strong>, COTS mechanical/actuator/sensor parts, and in-house 3D printing.</li>
+<li><em>Deployment Concept:</em> Portable <strong><code>≤ 400 × 400 × 400 mm</code></strong> benchtop unit operating in <code>20–40 °C</code> lab ambient conditions; powered via <strong><code>XT30</code> <code>12 V DC</code> (<code>5 A</code> nom.)</strong> inlet; single USB-C / BLE browser connection to user laptop or lab PC.</li>
+<li><em>Operational Concept (High-Level Modes):</em> Idle/Standby, Homing/Calibration, Manual Jog/Setup, Automated 2D/3D Force-Displacement Sweep, Autonomous Thermal-Cycled Adhesive Fatigue Test (<code>Ambient–120 °C</code>, <code>≤ 24 h</code>), Fault/E-Stop.</li>
+<li><em>Support Concept:</em> Maintained by Dhamdhawach Horsuwan and lab contributors; hand-crimpable <strong><code>JST</code></strong> harnesses, socketed <code>A4988</code> stepper drivers, spare fuses, interchangeable load cells, and modular 3D-printed fixtures (<code>M3</code>/<code>M5</code>) kept on hand; versioned CAD/ECAD/software in GitHub.</li>
+<li><em>Retirement Concept:</em> Disassembly into reusable <code>2060</code> aluminum profiles, motors, and sensors; e-waste disposal of PCBs per VISTEC environmental/safety guidelines.</li>
+<li><strong>Preliminary Hazards &amp; Vulnerabilities:</strong> Mechanical pinch/crush or load-cell overload hazards from motorized stages; <strong><code>120 °C</code> hot-surface contact burn, thermal runaway, or adjacent 3D-printed fixture softening</strong> from the <code>30 W</code> PCB heater; electrical short/overcurrent; data loss during <code>24-hour</code> unattended runs.</li>
 </ul>
 <hr>
 <h2 id="5-solution-space-alternative-solution-class-evaluation">5. Solution Space &amp; Alternative Solution Class Evaluation</h2>
@@ -322,7 +321,7 @@
 <ul>
 <li><strong>Key Decision Record:</strong> * <a href="#bma-dec-01"><code>BMA-DEC-01</code></a>: Selected <a href="#bma-sol-03"><code>BMA-SOL-03</code></a> over <a href="#bma-sol-01"><code>BMA-SOL-01</code></a> (unacceptable reliability), <a href="#bma-sol-02"><code>BMA-SOL-02</code></a> (prohibitive cost and poor customizability), and <a href="#bma-sol-04"><code>BMA-SOL-04</code></a> (excessive lead time and cost). Recorded in this worksheet and GitHub repository.</li>
 <li><strong>Traceability:</strong> * <a href="#bma-prob-01"><code>BMA-PROB-01</code></a>, <a href="#bma-opp-01"><code>BMA-OPP-01</code></a> → <a href="#bma-sol-03"><code>BMA-SOL-03</code></a> (<a href="#bma-dec-01"><code>BMA-DEC-01</code></a>) → traced forward to Stakeholder Needs (<a href="strs.html#stn-01"><code>STN-01</code></a>..<a href="strs.html#stn-08"><code>STN-08</code></a>) in Clause 6.4.2.</li>
-<li><strong>Baseline Artefacts:</strong> * Baseline Candidate Artefacts: (1) Problem/Opportunity Statement, (2) Preliminary Life Cycle Concepts, (3) Solution Class Trade-Off Matrix &amp; Selection Record (<a href="#bma-dec-01"><code>BMA-DEC-01</code></a>), stored under Git version control (<span class="info-needed-badge">INFO NEEDED: Define Git tag/baseline naming convention, e.g., v0.1-BMA-Baseline</span>).</li>
+<li><strong>Baseline Artefacts:</strong> * Baseline Candidate Artefacts: (1) Problem/Opportunity Statement, (2) Preliminary Life Cycle Concepts, (3) Solution Class Trade-Off Matrix &amp; Selection Record (<a href="#bma-dec-01"><code>BMA-DEC-01</code></a>), stored under Git version control using semantic revision tags (<code>v0.2.0-draft</code>, <code>v0.3.0-pdr</code>, <code>v1.0.0-cdr</code>).</li>
 <li><strong>Next Downstream Document:</strong> <a href="strs.html">Stakeholder Requirements Specification (StRS)</a> · <a href="rtm.html">Traceability Matrix (RTM)</a></li>
 </ul>
         </div>
@@ -331,7 +330,7 @@
   </div>
 
   <button id="back-to-top" class="back-to-top no-print" type="button" aria-label="Back to top">↑</button>
-  <script src="assets/doc-viewer.js?v=0.1.0"></script>
+  <script src="assets/doc-viewer.js?v=0.3.0"></script>
 
 </body>
 </html>
