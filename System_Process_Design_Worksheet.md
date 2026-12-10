@@ -7,11 +7,11 @@
 | **Document ID** | `CFB-SE-WKS-001` |
 | **System of Interest (SoI)** | Configurable Force Bench (CFB) |
 | **Organization** | BRAIN Robotics Lab, School of Information Science and Technology (IST), VISTEC |
-| **Revision** | `Rev 0.3` (`v0.3.0-pdr-candidate`) |
-| **Baseline Status** | PDR Baseline Candidate (All 27 Q&A Inputs Integrated) |
+| **Revision** | `Rev 0.4` (`v0.4.0-sad-pdr`) |
+| **Baseline Status** | PDR Baseline Candidate (BRS, StRS, SyRS & ISO 42010 SAD Complete) |
 | **Author(s)** | Dhamdhawach Horsuwan (PhD Student, Project Owner) |
-| **Date** | 2026-12-06 |
-| **Applicable Standards** | ISO/IEC/IEEE 15288:2023 (Clauses 6.4.1–6.4.5); ISO/IEC/IEEE 29148:2018 |
+| **Date** | 2026-12-11 |
+| **Applicable Standards** | ISO/IEC/IEEE 15288:2023 (Clauses 6.4.1–6.4.5); ISO/IEC/IEEE 29148:2018; ISO/IEC/IEEE 42010:2022 |
 
 ### Revision History
 
@@ -20,6 +20,7 @@
 | `Rev 0.1` | 2026-12-03 | Dhamdhawach Horsuwan | Working Draft | Initial ISO/IEC/IEEE 15288:2023 worksheet draft from System Introduction; established traceability scheme and `[INFO NEEDED]` placeholders; enabled linked BRS/StRS/SyRS generation. |
 | `Rev 0.2` | 2026-12-05 | Dhamdhawach Horsuwan | Pre-PDR Draft | Integrated Round 1 stakeholder & engineering answers (`Q-01`–`Q-21`): governance (`Prof. Poramate Manoonpong`), `10,000 THB/set` budget target, 1-wk PDR / 1-mo build schedule, portable `2060` frame (`≤ 400×400×400 mm`, `M3`/`M5`), `150 mm` (`1 mm/rev`) linear & `±180°` rotary specs, `12 V` dual `TTL`/`RS-485` Dynamixel 2.0 bus (with `STM32` `TLV` magnetic SUT), `≥ 100 Hz` flexible load-cell architecture (`2` internal + `2` external channels), `30 W` PCB heater, `ESP32-S3` + `JST` + `EasyEDA`/`Onshape`/`JLCPCB` stack, and multi-persona host software (Python API, Python GUI, Zero-Install Web UI). |
 | `Rev 0.3` | 2026-12-06 | Dhamdhawach Horsuwan | PDR Baseline Candidate | Integrated Round 2 clarifications (`Q-22`–`Q-27`) & thermal/AFE updates: confirmed `10,000 THB/set` budget, `20–40 °C` ambient operating range, Pizza's (MSE PhD student) `Ambient–120 °C` (`≤ 30 W`, `12 V`) PCB heater stage, `XT30` `12 V` (`5 A` nom.) inlet, `≤ 10 mm/s` linear speed, `2` onboard + `2` external load-cell amplifier channels of identical capability (`≥ HX711`-equivalent `10 Hz` minimum baseline, `≥ 100 Hz` target), `3× A4988` StepStick sockets + `3×` axis limit channels, `WebSerial` + `WebBLE` UI, and `≤ 24-hour` autonomous repetitive fatigue mode with onboard `microSD` logging. |
+| `Rev 0.4` | 2026-12-11 | Dhamdhawach Horsuwan | PDR Baseline Candidate (SAD) | Integrated all 24 SAD & Design questionnaire inputs (`SAD-Q01`–`SAD-Q24`) per ISO/IEC/IEEE 42010:2022 & 15288:2023 (§6.4.4–6.4.5): formalized 6 stakeholder perspectives (`PERSP-01`–`06`), 6 concerns (`CONC-01`–`06`), 7 aspects (`ASP-01`–`07`), 6 viewpoints & views (`VP-01`–`06` / `VIEW-01`–`06`), 5 correspondence methods (`CM-01`–`05`), and 6 full Architecture Decision Records (`ADR-01`–`06`); generated `docs/SAD.md`, `sad.html`, and `pdf/04-sad-rev0.1.pdf`. |
 
 ### Linked Generated Specifications (Single Source of Truth)
 
@@ -30,6 +31,7 @@ This worksheet acts as the **master generator source** via [`scripts/generate_sp
 | `CFB-BRS-001` | Business Requirements Specification (BRS) | ISO 15288 §6.4.1 / ISO 29148 §9.2 | [docs/BRS.md](docs/BRS.md) |
 | `CFB-StRS-001` | Stakeholder Requirements Specification (StRS) | ISO 15288 §6.4.2 / ISO 29148 §9.3 | [docs/StRS.md](docs/StRS.md) |
 | `CFB-SyRS-001` | System Requirements Specification (SyRS / SYS) | ISO 15288 §6.4.3 / ISO 29148 §9.4 | [docs/SyRS.md](docs/SyRS.md) |
+| `CFB-SAD-001` | System Architecture Description (SAD) | ISO 15288 §6.4.4–6.4.5 / ISO 42010:2022 | [docs/SAD.md](docs/SAD.md) |
 | `CFB-RTM-001` | Requirements Traceability Matrix & Open Items | ISO 15288 §6.4.1–6.4.5 | [docs/RTM.md](docs/RTM.md) |
 
 ---
@@ -42,7 +44,7 @@ This worksheet acts as the **master generator source** via [`scripts/generate_sp
   * `BMA-PROB-xx` / `BMA-OPP-xx` / `BMA-SOL-xx` / `BMA-DEC-xx` — Business or Mission Analysis (6.4.1)
   * `STK-xx` / `STN-xx` / `STR-xx` / `MOE-xx` — Stakeholder Needs & Requirements (6.4.2)
   * `SYS-FUNC-xx` / `SYS-PERF-xx` / `SYS-INT-xx` / `SYS-QUAL-xx` / `SYS-CONST-xx` / `TPM-xx` — System Requirements (6.4.3)
-  * `ARCH-ENT-xx` / `ARCH-DEC-xx` — System Architecture Definition (6.4.4)
+  * `ARCH-ENT-xx` / `VP-xx` / `VIEW-xx` / `CM-xx` / `ADR-xx` — System Architecture Definition (6.4.4 & ISO 42010:2022)
   * `DES-ELM-xx` / `DES-ICD-xx` / `DES-DEC-xx` — Design Definition (6.4.5)
 
 ---
@@ -715,10 +717,15 @@ As an early-stage working prototype, the physical system currently relies on off
 ## d) Elaborate the system architecture. This activity consists of the following tasks.
 
 ### 1) Identify or develop architecture viewpoints and model kinds and legends that are governed by these architecture viewpoints.
-* **Draft Entry (ISO/IEC/IEEE 42010 Viewpoints):**
-  1. **Context & Boundary Viewpoint** — addresses `STK-04`, `STK-06` (`XT30` `12 V` `5 A` power, safety boundaries, `400³ mm` portable envelope).
-  2. **Logical / Physical Subsystem Viewpoint** — addresses `STK-05` (`ESP32-S3` PCB partitioning, `2` onboard + `2` external uniform load-cell AFEs, dual `TTL`/`RS-485` + `3× A4988` steppers + `3×` limits, `microSD` logger, `2060` frame).
-  3. **Operational / Human Interaction Viewpoint** — addresses `STK-01`–`STK-03` (`≤ 15 min` fixture swap, Python API / Python GUI / Zero-Install `WebSerial` & `WebBLE` UI, `≤ 24 h` autonomous fatigue runs, E-Stop).
+* **Draft Entry (ISO/IEC/IEEE 42010:2022 Viewpoints, ADLs & Correspondences — Elaborated in `CFB-SAD-001`):**
+  1. `VP-01` **Context & Boundary Viewpoint** (`VIEW-01`) — external entities, `XT30` `12 V` `5 A` power, safety boundaries, `400³ mm` portable envelope.
+  2. `VP-02` **Functional & Behavioural Viewpoint** (`VIEW-02`) — operational state machine, `≤ 24 h` autonomous repetitive fatigue cycle, ESP32-S3 vs. Host PC control-loop partitioning.
+  3. `VP-03` **Logical & Subsystem Decomposition Viewpoint** (`VIEW-03`) — `ARCH-ENT-01`–`07` decomposition and 100% `SyRS` requirement allocation.
+  4. `VP-04` **Electrical, Power & Safety Interlock Viewpoint** (`VIEW-04`) — `XT30` `12 V` `5 A` power tree, hardware E-Stop (`≤ 100 ms`), thermal cutoff (`~135–150 °C`), and analog/digital ground partitioning.
+  5. `VP-05` **Physical, Mechanical & Thermal Spatial Viewpoint** (`VIEW-05`) — `2060` `400 mm` cube, `M3`/`M5` fixture datum, and `120 °C` `PEEK`/`PTFE`/`FR-4` thermal isolation standoffs.
+  6. `VP-06` **Interface & Data Protocol Viewpoint** (`VIEW-06`) — `USB-C`/`WebSerial`, `WebBLE`, `Dynamixel 2.0` (`TTL`/`RS-485`), `3× A4988`, `JST` harnesses, `microSD` CSV schema, and 9 ICDs (`DES-ICD-01`–`09`).
+  * **ADLs & Model Kinds:** `Mermaid` (Flowchart/Block, State, Sequence) + structured Markdown tables + `EasyEDA` / `Onshape` reference views.
+  * **Correspondence Methods (`CM-01`–`CM-05`):** Enforces 100% concern-to-viewpoint framing, 100% `SYS-*`-to-`ARCH-ENT-*` allocation, boundary-to-ICD consistency, safety-to-hardware-barrier mapping, and architecture-to-design element mapping.
 
 ### 2) Develop models and views of the architecture(s).
 *NOTE 7–9: Models of elements, interfaces, allocations, harmonization.*
@@ -779,7 +786,7 @@ flowchart LR
 * **Draft Entry:** All 18 system requirements (`SYS-*`) are allocated to architectural entities (`ARCH-ENT-01`–`07`). Safety-critical functions (`SYS-QUAL-01`, `03`, `04`) are enforced in hardware (`ARCH-ENT-06`), and `24-hour` repetitive test endurance (`SYS-QUAL-05`) is backed by autonomous `ESP32-S3` execution + onboard `microSD`/flash storage (`ARCH-ENT-04`).
 
 ### 5) Coordinate use of elaborated architecture by intended users.
-* **Draft Entry:** Architecture views published via the automated CFB Documentation Portal (`syrs.html` and `pdf/03-syrs-rev0.3.pdf`) for stakeholder review.
+* **Draft Entry:** Architecture Description (`CFB-SAD-001`) published via the automated CFB Documentation Portal (`sad.html`, `pdf/04-sad-rev0.1.pdf`, and `docs/SAD.md`) for Week-1 PDR stakeholder review.
 
 ---
 
@@ -795,13 +802,19 @@ flowchart LR
 * **Draft Entry:** Publish architecture description in lab GitHub repository for reuse across future VISTEC test benches.
 
 ### 4) Record key system architecture decisions and the rationale.
-* **Draft Entry:** `ARCH-DEC-01` (Selected Hybrid `ARCH-HYB-01` with `ESP32-S3`, dual `TTL`/`RS-485` `12 V` Dynamixel 2.0 bus, and `2` internal + `2` external channels); `ARCH-DEC-02` (Hardware E-Stop relay interrupting `12 V` actuator/heater power while keeping `ESP32-S3` USB logic alive for fault telemetry).
+* **Draft Entry (Essential Architecture Decision Records — Full ISO 42010 §6.10 ADRs in `docs/SAD.md`):**
+  * `ADR-01`: Hybrid PCB Architecture `ARCH-HYB-01` (`2` onboard + `2` external identical-capability load-cell AFEs).
+  * `ADR-02`: Native Dual `TTL` + `RS-485` `Dynamixel 2.0` Bus on `ESP32-S3` PCB (eliminating UTD2 & unifying servos + `STM32` `TLV` SUT).
+  * `ADR-03`: Hardware-Enforced E-Stop (`≤ 100 ms`) & Thermal Cutoff (`~135–150 °C`) Independent of Firmware/Host PC.
+  * `ADR-04`: Dual-Mode Actuation (`12 V` Dynamixel + `3× A4988` StepStick Sockets + `3×` NC Limit Switches).
+  * `ADR-05`: Autonomous `≤ 24 h` `ESP32-S3` Repetitive Test Engine with Onboard `microSD` CSV + Multi-Persona Host Suite (`Python API`, `Python GUI`, `WebSerial`/`WebBLE`).
+  * `ADR-06`: Polarized `XT30` `12 V` (`5 A` nom.) Power Inlet & Hand-Crimpable `JST` Connector Standard.
 
 ### 5) Maintain traceability of the system architecture.
 * **Draft Entry:** Bi-directional traceability `SYS-*` ↔ `ARCH-ENT-*` maintained in Section 6.4.4(d.2) and mapped forward to `DES-ELM-*` in Clause 6.4.5.
 
 ### 6) Provide key artefacts that have been selected for baselines.
-* **Draft Entry:** Baseline Candidates: (1) Architecture Trade-Off Report, (2) Architecture Views & Block Diagrams, (3) Element Allocation Matrix.
+* **Draft Entry:** Baseline Candidates (PDR Architecture Baseline): (1) ISO/IEC/IEEE 42010:2022 System Architecture Description (`CFB-SAD-001` / `docs/SAD.md`), (2) 6 Architecture Views (`VIEW-01`–`06`) & Correspondence Matrix (`CM-01`–`05`), (3) Essential Architecture Decision Records (`ADR-01`–`06`), and (4) Element Allocation Matrix.
 
 ---
 

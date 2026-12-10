@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-Configurable Force Bench — Local Question Sheet & To-Do Web Interface
+Configurable Force Bench — Local Question Sheet, SAD/Design & To-Do Web Interface
 
-Zero-dependency Python HTTP server that:
-  1. Parses Question_Sheet_Missing_Info.md into an interactive local web form.
-  2. Persists answers and a live Project Problems / To-Do list to:
-       - question_answers.json (structured data for automated ingestion)
-       - Question_Sheet_Missing_Info.md (kept in sync in Markdown)
-  3. Lets you filter unanswered questions, track progress per part/owner,
-     and copy a ready-to-submit prompt for updating the ISO 15288 worksheet.
+Zero-dependency Python HTTP server that serves a unified local web workspace:
+  - Tab 1: Requirements Question Sheet (BRS / StRS / SyRS)
+      Question_Sheet_Missing_Info.md  <->  question_answers.json
+  - Tab 2: SAD & Design Definition Questionnaire (ISO 42010:2022 & ISO 15288 §6.4.4–6.4.5)
+      Question_Sheet_SAD_Design.md    <->  sad_design_answers.json
+  - Tab 3: Shared Open Problems & Project To-Do List
+      Persisted in question_answers.json and synced to both Markdown sheets.
 
 Usage:
     python scripts/question_server.py [--port 8080]
@@ -27,17 +27,18 @@ from typing import Any, Dict, List
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
-QUESTION_MD_PATH = ROOT / "Question_Sheet_Missing_Info.md"
-ANSWERS_JSON_PATH = ROOT / "question_answers.json"
+REQ_MD_PATH = ROOT / "Question_Sheet_Missing_Info.md"
+REQ_JSON_PATH = ROOT / "question_answers.json"
+SAD_MD_PATH = ROOT / "Question_Sheet_SAD_Design.md"
+SAD_JSON_PATH = ROOT / "sad_design_answers.json"
 
 
 # ---------------------------------------------------------------------------
-# Markdown Parser & Sync Writer
+# Markdown Parser & Sync Writer (supports Q-01.. and SAD-Q01..)
 # ---------------------------------------------------------------------------
 
 def parse_question_sheet(md_text: str) -> List[Dict[str, Any]]:
-    """Parse Question_Sheet_Missing_Info.md into Parts -> Questions -> Sub-fields."""
-    # Stop before any appended "## Open Problems & To-Do List" section
+    """Parse a structured Question Sheet Markdown file into Parts -> Questions -> Fields."""
     main_text = re.split(r"(?m)^## Open Problems & To-Do List\s*$", md_text)[0]
 
     parts: List[Dict[str, Any]] = []
@@ -50,7 +51,7 @@ def parse_question_sheet(md_text: str) -> List[Dict[str, Any]]:
         owner = m_owner.group(1).strip() if m_owner else ""
 
         questions: List[Dict[str, Any]] = []
-        q_splits = re.split(r"(?m)^### (Q-\d+)\s+[—-]\s+(.+)$", part_body)
+        q_splits = re.split(r"(?m)^### ((?:SAD-)?Q-?\d+)\s+[—-]\s+(.+)$", part_body)
         for j in range(1, len(q_splits), 3):
             qid = q_splits[j].strip()
             qtitle = q_splits[j + 1].strip()
@@ -59,19 +60,16 @@ def parse_question_sheet(md_text: str) -> List[Dict[str, Any]]:
             m_unlocks = re.search(r"(?m)^\*Unlocks:\s*(.+?)\*$", qbody)
             unlocks = m_unlocks.group(1).strip() if m_unlocks else ""
 
-            # Split prompt from **Answer:** block
             ans_split = re.split(r"(?m)^\*\*Answer:\*\*\s*", qbody, maxsplit=1)
             prompt_block = ans_split[0]
             ans_block = ans_split[1] if len(ans_split) > 1 else ""
 
-            # Clean prompt lines (remove *Unlocks:...* line and trailing ---)
             prompt_lines = [
                 ln for ln in prompt_block.splitlines()
                 if not re.match(r"^\*Unlocks:", ln.strip()) and ln.strip() != "---"
             ]
             prompt_md = "\n".join(prompt_lines).strip()
 
-            # Parse sub-fields if answer block has `- Label: value` lines
             ans_clean = re.sub(r"(?m)^---\s*$", "", ans_block).strip()
             subfields: List[Dict[str, str]] = []
             for ln in ans_clean.splitlines():
@@ -111,19 +109,7 @@ def parse_question_sheet(md_text: str) -> List[Dict[str, Any]]:
     return parts
 
 
-def load_state() -> Dict[str, Any]:
-    """Load parsed questions merged with any saved answers and todo items in JSON."""
-    md_text = QUESTION_MD_PATH.read_text(encoding="utf-8") if QUESTION_MD_PATH.exists() else ""
-    parts = parse_question_sheet(md_text)
-
-    saved: Dict[str, Any] = {}
-    if ANSWERS_JSON_PATH.exists():
-        try:
-            saved = json.loads(ANSWERS_JSON_PATH.read_text(encoding="utf-8"))
-        except json.JSONDecodeError:
-            saved = {}
-
-    saved_answers = saved.get("answers", {})
+def merge_saved_answers(parts: List[Dict[str, Any]], saved_answers: Dict[str, Any]) -> None:
     for part in parts:
         for q in part["questions"]:
             qid = q["id"]
@@ -136,14 +122,38 @@ def load_state() -> Dict[str, Any]:
                 elif q["type"] == "single" and isinstance(ans, str):
                     q["value"] = ans
 
-    todos = saved.get("todos", [
+
+def read_json_safe(path: Path) -> Dict[str, Any]:
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {}
+
+
+def load_state() -> Dict[str, Any]:
+    """Load both Req and SAD questionnaires merged with saved JSON + shared To-Do list."""
+    req_md = REQ_MD_PATH.read_text(encoding="utf-8") if REQ_MD_PATH.exists() else ""
+    sad_md = SAD_MD_PATH.read_text(encoding="utf-8") if SAD_MD_PATH.exists() else ""
+
+    req_parts = parse_question_sheet(req_md)
+    sad_parts = parse_question_sheet(sad_md)
+
+    req_saved = read_json_safe(REQ_JSON_PATH)
+    sad_saved = read_json_safe(SAD_JSON_PATH)
+
+    merge_saved_answers(req_parts, req_saved.get("answers", {}))
+    merge_saved_answers(sad_parts, sad_saved.get("answers", {}))
+
+    todos = req_saved.get("todos") or sad_saved.get("todos") or [
         {
             "id": "TODO-01",
             "title": "Confirm Dynamixel motor model, voltage (12V/24V), and TTL/RS-485 bus type",
             "category": "Hardware",
             "priority": "High",
             "done": False,
-            "notes": "Needed before schematic capture (Q-06)",
+            "notes": "Needed before schematic capture (Q-06 / SAD-Q15)",
         },
         {
             "id": "TODO-02",
@@ -157,98 +167,119 @@ def load_state() -> Dict[str, Any]:
             "id": "TODO-03",
             "title": "Decide between Single All-in-One PCB (ARCH-CAND-01) vs. Mainboard + Remote AFE (ARCH-CAND-02)",
             "category": "Architecture",
+            "priority": "High",
+            "done": False,
+            "notes": "Core ISO 42010 ADR-01 decision (Q-17 / SAD-Q09)",
+        },
+        {
+            "id": "TODO-04",
+            "title": "Confirm ISO/IEC/IEEE 42010:2022 viewpoint set (VP-01..VP-06) and correspondence methods",
+            "category": "Architecture",
             "priority": "Medium",
             "done": False,
-            "notes": "Key PDR decision (Q-17)",
+            "notes": "Required for full ISO 42010 Clause 6 & 8 conformance (SAD-Q11, SAD-Q16)",
         },
-    ])
+    ]
 
+    updated_at = max(req_saved.get("updated_at", ""), sad_saved.get("updated_at", ""))
     return {
-        "parts": parts,
+        "req_parts": req_parts,
+        "sad_parts": sad_parts,
         "todos": todos,
-        "updated_at": saved.get("updated_at", ""),
+        "updated_at": updated_at,
     }
+
+
+def sync_markdown_file(md_path: Path, answers: Dict[str, Any], todos: List[Dict[str, Any]], now_str: str) -> None:
+    if not md_path.exists():
+        return
+    md_text = md_path.read_text(encoding="utf-8")
+    main_text = re.split(r"(?m)^---\s*\n+## Open Problems & To-Do List\s*$", md_text)[0].rstrip()
+
+    q_pattern = re.compile(
+        r"(### ((?:SAD-)?Q-?\d+)\s+[—-]\s+.+?\n\*\*Answer:\*\*)(.*?)(?=\n### (?:SAD-)?Q-?\d+|\n---\s*\n## Part |\Z)",
+        re.DOTALL,
+    )
+
+    def repl_q(m: re.Match) -> str:
+        prefix = m.group(1)
+        qid = m.group(2)
+        if qid not in answers:
+            return m.group(0)
+        ans = answers[qid]
+        if isinstance(ans, dict):
+            lines = [""]
+            for label, val in ans.items():
+                lines.append(f"- {label}: {str(val).strip()}")
+            return prefix + "\n".join(lines) + "\n"
+        val_str = str(ans).strip()
+        if "\n" in val_str:
+            return f"{prefix}\n{val_str}\n"
+        return f"{prefix} {val_str}\n"
+
+    updated_md = q_pattern.sub(repl_q, main_text)
+
+    todo_lines = [
+        "",
+        "---",
+        "",
+        "## Open Problems & To-Do List",
+        f"*Last updated via Local Web Interface: {now_str}*",
+        "",
+        "| Status | ID | Priority | Category | Item | Notes |",
+        "| :---: | :--- | :---: | :--- | :--- | :--- |",
+    ]
+    for t in todos:
+        chk = "✅ Done" if t.get("done") else "⬜ Open"
+        tid = str(t.get("id", "")).replace("|", "/")
+        pri = str(t.get("priority", "Medium")).replace("|", "/")
+        cat = str(t.get("category", "General")).replace("|", "/")
+        title = str(t.get("title", "")).replace("|", "/")
+        notes = str(t.get("notes", "")).replace("|", "/")
+        todo_lines.append(f"| {chk} | `{tid}` | {pri} | {cat} | {title} | {notes} |")
+
+    md_path.write_text(updated_md.rstrip() + "\n" + "\n".join(todo_lines) + "\n", encoding="utf-8")
 
 
 def write_answers_to_disk(payload: Dict[str, Any]) -> Dict[str, Any]:
-    """Save answers + todos to question_answers.json and sync Question_Sheet_Missing_Info.md."""
-    answers: Dict[str, Any] = payload.get("answers", {})
+    """Save Req answers, SAD/Design answers, and shared To-Do list to JSON & Markdown."""
+    req_answers: Dict[str, Any] = payload.get("req_answers", {})
+    sad_answers: Dict[str, Any] = payload.get("sad_answers", {})
     todos: List[Dict[str, Any]] = payload.get("todos", [])
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-    record = {
+    req_record = {
         "updated_at": now_str,
         "worksheet": "System_Process_Design_Worksheet.md",
-        "answers": answers,
+        "scope": "BRS, StRS, SyRS (ISO 15288 §6.4.1-6.4.3)",
+        "answers": req_answers,
         "todos": todos,
     }
-    ANSWERS_JSON_PATH.write_text(
-        json.dumps(record, indent=2, ensure_ascii=False) + "\n",
+    REQ_JSON_PATH.write_text(
+        json.dumps(req_record, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
 
-    # Sync back into Question_Sheet_Missing_Info.md cleanly
-    if QUESTION_MD_PATH.exists():
-        md_text = QUESTION_MD_PATH.read_text(encoding="utf-8")
-        main_text = re.split(r"(?m)^---\s*\n+## Open Problems & To-Do List\s*$", md_text)[0].rstrip()
+    sad_record = {
+        "updated_at": now_str,
+        "worksheet": "System_Process_Design_Worksheet.md",
+        "scope": "SAD & Design Definition (ISO 42010:2022 & ISO 15288 §6.4.4-6.4.5)",
+        "answers": sad_answers,
+        "todos": todos,
+    }
+    SAD_JSON_PATH.write_text(
+        json.dumps(sad_record, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
 
-        # Replace each question's **Answer:** block in main_text
-        q_pattern = re.compile(
-            r"(### (Q-\d+)\s+[—-]\s+.+?\n\*\*Answer:\*\*)(.*?)(?=\n### Q-\d+|\n---\s*\n## Part |\Z)",
-            re.DOTALL,
-        )
+    sync_markdown_file(REQ_MD_PATH, req_answers, todos, now_str)
+    sync_markdown_file(SAD_MD_PATH, sad_answers, todos, now_str)
 
-        def repl_q(m: re.Match) -> str:
-            prefix = m.group(1)
-            qid = m.group(2)
-            orig_ans = m.group(3)
-            if qid not in answers:
-                return m.group(0)
-            ans = answers[qid]
-            if isinstance(ans, dict):
-                lines = [""]
-                for label, val in ans.items():
-                    val_str = str(val).strip()
-                    lines.append(f"- {label}: {val_str}")
-                return prefix + "\n".join(lines) + "\n"
-            else:
-                val_str = str(ans).strip()
-                if "\n" in val_str:
-                    return f"{prefix}\n{val_str}\n"
-                return f"{prefix} {val_str}\n"
-
-        updated_md = q_pattern.sub(repl_q, main_text)
-
-        # Append Open Problems & To-Do List section
-        todo_lines = [
-            "",
-            "---",
-            "",
-            "## Open Problems & To-Do List",
-            f"*Last updated via Local Web Interface: {now_str}*",
-            "",
-            "| Status | ID | Priority | Category | Item | Notes |",
-            "| :---: | :--- | :---: | :--- | :--- | :--- |",
-        ]
-        for t in todos:
-            chk = "✅ Done" if t.get("done") else "⬜ Open"
-            tid = str(t.get("id", "")).replace("|", "/")
-            pri = str(t.get("priority", "Medium")).replace("|", "/")
-            cat = str(t.get("category", "General")).replace("|", "/")
-            title = str(t.get("title", "")).replace("|", "/")
-            notes = str(t.get("notes", "")).replace("|", "/")
-            todo_lines.append(f"| {chk} | `{tid}` | {pri} | {cat} | {title} | {notes} |")
-
-        QUESTION_MD_PATH.write_text(
-            updated_md.rstrip() + "\n" + "\n".join(todo_lines) + "\n",
-            encoding="utf-8",
-        )
-
-    return record
+    return {"updated_at": now_str}
 
 
 # ---------------------------------------------------------------------------
-# Embedded Frontend HTML (CFB / MARS Theme)
+# Embedded Frontend HTML (CFB / MARS Theme — 3-Tab Workspace)
 # ---------------------------------------------------------------------------
 
 APP_HTML = r"""<!DOCTYPE html>
@@ -256,7 +287,7 @@ APP_HTML = r"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CFB — Question Sheet &amp; To-Do Workspace</title>
+  <title>CFB — Systems Engineering &amp; SAD Questionnaire</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -308,158 +339,135 @@ APP_HTML = r"""<!DOCTYPE html>
       --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: var(--font-sans);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-    }
+    body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.55; }
     .topbar {
-      position: sticky; top: 0; z-index: 100;
-      height: 60px; background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 1.25rem; gap: 1rem;
+      position: sticky; top: 0; z-index: 100; height: 60px; background: var(--surface);
+      border-bottom: 1px solid var(--border); display: flex; align-items: center;
+      justify-content: space-between; padding: 0 1.25rem; gap: 0.75rem;
     }
-    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 0.65rem; }
-    .brand { display: flex; align-items: center; gap: 0.55rem; font-weight: 700; font-size: 0.95rem; color: var(--text); text-decoration: none; }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 0.55rem; }
+    .brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 0.92rem; color: var(--text); text-decoration: none; white-space: nowrap; }
     .brand-mark {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 30px; height: 30px; border-radius: 6px;
-      background: #0f2942; color: #fff; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px;
+      border-radius: 6px; background: #0f2942; color: #fff; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700;
     }
-    .tabs { display: flex; gap: 0.35rem; margin-left: 0.75rem; }
+    .tabs { display: flex; gap: 0.25rem; margin-left: 0.5rem; }
     .tab-btn {
-      padding: 0.4rem 0.85rem; border-radius: 6px; border: 1px solid transparent;
-      background: transparent; color: var(--text-muted); font-weight: 600; font-size: 0.84rem;
-      cursor: pointer; font-family: var(--font-sans);
+      padding: 0.38rem 0.75rem; border-radius: 6px; border: 1px solid transparent;
+      background: transparent; color: var(--text-muted); font-weight: 600; font-size: 0.81rem;
+      cursor: pointer; font-family: var(--font-sans); white-space: nowrap;
     }
+    .tab-btn:hover { background: var(--surface-alt); color: var(--text); }
     .tab-btn.active { background: var(--accent-soft); color: var(--accent); }
     .btn {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      padding: 0.42rem 0.85rem; border-radius: 6px; border: 1px solid var(--border-strong);
-      background: var(--surface); color: var(--text); font-size: 0.82rem; font-weight: 600;
-      cursor: pointer; font-family: var(--font-sans); text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.78rem;
+      border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface);
+      color: var(--text); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      font-family: var(--font-sans); text-decoration: none; white-space: nowrap;
     }
     .btn:hover { background: var(--surface-alt); }
     .btn-primary { background: #0f2942; border-color: #0f2942; color: #fff; }
     .btn-primary:hover { background: #173c5e; }
     .btn-success { background: #15803d; border-color: #15803d; color: #fff; }
     .btn-success:hover { background: #166534; }
-    .save-status { font-size: 0.78rem; font-family: var(--font-mono); color: var(--text-muted); }
+    .save-status { font-size: 0.75rem; font-family: var(--font-mono); color: var(--text-muted); white-space: nowrap; }
 
-    .layout {
-      display: grid; grid-template-columns: 270px minmax(0, 1fr);
-      max-width: 1360px; margin: 0 auto; min-height: calc(100vh - 60px);
-    }
+    .layout { display: grid; grid-template-columns: 275px minmax(0, 1fr); max-width: 1380px; margin: 0 auto; min-height: calc(100vh - 60px); }
     .sidebar {
       position: sticky; top: 60px; height: calc(100vh - 60px); overflow-y: auto;
       padding: 1.25rem 1rem; border-right: 1px solid var(--border); background: var(--surface);
     }
-    .progress-box {
-      background: var(--surface-alt); border: 1px solid var(--border);
-      border-radius: 8px; padding: 0.9rem; margin-bottom: 1rem;
-    }
-    .progress-top { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.45rem; }
+    .sidebar-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin: 0 0 0.4rem; }
+    .progress-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem; margin-bottom: 1rem; }
+    .progress-top { display: flex; justify-content: space-between; font-size: 0.79rem; font-weight: 700; margin-bottom: 0.4rem; }
     .progress-bar { height: 8px; background: var(--border-strong); border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
 
     .filter-row { display: flex; gap: 0.3rem; margin-bottom: 1rem; }
     .filter-chip {
       flex: 1; padding: 0.3rem 0.4rem; border-radius: 6px; border: 1px solid var(--border-strong);
-      background: var(--surface); color: var(--text-muted); font-size: 0.74rem; font-weight: 600;
-      cursor: pointer; text-align: center;
+      background: var(--surface); color: var(--text-muted); font-size: 0.74rem; font-weight: 600; cursor: pointer; text-align: center;
     }
     .filter-chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
 
     .nav-part {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 0.45rem 0.6rem; border-radius: 6px; font-size: 0.8rem; color: var(--text);
-      text-decoration: none; margin-bottom: 0.2rem;
+      display: flex; justify-content: space-between; align-items: center; padding: 0.42rem 0.6rem;
+      border-radius: 6px; font-size: 0.79rem; color: var(--text); text-decoration: none; margin-bottom: 0.2rem; gap: 0.4rem;
     }
     .nav-part:hover { background: var(--surface-alt); }
-    .nav-count { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
+    .nav-count { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); flex-shrink: 0; }
 
     .main { padding: 1.75rem 2.25rem 4rem; min-width: 0; }
+    .banner {
+      background: linear-gradient(135deg, #0f2942 0%, #164e63 100%); color: #fff;
+      border-radius: 10px; padding: 1.15rem 1.4rem; margin-bottom: 1.4rem;
+    }
+    .banner h1 { margin: 0 0 0.25rem; font-size: 1.2rem; }
+    .banner p { margin: 0; font-size: 0.85rem; color: #cbd5e1; }
+
     .part-header {
-      margin: 1.5rem 0 0.85rem; padding-bottom: 0.45rem;
-      border-bottom: 2px solid var(--border-strong);
+      margin: 1.5rem 0 0.85rem; padding-bottom: 0.45rem; border-bottom: 2px solid var(--border-strong);
       display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem;
     }
-    .part-header:first-child { margin-top: 0; }
-    .part-header h2 { margin: 0; font-size: 1.25rem; color: var(--primary); }
-    .part-owner { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+    .part-header h2 { margin: 0; font-size: 1.18rem; color: var(--primary); }
+    .part-owner { font-size: 0.79rem; color: var(--text-muted); font-weight: 500; }
 
     .q-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 10px; padding: 1.2rem 1.35rem; margin-bottom: 1rem;
-      box-shadow: var(--shadow); transition: border-color 0.15s;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.15rem 1.3rem; margin-bottom: 0.95rem; box-shadow: var(--shadow);
     }
     .q-card.answered { border-left: 4px solid #16a34a; }
     .q-card.unanswered { border-left: 4px solid #f59e0b; }
-    .q-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.45rem; flex-wrap: wrap; }
+    .q-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; flex-wrap: wrap; }
     .q-id {
-      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
-      padding: 0.15rem 0.5rem; border-radius: 5px;
-      background: var(--badge-bg); color: var(--badge-text); border: 1px solid var(--badge-border);
+      font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; padding: 0.14rem 0.48rem;
+      border-radius: 5px; background: var(--badge-bg); color: var(--badge-text); border: 1px solid var(--badge-border);
     }
-    .q-title { font-weight: 700; font-size: 1rem; margin-left: 0.4rem; }
-    .q-status {
-      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
-      padding: 0.15rem 0.5rem; border-radius: 999px;
-    }
+    .q-title { font-weight: 700; font-size: 0.98rem; margin-left: 0.4rem; }
+    .q-status { font-family: var(--font-mono); font-size: 0.71rem; font-weight: 700; padding: 0.14rem 0.48rem; border-radius: 999px; }
     .q-status.ok { background: var(--ok-bg); color: var(--ok-text); }
     .q-status.pending { background: var(--warn-bg); color: var(--warn-text); }
-    .q-unlocks { font-size: 0.77rem; font-family: var(--font-mono); color: var(--text-muted); margin-bottom: 0.55rem; }
-    .q-prompt { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.85rem; white-space: pre-line; }
+    .q-unlocks { font-size: 0.76rem; font-family: var(--font-mono); color: var(--text-muted); margin-bottom: 0.5rem; }
+    .q-prompt { font-size: 0.87rem; color: var(--text-muted); margin-bottom: 0.8rem; white-space: pre-line; }
 
-    .field-grid { display: grid; gap: 0.65rem; }
-    .field-row label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.22rem; color: var(--text); }
+    .field-grid { display: grid; gap: 0.6rem; }
+    .field-row label { display: block; font-size: 0.79rem; font-weight: 600; margin-bottom: 0.2rem; color: var(--text); }
     input[type="text"], textarea, select {
-      width: 100%; padding: 0.55rem 0.75rem; border-radius: 7px;
-      border: 1px solid var(--border-strong); background: var(--surface-alt);
-      color: var(--text); font-family: var(--font-sans); font-size: 0.88rem;
-      outline: none; transition: border-color 0.15s, background 0.15s;
+      width: 100%; padding: 0.52rem 0.72rem; border-radius: 7px; border: 1px solid var(--border-strong);
+      background: var(--surface-alt); color: var(--text); font-family: var(--font-sans); font-size: 0.87rem; outline: none;
     }
-    input[type="text"]:focus, textarea:focus, select:focus {
-      border-color: var(--accent); background: var(--surface);
-    }
+    input[type="text"]:focus, textarea:focus, select:focus { border-color: var(--accent); background: var(--surface); }
     textarea { min-height: 70px; resize: vertical; }
 
-    /* To-Do Panel */
     .todo-add {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 10px; padding: 1.15rem; margin-bottom: 1.25rem; box-shadow: var(--shadow);
-      display: grid; grid-template-columns: 1fr 140px 120px auto; gap: 0.6rem; align-items: end;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.1rem; margin-bottom: 1.2rem; box-shadow: var(--shadow);
+      display: grid; grid-template-columns: 1fr 140px 115px auto; gap: 0.6rem; align-items: end;
     }
     .todo-item {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 9px; padding: 0.9rem 1.1rem; margin-bottom: 0.7rem;
-      display: flex; align-items: flex-start; gap: 0.8rem; box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+      padding: 0.88rem 1.05rem; margin-bottom: 0.65rem; display: flex; align-items: flex-start; gap: 0.75rem; box-shadow: var(--shadow);
     }
     .todo-item.done { opacity: 0.65; }
     .todo-item.done .todo-title { text-decoration: line-through; }
     .todo-body { flex: 1; min-width: 0; }
-    .todo-title { font-weight: 600; font-size: 0.94rem; }
-    .todo-meta { display: flex; gap: 0.45rem; margin-top: 0.3rem; flex-wrap: wrap; align-items: center; }
-    .chip { font-family: var(--font-mono); font-size: 0.72rem; padding: 0.1rem 0.45rem; border-radius: 4px; background: var(--surface-alt); border: 1px solid var(--border); }
+    .todo-title { font-weight: 600; font-size: 0.93rem; }
+    .todo-meta { display: flex; gap: 0.4rem; margin-top: 0.28rem; flex-wrap: wrap; align-items: center; }
+    .chip { font-family: var(--font-mono); font-size: 0.71rem; padding: 0.1rem 0.42rem; border-radius: 4px; background: var(--surface-alt); border: 1px solid var(--border); }
     .chip-high { background: var(--high-bg); color: var(--high-text); border-color: transparent; font-weight: 700; }
     .chip-medium { background: var(--warn-bg); color: var(--warn-text); border-color: transparent; font-weight: 700; }
     .chip-low { background: var(--ok-bg); color: var(--ok-text); border-color: transparent; font-weight: 700; }
-    .todo-notes { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.35rem; }
+    .todo-notes { font-size: 0.81rem; color: var(--text-muted); margin-top: 0.3rem; }
 
     .hidden { display: none !important; }
-
     .toast {
-      position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 200;
-      background: #0f2942; color: #fff; padding: 0.7rem 1.1rem; border-radius: 8px;
-      font-size: 0.85rem; font-weight: 600; box-shadow: var(--shadow);
-      opacity: 0; transform: translateY(8px); pointer-events: none; transition: all 0.2s;
+      position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 200; background: #0f2942; color: #fff;
+      padding: 0.7rem 1.1rem; border-radius: 8px; font-size: 0.84rem; font-weight: 600;
+      box-shadow: var(--shadow); opacity: 0; transform: translateY(8px); pointer-events: none; transition: all 0.2s;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .layout { grid-template-columns: 1fr; }
       .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
       .todo-add { grid-template-columns: 1fr; }
@@ -471,10 +479,11 @@ APP_HTML = r"""<!DOCTYPE html>
     <div class="topbar-left">
       <a class="brand" href="/">
         <span class="brand-mark">CFB</span>
-        <span>Question Sheet &amp; To-Do</span>
+        <span>SE Workspace</span>
       </a>
       <div class="tabs">
-        <button class="tab-btn active" id="tab-questions" type="button">Questions (<span id="tab-q-count">0/27</span>)</button>
+        <button class="tab-btn" id="tab-req" type="button">Req. Sheet (<span id="tab-req-count">0/21</span>)</button>
+        <button class="tab-btn active" id="tab-sad" type="button">SAD &amp; Design 42010 (<span id="tab-sad-count">0/24</span>)</button>
         <button class="tab-btn" id="tab-todos" type="button">Problems &amp; To-Do (<span id="tab-t-count">0</span>)</button>
       </div>
     </div>
@@ -489,10 +498,11 @@ APP_HTML = r"""<!DOCTYPE html>
 
   <div class="layout">
     <aside class="sidebar">
+      <p class="sidebar-label" id="sidebar-sheet-label">SAD &amp; Design (ISO 42010 / 15288)</p>
       <div class="progress-box">
         <div class="progress-top">
           <span>Completion</span>
-          <span id="progress-text">0 / 27 (0%)</span>
+          <span id="progress-text">0 / 24 (0%)</span>
         </div>
         <div class="progress-bar"><div id="progress-fill" class="progress-fill" style="width:0%"></div></div>
       </div>
@@ -507,29 +517,30 @@ APP_HTML = r"""<!DOCTYPE html>
     </aside>
 
     <main class="main">
-      <section id="view-questions"></section>
+      <section id="view-req" class="hidden"></section>
+      <section id="view-sad"></section>
 
       <section id="view-todos" class="hidden">
         <div class="part-header" style="margin-top:0">
           <h2>Open Problems &amp; Project To-Do List</h2>
-          <span class="part-owner">Synced automatically to <code>question_answers.json</code> &amp; <code>Question_Sheet_Missing_Info.md</code></span>
+          <span class="part-owner">Synced to <code>question_answers.json</code>, <code>sad_design_answers.json</code> &amp; Markdown sheets</span>
         </div>
 
         <form id="todo-form" class="todo-add">
           <div>
             <label style="font-size:0.78rem;font-weight:600;display:block;margin-bottom:0.2rem;">Problem / To-Do Description</label>
             <input id="todo-title" type="text" placeholder="e.g., Measure current load cell noise floor on prototype..." required />
-            <input id="todo-notes" type="text" placeholder="Optional notes or related ID (e.g., TPM-01, STR-03)" style="margin-top:0.4rem;" />
+            <input id="todo-notes" type="text" placeholder="Optional notes or related ID (e.g., ADR-01, VP-04, TPM-01)" style="margin-top:0.4rem;" />
           </div>
           <div>
             <label style="font-size:0.78rem;font-weight:600;display:block;margin-bottom:0.2rem;">Category</label>
             <select id="todo-cat">
+              <option>Architecture</option>
               <option>Hardware</option>
               <option>Firmware</option>
               <option>Software</option>
               <option>Mechanical</option>
               <option>Stakeholder</option>
-              <option>Architecture</option>
               <option>Safety</option>
               <option>General</option>
             </select>
@@ -553,7 +564,8 @@ APP_HTML = r"""<!DOCTYPE html>
   <div id="toast" class="toast">Saved!</div>
 
   <script>
-    let state = { parts: [], todos: [], updated_at: "" };
+    let state = { req_parts: [], sad_parts: [], todos: [], updated_at: "" };
+    let activeTab = "sad";
     let currentFilter = "all";
     let saveTimer = null;
 
@@ -578,30 +590,34 @@ APP_HTML = r"""<!DOCTYPE html>
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2200);
+      setTimeout(() => t.classList.remove("show"), 2400);
     }
 
     function isQuestionAnswered(q) {
-      if (q.type === "multi") {
-        return q.fields.some(f => (f.value || "").trim().length > 0);
-      }
+      if (q.type === "multi") return q.fields.some(f => (f.value || "").trim().length > 0);
       return (q.value || "").trim().length > 0;
     }
 
-    function collectAnswersPayload() {
-      const answers = {};
-      for (const part of state.parts) {
+    function extractAnswers(parts) {
+      const out = {};
+      for (const part of parts) {
         for (const q of part.questions) {
           if (q.type === "multi") {
             const obj = {};
             for (const f of q.fields) obj[f.label] = f.value || "";
-            answers[q.id] = obj;
+            out[q.id] = obj;
           } else {
-            answers[q.id] = q.value || "";
+            out[q.id] = q.value || "";
           }
         }
       }
-      return { answers, todos: state.todos };
+      return out;
+    }
+
+    function countSheet(parts) {
+      let total = 0, done = 0;
+      for (const p of parts) for (const q of p.questions) { total++; if (isQuestionAnswered(q)) done++; }
+      return { done, total };
     }
 
     async function saveToDisk(silent = false) {
@@ -611,12 +627,16 @@ APP_HTML = r"""<!DOCTYPE html>
         const res = await fetch("/api/save", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(collectAnswersPayload()),
+          body: JSON.stringify({
+            req_answers: extractAnswers(state.req_parts),
+            sad_answers: extractAnswers(state.sad_parts),
+            todos: state.todos,
+          }),
         });
         const data = await res.json();
         state.updated_at = data.updated_at || "";
         statusEl.textContent = "Saved " + (state.updated_at.split(" ")[1] || "");
-        if (!silent) showToast("Saved to question_answers.json & Markdown!");
+        if (!silent) showToast("Saved JSON & synced Markdown sheets!");
       } catch (err) {
         statusEl.textContent = "Save failed";
         showToast("Error saving: " + err.message);
@@ -630,53 +650,60 @@ APP_HTML = r"""<!DOCTYPE html>
     }
 
     function updateProgress() {
-      let total = 0, done = 0;
-      const navEl = document.getElementById("part-nav");
-      navEl.innerHTML = "";
-      for (const part of state.parts) {
-        let pDone = 0;
-        for (const q of part.questions) {
-          total++;
-          if (isQuestionAnswered(q)) { done++; pDone++; }
-        }
-        const a = document.createElement("a");
-        a.className = "nav-part";
-        a.href = "#" + part.id;
-        a.innerHTML = `<span>${part.title.split(":")[0]}</span><span class="nav-count">${pDone}/${part.questions.length}</span>`;
-        a.addEventListener("click", () => switchTab("questions"));
-        navEl.appendChild(a);
-      }
-      const pct = total ? Math.round((done / total) * 100) : 0;
-      const pending = total - done;
-      document.getElementById("progress-text").textContent = `${done} / ${total} (${pct}%)`;
-      document.getElementById("progress-fill").style.width = `${pct}%`;
-      document.getElementById("tab-q-count").textContent = `${done}/${total}`;
-      const chipAll = document.querySelector('.filter-chip[data-filter="all"]');
-      const chipTodo = document.querySelector('.filter-chip[data-filter="unanswered"]');
-      const chipDone = document.querySelector('.filter-chip[data-filter="answered"]');
-      if (chipAll) chipAll.textContent = `All (${total})`;
-      if (chipTodo) chipTodo.textContent = `To-Do (${pending})`;
-      if (chipDone) chipDone.textContent = `Done (${done})`;
+      const reqC = countSheet(state.req_parts);
+      const sadC = countSheet(state.sad_parts);
+      document.getElementById("tab-req-count").textContent = `${reqC.done}/${reqC.total}`;
+      document.getElementById("tab-sad-count").textContent = `${sadC.done}/${sadC.total}`;
       const openTodos = state.todos.filter(t => !t.done).length;
       document.getElementById("tab-t-count").textContent = `${openTodos} open`;
+
+      const shownParts = activeTab === "req" ? state.req_parts : state.sad_parts;
+      const shownC = activeTab === "req" ? reqC : sadC;
+      document.getElementById("sidebar-sheet-label").textContent =
+        activeTab === "req" ? "Req. Sheet (BRS / StRS / SyRS)" : "SAD & Design (ISO 42010 / 15288)";
+
+      const pct = shownC.total ? Math.round((shownC.done / shownC.total) * 100) : 0;
+      document.getElementById("progress-text").textContent = `${shownC.done} / ${shownC.total} (${pct}%)`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+
+      const navEl = document.getElementById("part-nav");
+      navEl.innerHTML = "";
+      const prefix = activeTab === "req" ? "req-" : "sad-";
+      for (const part of shownParts) {
+        let pDone = 0;
+        for (const q of part.questions) if (isQuestionAnswered(q)) pDone++;
+        const a = document.createElement("a");
+        a.className = "nav-part";
+        a.href = "#" + prefix + part.id;
+        a.innerHTML = `<span>${part.title.split("(")[0].trim()}</span><span class="nav-count">${pDone}/${part.questions.length}</span>`;
+        a.addEventListener("click", () => { if (activeTab === "todos") switchTab("sad"); });
+        navEl.appendChild(a);
+      }
     }
 
-    function renderQuestions() {
-      const container = document.getElementById("view-questions");
-      container.innerHTML = "";
+    function renderSheet(containerId, parts, prefix, bannerTitle, bannerSub) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = `
+        <div class="banner">
+          <h1>${bannerTitle}</h1>
+          <p>${bannerSub}</p>
+        </div>
+      `;
 
-      for (const part of state.parts) {
+      let renderedAny = false;
+      for (const part of parts) {
         const visibleQs = part.questions.filter(q => {
           const ans = isQuestionAnswered(q);
           if (currentFilter === "answered") return ans;
           if (currentFilter === "unanswered") return !ans;
           return true;
         });
-        if (visibleQs.length === 0) continue;
+        if (!visibleQs.length) continue;
+        renderedAny = true;
 
         const header = document.createElement("div");
         header.className = "part-header";
-        header.id = part.id;
+        header.id = prefix + part.id;
         header.innerHTML = `<h2>${part.title}</h2><span class="part-owner">${part.owner}</span>`;
         container.appendChild(header);
 
@@ -742,9 +769,25 @@ APP_HTML = r"""<!DOCTYPE html>
         }
       }
 
-      if (!container.children.length) {
-        container.innerHTML = `<div class="q-card"><p style="margin:0;color:var(--text-muted);">No questions match the current filter.</p></div>`;
+      if (!renderedAny) {
+        const empty = document.createElement("div");
+        empty.className = "q-card";
+        empty.innerHTML = `<p style="margin:0;color:var(--text-muted);">No questions match the current filter.</p>`;
+        container.appendChild(empty);
       }
+    }
+
+    function renderAllSheets() {
+      renderSheet(
+        "view-req", state.req_parts, "req-",
+        "Requirements Question Sheet (BRS · StRS · SyRS)",
+        "Fills missing quantitative parameters & constraints in System_Process_Design_Worksheet.md (§6.4.1–6.4.3). Saves to question_answers.json."
+      );
+      renderSheet(
+        "view-sad", state.sad_parts, "sad-",
+        "SAD & Design Definition Questionnaire (ISO/IEC/IEEE 42010:2022 & 15288 §6.4.4–6.4.5)",
+        "Captures Stakeholders, Perspectives, Concerns, Aspects, Viewpoints, Model Kinds, Correspondences, ADRs, Technologies & ICDs to generate CFB-SAD-001. Saves to sad_design_answers.json."
+      );
     }
 
     function renderTodos() {
@@ -784,20 +827,17 @@ APP_HTML = r"""<!DOCTYPE html>
     }
 
     function switchTab(name) {
-      const qView = document.getElementById("view-questions");
-      const tView = document.getElementById("view-todos");
-      const qTab = document.getElementById("tab-questions");
-      const tTab = document.getElementById("tab-todos");
-      if (name === "todos") {
-        qView.classList.add("hidden"); tView.classList.remove("hidden");
-        qTab.classList.remove("active"); tTab.classList.add("active");
-      } else {
-        tView.classList.add("hidden"); qView.classList.remove("hidden");
-        tTab.classList.remove("active"); qTab.classList.add("active");
-      }
+      activeTab = name;
+      ["req", "sad", "todos"].forEach(k => {
+        document.getElementById("view-" + k).classList.toggle("hidden", k !== name);
+        document.getElementById("tab-" + k).classList.toggle("active", k === name);
+      });
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    document.getElementById("tab-questions").addEventListener("click", () => switchTab("questions"));
+    document.getElementById("tab-req").addEventListener("click", () => switchTab("req"));
+    document.getElementById("tab-sad").addEventListener("click", () => switchTab("sad"));
     document.getElementById("tab-todos").addEventListener("click", () => switchTab("todos"));
 
     document.querySelectorAll(".filter-chip").forEach(btn => {
@@ -805,8 +845,8 @@ APP_HTML = r"""<!DOCTYPE html>
         document.querySelectorAll(".filter-chip").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         currentFilter = btn.dataset.filter;
-        switchTab("questions");
-        renderQuestions();
+        if (activeTab === "todos") switchTab("sad");
+        renderAllSheets();
       });
     });
 
@@ -834,10 +874,15 @@ APP_HTML = r"""<!DOCTYPE html>
 
     document.getElementById("copy-submit-btn").addEventListener("click", async () => {
       await saveToDisk(true);
-      let answered = 0, total = 0;
-      for (const p of state.parts) for (const q of p.questions) { total++; if (isQuestionAnswered(q)) answered++; }
+      const reqC = countSheet(state.req_parts);
+      const sadC = countSheet(state.sad_parts);
       const openTodos = state.todos.filter(t => !t.done).length;
-      const prompt = `I have saved ${answered}/${total} answers and ${openTodos} open problem/to-do items in question_answers.json (and Question_Sheet_Missing_Info.md). Please apply my answers to System_Process_Design_Worksheet.md, bump the revision, and rebuild the BRS, StRS, SyRS, RTM, GitHub Pages site, and PDFs.`;
+      let prompt = "";
+      if (activeTab === "sad") {
+        prompt = `I have saved ${sadC.done}/${sadC.total} SAD & Design answers in sad_design_answers.json (and Question_Sheet_SAD_Design.md) plus ${openTodos} open to-do items. Please update System_Process_Design_Worksheet.md (§6.4.4 & §6.4.5), generate the full ISO/IEC/IEEE 42010:2022-conforming docs/SAD.md, add sad.html and pdf/04-sad-rev0.1.pdf to the portal, and rebuild the site.`;
+      } else {
+        prompt = `I have saved ${reqC.done}/${reqC.total} Requirements answers in question_answers.json and ${sadC.done}/${sadC.total} SAD/Design answers in sad_design_answers.json (${openTodos} open to-do items). Please apply my answers to System_Process_Design_Worksheet.md, bump the revision, and rebuild BRS, StRS, SyRS, SAD, RTM, GitHub Pages, and PDFs.`;
+      }
       await navigator.clipboard.writeText(prompt);
       showToast("Submit prompt copied! Paste it in chat.");
     });
@@ -845,9 +890,9 @@ APP_HTML = r"""<!DOCTYPE html>
     async function init() {
       const res = await fetch("/api/data");
       state = await res.json();
-      updateProgress();
-      renderQuestions();
+      renderAllSheets();
       renderTodos();
+      updateProgress();
       if (state.updated_at) {
         document.getElementById("save-status").textContent = "Last saved " + state.updated_at;
       }
@@ -899,7 +944,6 @@ class QuestionSheetHandler(BaseHTTPRequestHandler):
             self._send_json(load_state())
             return
 
-        # Serve the documentation portal under /portal/...
         if path.startswith("/portal/"):
             rel = path[len("/portal/"):]
             target = (ROOT / rel).resolve()
@@ -931,18 +975,17 @@ class QuestionSheetHandler(BaseHTTPRequestHandler):
         self.send_error(HTTPStatus.NOT_FOUND, "Not Found")
 
     def log_message(self, format: str, *args: Any) -> None:
-        # Keep console output concise
         pass
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run local CFB Question Sheet & To-Do web app.")
+    parser = argparse.ArgumentParser(description="Run local CFB SE & SAD Questionnaire web app.")
     parser.add_argument("--host", default="127.0.0.1", help="Bind host (default: 127.0.0.1)")
     parser.add_argument("--port", type=int, default=8080, help="Bind port (default: 8080)")
     args = parser.parse_args()
 
     server = ThreadingHTTPServer((args.host, args.port), QuestionSheetHandler)
-    print(f"CFB Question Sheet & To-Do Web App running at http://{args.host}:{args.port}/")
+    print(f"CFB SE & SAD Questionnaire running at http://{args.host}:{args.port}/")
     print(f"Docs Portal preview available at http://{args.host}:{args.port}/portal/index.html")
     print("Press Ctrl+C to stop.")
     try:

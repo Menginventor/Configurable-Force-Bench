@@ -1,6 +1,7 @@
 {
-  "updated_at": "2026-12-06 00:10:00",
+  "updated_at": "2026-12-11 01:12:12",
   "worksheet": "System_Process_Design_Worksheet.md",
+  "scope": "BRS, StRS, SyRS (ISO 15288 §6.4.1-6.4.3)",
   "answers": {
     "Q-01": {
       "Author(s) & Role(s)": "Dhamdhawach Horsuwan, PhD student, Project owner",

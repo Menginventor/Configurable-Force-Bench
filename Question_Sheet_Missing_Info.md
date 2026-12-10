@@ -297,14 +297,14 @@ Also some mode called repetitive test, required long long, maybe upto 24 Hrs per
 ---
 
 ## Open Problems & To-Do List
-*Last updated via Rev 0.3 Integration: 2026-12-06 00:10:00*
+*Last updated via Local Web Interface: 2026-12-11 01:12:12*
 
 | Status | ID | Priority | Category | Item | Notes |
 | :---: | :--- | :---: | :--- | :--- | :--- |
-| ⬜ Open | `TODO-08` | High | Hardware | Draft `CFB-MAIN-v1` & `CFB-AFE-v1` schematics in EasyEDA (`ESP32-S3`, `XT30` 12V, dual `TTL`/`RS-485`, `3× A4988` sockets, `3×` NC limits, `2` onboard + `2` external uniform load-cell AFEs [`≥ HX711` baseline, `≥ 100 Hz` target], `30W` heater MOSFET, `microSD`, E-Stop) | Target CDR in Week 2 (`DES-ELM-01`, `DES-ELM-02`) |
-| ⬜ Open | `TODO-09` | High | Mechanical | Finalize Onshape `2060` portable cube (`≤ 400×400×400 mm`), `150 mm` (`≤ 10 mm/s`) stages, 3-axis limit mounts, `M3`/`M5` fixture template, and `PEEK`/`PTFE`/`FR-4` thermal standoffs for `120 °C` heater | Target CDR in Week 2 (`DES-ELM-03`, `DES-ELM-04`) |
-| ⬜ Open | `TODO-10` | Medium | Firmware | Implement `ESP32-S3` firmware with `≤ 24h` autonomous repetitive fatigue engine (`Amb–120 °C`), `microSD` CSV logging, `Dynamixel 2.0` (`TLV` + servo) + stepper control, and `WebSerial`/`WebBLE` | Supports Pizza's 24h adhesive fatigue mode (`DES-ELM-05`, `DES-ELM-06`) |
-| ⬜ Open | `TODO-11` | Low | Stakeholder | Finalize provisional solution trade-off weights (`Q-21`/`Q-27`) and complete Week-1 PDR sign-off with Prof. Poramate Manoonpong | Formal PDR gate (`CFB-BRS-001`, `CFB-StRS-001`, `CFB-SyRS-001`) |
+| ⬜ Open | `TODO-08` | High | Hardware | Draft CFB-MAIN-v1 & CFB-AFE-v1 schematics in EasyEDA (ESP32-S3, XT30 12V, dual TTL/RS-485, 3x A4988 sockets, 3x NC limits, 2 onboard + 2 external uniform load-cell AFEs [≥ HX711 baseline, ≥ 100 Hz target], 30W heater MOSFET, microSD, E-Stop) | Target CDR in Week 2 (DES-ELM-01, DES-ELM-02) |
+| ⬜ Open | `TODO-09` | High | Mechanical | Finalize Onshape 2060 portable cube (≤ 400×400×400 mm), 150 mm (≤ 10 mm/s) stages, 3-axis limit mounts, M3/M5 fixture template, and PEEK/PTFE/FR-4 thermal standoffs for 120 °C heater | Target CDR in Week 2 (DES-ELM-03, DES-ELM-04) |
+| ⬜ Open | `TODO-10` | Medium | Firmware | Implement ESP32-S3 firmware with ≤ 24h autonomous repetitive fatigue engine (Amb–120 °C), microSD CSV logging, Dynamixel 2.0 (TLV + servo) + stepper control, and WebSerial/WebBLE | Supports Pizza's 24h adhesive fatigue mode (DES-ELM-05, DES-ELM-06) |
+| ⬜ Open | `TODO-11` | Low | Stakeholder | Finalize provisional solution trade-off weights (Q-21/Q-27) and complete Week-1 PDR sign-off with Prof. Poramate Manoonpong | Formal PDR gate (CFB-BRS-001, CFB-StRS-001, CFB-SyRS-001) |
 | ✅ Done | `TODO-04` | High | Architecture | Clarify "2 internal, 2 external" channel scope & stepper driver need | Resolved in Rev 0.3: 2 onboard + 2 external identical-capability load-cell AFEs; 3× A4988 sockets + 3× axis limits (Q-22) |
 | ✅ Done | `TODO-05` | High | Mechanical | Reconcile 100/sec linear speed target with 1 mm/rev leadscrew RPM limit | Resolved in Rev 0.3: max 10 mm/s or motor limit (Q-23) |
 | ✅ Done | `TODO-06` | High | Hardware | Size 12V power inlet for 30W heater + 3 motors & select ≥100 Hz 24-bit ADC IC | Resolved in Rev 0.3: XT30 12V 5A inlet; ≥HX711-equiv. (≥10Hz) baseline & ≥100Hz target on all 4 channels (Q-24, Q-25) |

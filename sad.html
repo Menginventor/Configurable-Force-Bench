@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Architecture Description (SAD) — Rev 0.1 | Configurable Force Bench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css?v=0.4.0" />
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 22mm 18mm 20mm 18mm;
+      @top-left {
+        content: "DOC-04 / SAD — System Architecture Description (SAD)";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        font-weight: 600;
+        color: #475569;
+        border-bottom: 0.5pt solid #cbd5e1;
+        padding-bottom: 2.5mm;
+        margin-bottom: 4mm;
+        vertical-align: bottom;
+      }
+      @top-right {
+        content: "Rev 0.1 · Configurable Force Bench";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+        border-bottom: 0.5pt solid #cbd5e1;
+        padding-bottom: 2.5mm;
+        margin-bottom: 4mm;
+        vertical-align: bottom;
+        white-space: nowrap;
+      }
+      @bottom-left {
+        content: "BRAIN Robotics Laboratory, IST, VISTEC";
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+        border-top: 0.5pt solid #cbd5e1;
+        padding-top: 2.5mm;
+        margin-top: 3mm;
+        vertical-align: top;
+      }
+      @bottom-right {
+        content: counter(page) "/" counter(pages);
+        font-family: "JetBrains Mono", "Inter", monospace;
+        font-size: 8pt;
+        font-weight: 600;
+        color: #334155;
+        border-top: 0.5pt solid #cbd5e1;
+        padding-top: 2.5mm;
+        margin-top: 3mm;
+        vertical-align: top;
+      }
+    }
+    @page :first {
+      margin: 20mm 18mm 20mm 18mm;
+      @top-left { content: none; border: none; }
+      @top-right { content: none; border: none; }
+      @bottom-left { content: none; border: none; }
+      @bottom-right { content: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-left">
+      <button id="toc-toggle" class="btn btn-icon toc-toggle" type="button" aria-label="Toggle table of contents">☰</button>
+      <a class="brand" href="index.html">
+        <span class="brand-mark">CFB</span>
+        <span>Docs Suite</span>
+      </a>
+      <nav class="doc-nav" aria-label="Documents">
+          <a href="brs.html">01 Business Req. (BRS)</a>
+          <a href="strs.html">02 Stakeholder Req. (StRS)</a>
+          <a href="syrs.html">03 System Req. (SyRS)</a>
+          <a href="sad.html" class="active">04 System Arch. (SAD)</a>
+          <a href="rtm.html">05 Traceability (RTM)</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input id="doc-search" type="search" placeholder="Search ID or keyword..." aria-label="Search document" />
+        <span id="search-count" class="search-count"></span>
+      </div>
+      <a class="btn" href="docs/SAD.md" target="_blank" rel="noopener" title="View source Markdown">.md</a>
+      <button id="theme-toggle" class="btn" type="button">☾ Dark</button>
+      <button id="print-pdf-btn" class="btn" type="button" title="Print directly from browser">🖨 Print</button>
+      <a class="btn btn-primary" href="pdf/04-sad-rev0.1.pdf" target="_blank" rel="noopener" title="Open/Download verified A4 PDF">⬇ Download PDF</a>
+    </div>
+  </header>
+
+  <div class="doc-layout">
+    <aside id="sidebar" class="sidebar no-print" aria-label="Table of Contents">
+      <p class="sidebar-title">Contents</p>
+      <ul class="toc-list">
+          <li><a class="toc-level-2" href="#1-architecture-description-identification-overview-iso-42010-61">1. Architecture Description Identification &amp; Overview (ISO 42010 §6.1)</a></li>
+          <li><a class="toc-level-3" href="#11-entity-of-interest-eoi-scope-boundary">1.1 Entity of Interest (EoI) &amp; Scope Boundary</a></li>
+          <li><a class="toc-level-3" href="#12-expected-environment">1.2 Expected Environment</a></li>
+          <li><a class="toc-level-3" href="#13-intended-purpose-milestones-conformance-claim">1.3 Intended Purpose, Milestones &amp; Conformance Claim</a></li>
+          <li><a class="toc-level-2" href="#2-stakeholders-perspectives-concerns-aspects-iso-42010-6265">2. Stakeholders, Perspectives, Concerns &amp; Aspects (ISO 42010 §6.2–6.5)</a></li>
+          <li><a class="toc-level-3" href="#21-fundamental-stakeholders-impacts-constraints-iso-42010-62">2.1 Fundamental Stakeholders, Impacts &amp; Constraints (ISO 42010 §6.2)</a></li>
+          <li><a class="toc-level-3" href="#22-stakeholder-perspectives-iso-42010-63">2.2 Stakeholder Perspectives (ISO 42010 §6.3)</a></li>
+          <li><a class="toc-level-3" href="#23-fundamental-architecture-concerns-iso-42010-64">2.3 Fundamental Architecture Concerns (ISO 42010 §6.4)</a></li>
+          <li><a class="toc-level-3" href="#24-architecture-aspects-iso-42010-65">2.4 Architecture Aspects (ISO 42010 §6.5)</a></li>
+          <li><a class="toc-level-2" href="#3-architecture-conceptualization-trade-off-evaluation-iso-15288-644bc">3. Architecture Conceptualization &amp; Trade-Off Evaluation (ISO 15288 §6.4.4b–c)</a></li>
+          <li><a class="toc-level-3" href="#31-candidate-architectures-weighted-selection">3.1 Candidate Architectures &amp; Weighted Selection</a></li>
+          <li><a class="toc-level-3" href="#32-alignment-with-related-architectures">3.2 Alignment with Related Architectures</a></li>
+          <li><a class="toc-level-2" href="#4-architecture-description-framework-viewpoints-model-kinds-iso-42010-66-7-8">4. Architecture Description Framework, Viewpoints &amp; Model Kinds (ISO 42010 §6.6, §7, §8)</a></li>
+          <li><a class="toc-level-3" href="#41-tailored-adf-adls-rationale-iso-42010-7-6102">4.1 Tailored ADF, ADLs &amp; Rationale (ISO 42010 §7 &amp; §6.10.2)</a></li>
+          <li><a class="toc-level-3" href="#42-architecture-viewpoint-specifications-iso-42010-66-81">4.2 Architecture Viewpoint Specifications (ISO 42010 §6.6 &amp; §8.1)</a></li>
+          <li><a class="toc-level-2" href="#5-architecture-views-view-components-iso-42010-6768">5. Architecture Views &amp; View Components (ISO 42010 §6.7–6.8)</a></li>
+          <li><a class="toc-level-3" href="#51-view-01-v10-context-boundary-view-governed-by-vp-01">5.1 VIEW-01 (v1.0) — Context &amp; Boundary View (Governed by VP-01)</a></li>
+          <li><a class="toc-level-3" href="#52-view-02-v10-functional-behavioural-view-governed-by-vp-02">5.2 VIEW-02 (v1.0) — Functional &amp; Behavioural View (Governed by VP-02)</a></li>
+          <li><a class="toc-level-3" href="#53-view-03-v10-logical-subsystem-decomposition-view-governed-by-vp-03">5.3 VIEW-03 (v1.0) — Logical &amp; Subsystem Decomposition View (Governed by VP-03)</a></li>
+          <li><a class="toc-level-3" href="#54-view-04-v10-electrical-power-safety-interlock-view-governed-by-vp-04">5.4 VIEW-04 (v1.0) — Electrical, Power &amp; Safety Interlock View (Governed by VP-04)</a></li>
+          <li><a class="toc-level-3" href="#55-view-05-v10-physical-mechanical-thermal-spatial-view-governed-by-vp-05">5.5 VIEW-05 (v1.0) — Physical, Mechanical &amp; Thermal Spatial View (Governed by VP-05)</a></li>
+          <li><a class="toc-level-3" href="#56-view-06-v10-interface-data-protocol-view-governed-by-vp-06">5.6 VIEW-06 (v1.0) — Interface &amp; Data Protocol View (Governed by VP-06)</a></li>
+          <li><a class="toc-level-2" href="#6-architecture-correspondences-consistency-analysis-iso-42010-69">6. Architecture Correspondences &amp; Consistency Analysis (ISO 42010 §6.9)</a></li>
+          <li><a class="toc-level-3" href="#61-known-inconsistencies-691">6.1 Known Inconsistencies (§6.9.1)</a></li>
+          <li><a class="toc-level-3" href="#62-correspondence-methods-compliance-status-693">6.2 Correspondence Methods &amp; Compliance Status (§6.9.3)</a></li>
+          <li><a class="toc-level-3" href="#63-ad-element-correspondence-matrix-692">6.3 AD Element Correspondence Matrix (§6.9.2)</a></li>
+          <li><a class="toc-level-2" href="#7-architecture-decision-records-rationale-adrs-iso-42010-610">7. Architecture Decision Records &amp; Rationale — ADRs (ISO 42010 §6.10)</a></li>
+          <li><a class="toc-level-3" href="#adr-01-hybrid-pcb-architecture-arch-hyb-01-2-onboard-2-external-uniform-load-cell-afes">ADR-01 — Hybrid PCB Architecture (ARCH-HYB-01: 2 Onboard + 2 External Uniform Load-Cell AFEs)</a></li>
+          <li><a class="toc-level-3" href="#adr-02-native-dual-ttl-rs-485-dynamixel-20-bus-on-esp32-s3-mainboard">ADR-02 — Native Dual TTL &amp; RS-485 Dynamixel 2.0 Bus on ESP32-S3 Mainboard</a></li>
+          <li><a class="toc-level-3" href="#adr-03-hardware-enforced-e-stop-100-ms-independent-thermal-cutoff">ADR-03 — Hardware-Enforced E-Stop (≤ 100 ms) &amp; Independent Thermal Cutoff</a></li>
+          <li><a class="toc-level-3" href="#adr-04-dual-mode-actuation-12-v-dynamixel-3-a4988-stepstick-sockets-3-nc-limits">ADR-04 — Dual-Mode Actuation (12 V Dynamixel + 3× A4988 StepStick Sockets + 3× NC Limits)</a></li>
+          <li><a class="toc-level-3" href="#adr-05-autonomous-24-h-esp32-s3-repetitive-engine-onboard-microsd-multi-persona-host-suite">ADR-05 — Autonomous ≤ 24 h ESP32-S3 Repetitive Engine, Onboard microSD &amp; Multi-Persona Host Suite</a></li>
+          <li><a class="toc-level-3" href="#adr-06-polarized-xt30-12-v-5-a-nom-power-inlet-hand-crimpable-jst-connector-standard">ADR-06 — Polarized XT30 12 V (5 A nom.) Power Inlet &amp; Hand-Crimpable JST Connector Standard</a></li>
+          <li><a class="toc-level-2" href="#8-design-definition-bridge-cdr-readiness-iso-15288-645">8. Design Definition Bridge &amp; CDR Readiness (ISO 15288 §6.4.5)</a></li>
+          <li><a class="toc-level-3" href="#81-design-element-realization-summary-des-elm-0106">8.1 Design Element Realization Summary (DES-ELM-01–06)</a></li>
+          <li><a class="toc-level-3" href="#82-cdr-gate-criteria-pdr-baseline-sign-off">8.2 CDR Gate Criteria &amp; PDR Baseline Sign-Off</a></li>
+          <li><a class="toc-level-2" href="#appendix-a-isoiecieee-420102022-conformance-checklist">Appendix A: ISO/IEC/IEEE 42010:2022 Conformance Checklist</a></li>
+      </ul>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-paper">
+        <header class="doc-cover">
+          <div class="doc-cover-eyebrow">
+            <span class="doc-code">DOC-04 / SAD</span>
+            <span class="rev-pill">Revision 0.1 · PDR Baseline Candidate</span>
+          </div>
+          <h1>System Architecture Description (SAD)</h1>
+          <p class="doc-cover-subtitle">Configurable Force Bench (CFB)</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">Organization</span>
+              <span class="meta-value">BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Document Revision</span>
+              <span class="meta-value">Revision 0.1 (PDR Baseline Candidate)</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Updated</span>
+              <span class="meta-value">2026-12-11</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Source File</span>
+              <span class="meta-value">docs/SAD.md</span>
+            </div>
+          </div>
+        </header>
+
+        <nav class="print-toc" aria-label="Print Table of Contents">
+          <h2>Table of Contents</h2>
+          <ul>
+          <li class="toc-p-2"><a href="#1-architecture-description-identification-overview-iso-42010-61">1. Architecture Description Identification &amp; Overview (ISO 42010 §6.1)</a></li>
+          <li class="toc-p-3"><a href="#11-entity-of-interest-eoi-scope-boundary">1.1 Entity of Interest (EoI) &amp; Scope Boundary</a></li>
+          <li class="toc-p-3"><a href="#12-expected-environment">1.2 Expected Environment</a></li>
+          <li class="toc-p-3"><a href="#13-intended-purpose-milestones-conformance-claim">1.3 Intended Purpose, Milestones &amp; Conformance Claim</a></li>
+          <li class="toc-p-2"><a href="#2-stakeholders-perspectives-concerns-aspects-iso-42010-6265">2. Stakeholders, Perspectives, Concerns &amp; Aspects (ISO 42010 §6.2–6.5)</a></li>
+          <li class="toc-p-3"><a href="#21-fundamental-stakeholders-impacts-constraints-iso-42010-62">2.1 Fundamental Stakeholders, Impacts &amp; Constraints (ISO 42010 §6.2)</a></li>
+          <li class="toc-p-3"><a href="#22-stakeholder-perspectives-iso-42010-63">2.2 Stakeholder Perspectives (ISO 42010 §6.3)</a></li>
+          <li class="toc-p-3"><a href="#23-fundamental-architecture-concerns-iso-42010-64">2.3 Fundamental Architecture Concerns (ISO 42010 §6.4)</a></li>
+          <li class="toc-p-3"><a href="#24-architecture-aspects-iso-42010-65">2.4 Architecture Aspects (ISO 42010 §6.5)</a></li>
+          <li class="toc-p-2"><a href="#3-architecture-conceptualization-trade-off-evaluation-iso-15288-644bc">3. Architecture Conceptualization &amp; Trade-Off Evaluation (ISO 15288 §6.4.4b–c)</a></li>
+          <li class="toc-p-3"><a href="#31-candidate-architectures-weighted-selection">3.1 Candidate Architectures &amp; Weighted Selection</a></li>
+          <li class="toc-p-3"><a href="#32-alignment-with-related-architectures">3.2 Alignment with Related Architectures</a></li>
+          <li class="toc-p-2"><a href="#4-architecture-description-framework-viewpoints-model-kinds-iso-42010-66-7-8">4. Architecture Description Framework, Viewpoints &amp; Model Kinds (ISO 42010 §6.6, §7, §8)</a></li>
+          <li class="toc-p-3"><a href="#41-tailored-adf-adls-rationale-iso-42010-7-6102">4.1 Tailored ADF, ADLs &amp; Rationale (ISO 42010 §7 &amp; §6.10.2)</a></li>
+          <li class="toc-p-3"><a href="#42-architecture-viewpoint-specifications-iso-42010-66-81">4.2 Architecture Viewpoint Specifications (ISO 42010 §6.6 &amp; §8.1)</a></li>
+          <li class="toc-p-2"><a href="#5-architecture-views-view-components-iso-42010-6768">5. Architecture Views &amp; View Components (ISO 42010 §6.7–6.8)</a></li>
+          <li class="toc-p-3"><a href="#51-view-01-v10-context-boundary-view-governed-by-vp-01">5.1 VIEW-01 (v1.0) — Context &amp; Boundary View (Governed by VP-01)</a></li>
+          <li class="toc-p-3"><a href="#52-view-02-v10-functional-behavioural-view-governed-by-vp-02">5.2 VIEW-02 (v1.0) — Functional &amp; Behavioural View (Governed by VP-02)</a></li>
+          <li class="toc-p-3"><a href="#53-view-03-v10-logical-subsystem-decomposition-view-governed-by-vp-03">5.3 VIEW-03 (v1.0) — Logical &amp; Subsystem Decomposition View (Governed by VP-03)</a></li>
+          <li class="toc-p-3"><a href="#54-view-04-v10-electrical-power-safety-interlock-view-governed-by-vp-04">5.4 VIEW-04 (v1.0) — Electrical, Power &amp; Safety Interlock View (Governed by VP-04)</a></li>
+          <li class="toc-p-3"><a href="#55-view-05-v10-physical-mechanical-thermal-spatial-view-governed-by-vp-05">5.5 VIEW-05 (v1.0) — Physical, Mechanical &amp; Thermal Spatial View (Governed by VP-05)</a></li>
+          <li class="toc-p-3"><a href="#56-view-06-v10-interface-data-protocol-view-governed-by-vp-06">5.6 VIEW-06 (v1.0) — Interface &amp; Data Protocol View (Governed by VP-06)</a></li>
+          <li class="toc-p-2"><a href="#6-architecture-correspondences-consistency-analysis-iso-42010-69">6. Architecture Correspondences &amp; Consistency Analysis (ISO 42010 §6.9)</a></li>
+          <li class="toc-p-3"><a href="#61-known-inconsistencies-691">6.1 Known Inconsistencies (§6.9.1)</a></li>
+          <li class="toc-p-3"><a href="#62-correspondence-methods-compliance-status-693">6.2 Correspondence Methods &amp; Compliance Status (§6.9.3)</a></li>
+          <li class="toc-p-3"><a href="#63-ad-element-correspondence-matrix-692">6.3 AD Element Correspondence Matrix (§6.9.2)</a></li>
+          <li class="toc-p-2"><a href="#7-architecture-decision-records-rationale-adrs-iso-42010-610">7. Architecture Decision Records &amp; Rationale — ADRs (ISO 42010 §6.10)</a></li>
+          <li class="toc-p-3"><a href="#adr-01-hybrid-pcb-architecture-arch-hyb-01-2-onboard-2-external-uniform-load-cell-afes">ADR-01 — Hybrid PCB Architecture (ARCH-HYB-01: 2 Onboard + 2 External Uniform Load-Cell AFEs)</a></li>
+          <li class="toc-p-3"><a href="#adr-02-native-dual-ttl-rs-485-dynamixel-20-bus-on-esp32-s3-mainboard">ADR-02 — Native Dual TTL &amp; RS-485 Dynamixel 2.0 Bus on ESP32-S3 Mainboard</a></li>
+          <li class="toc-p-3"><a href="#adr-03-hardware-enforced-e-stop-100-ms-independent-thermal-cutoff">ADR-03 — Hardware-Enforced E-Stop (≤ 100 ms) &amp; Independent Thermal Cutoff</a></li>
+          <li class="toc-p-3"><a href="#adr-04-dual-mode-actuation-12-v-dynamixel-3-a4988-stepstick-sockets-3-nc-limits">ADR-04 — Dual-Mode Actuation (12 V Dynamixel + 3× A4988 StepStick Sockets + 3× NC Limits)</a></li>
+          <li class="toc-p-3"><a href="#adr-05-autonomous-24-h-esp32-s3-repetitive-engine-onboard-microsd-multi-persona-host-suite">ADR-05 — Autonomous ≤ 24 h ESP32-S3 Repetitive Engine, Onboard microSD &amp; Multi-Persona Host Suite</a></li>
+          <li class="toc-p-3"><a href="#adr-06-polarized-xt30-12-v-5-a-nom-power-inlet-hand-crimpable-jst-connector-standard">ADR-06 — Polarized XT30 12 V (5 A nom.) Power Inlet &amp; Hand-Crimpable JST Connector Standard</a></li>
+          <li class="toc-p-2"><a href="#8-design-definition-bridge-cdr-readiness-iso-15288-645">8. Design Definition Bridge &amp; CDR Readiness (ISO 15288 §6.4.5)</a></li>
+          <li class="toc-p-3"><a href="#81-design-element-realization-summary-des-elm-0106">8.1 Design Element Realization Summary (DES-ELM-01–06)</a></li>
+          <li class="toc-p-3"><a href="#82-cdr-gate-criteria-pdr-baseline-sign-off">8.2 CDR Gate Criteria &amp; PDR Baseline Sign-Off</a></li>
+          <li class="toc-p-2"><a href="#appendix-a-isoiecieee-420102022-conformance-checklist">Appendix A: ISO/IEC/IEEE 42010:2022 Conformance Checklist</a></li>
+          </ul>
+        </nav>
+
+        <div id="doc-content" class="doc-content">
+<h2 id="1-architecture-description-identification-overview-iso-42010-61">1. Architecture Description Identification &amp; Overview (ISO 42010 §6.1)</h2>
+<h3 id="11-entity-of-interest-eoi-scope-boundary">1.1 Entity of Interest (EoI) &amp; Scope Boundary</h3>
+<ul>
+<li><strong>Entity of Interest (EoI):</strong> <strong>Configurable Force Bench (CFB)</strong> — a portable, modular, multi-axis force-displacement and thermal-cycled characterization instrument for BRAIN Robotics Lab and collaborating VISTEC research groups.</li>
+<li><strong>Included Inside EoI:</strong> Portable <code>2060</code> aluminum extrusion frame (<code>≤ 400 × 400 × 400 mm</code>), 2× linear leadscrew stages (<code>150 mm</code> travel, <code>1 mm/rev</code>, <code>≤ 10 mm/s</code>) + 1× rotary stage (<code>±180°</code>), 3× Normally-Closed (NC) axis limit switches, <strong>2 onboard + 2 external identical-capability load-cell amplifier channels</strong> (<code>≥ HX711</code>-equivalent <code>10 Hz</code> baseline, targeting <code>≥ 100 Hz</code>), modular <code>Ambient (20–40 °C) to 120 °C</code> (<code>≤ 30 W</code>) custom PCB heating stage, custom <code>ESP32-S3</code> Controller PCB (<code>CFB-MAIN-v1</code>) with polarized <code>XT30</code> <code>12 V</code> inlet, dual <code>TTL</code>/<code>RS-485</code> <code>Dynamixel 2.0</code> buses, <code>3× A4988</code> StepStick sockets, onboard <code>microSD</code> logger, hardware E-Stop interlock, <code>JST</code> harnesses, embedded firmware (<code>cfb-fw</code>), and multi-persona host suite (<code>Python API</code>, <code>Python GUI</code>, Zero-Install <code>WebSerial</code>/<code>WebBLE</code> Web UI).</li>
+<li><strong>Excluded (External Environment):</strong> External regulated <code>12 V DC</code> (<code>5 A</code> nominal) adapter/SMPSU on <code>220 VAC 50 Hz</code> lab mains, Host PC/browser OS, test specimens and external Sensors Under Test (e.g., <code>STM32</code>-based <code>TLV</code> 3-axis magnetic sensor), and user-specific 3D-printed custom fixtures (interfacing via SoI-defined <code>M3</code>/<code>M5</code> datum).</li>
+</ul>
+<h3 id="12-expected-environment">1.2 Expected Environment</h3>
+<ul>
+<li><strong>Operational Environment:</strong> Indoor climate-controlled robotics laboratory benchtop (BRAIN Robotics Lab, IST, VISTEC), <code>20–40 °C</code> ambient temperature, non-condensing humidity, powered from <code>220 VAC 50 Hz</code> mains via an external <code>12 V DC, 5 A</code> supply. Supports both attended sensor calibration and unattended repetitive adhesive thermal-fatigue cycles lasting <strong>up to <code>24 hours</code> per sample</strong>.</li>
+<li><strong>Development &amp; Production Environment:</strong> <code>EasyEDA</code> (ECAD) → <code>JLCPCB</code> (PCB fabrication/PCBA), <code>Onshape</code> (MCAD) → in-house FDM/SLA 3D printing, GitHub version control, and lab bench verification instruments (oscilloscope, digital multimeter, calibration weights).</li>
+</ul>
+<h3 id="13-intended-purpose-milestones-conformance-claim">1.3 Intended Purpose, Milestones &amp; Conformance Claim</h3>
+<ul>
+<li><strong>Intended Purpose:</strong> (1) Guide detailed EasyEDA PCB, Onshape MCAD, <code>ESP32-S3</code> firmware, and host software implementation; (2) serve as the formal <strong>Week-1 PDR baseline</strong> for approval by <strong>Prof. Poramate Manoonpong</strong>; and (3) establish stable, documented <code>M3</code>/<code>M5</code> mechanical, <code>JST</code>/<code>XT30</code> electrical, and <code>Dynamixel 2.0</code> expansion interfaces for current and future VISTEC researchers.</li>
+<li><strong>Key Governance Milestones:</strong></li>
+<li><strong>PDR (Architecture Freeze):</strong> Week 1 (<code>~2026-12-12</code>)</li>
+<li><strong>CDR (EasyEDA / Onshape Freeze &amp; <code>JLCPCB</code> Order):</strong> Week 2 (<code>~2026-12-19</code>)</li>
+<li><strong>Working Verified Bench:</strong> Month 1 (<code>~2027-01-05</code>)</li>
+<li><strong>Multi-Project Adoption:</strong> Within 6 months</li>
+<li><strong>Conformance Claim (ISO/IEC/IEEE 42010:2022 Clause 4 &amp; Annex C.6):</strong> This Architecture Description conforms to <strong>ISO/IEC/IEEE 42010:2022 Clause 6</strong> (AD Specification) and <strong>Clause 8</strong> (Viewpoint and Model Kind Specifications) without tailoring, and satisfies <strong>ISO/IEC/IEEE 15288:2023 Clause 6.4.4</strong> (System Architecture Definition) and <strong>Clause 6.4.5</strong> (Design Definition bridge).</li>
+</ul>
+<hr>
+<h2 id="2-stakeholders-perspectives-concerns-aspects-iso-42010-6265">2. Stakeholders, Perspectives, Concerns &amp; Aspects (ISO 42010 §6.2–6.5)</h2>
+<h3 id="21-fundamental-stakeholders-impacts-constraints-iso-42010-62">2.1 Fundamental Stakeholders, Impacts &amp; Constraints (ISO 42010 §6.2)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Stakeholder ID</th>
+<th style="text-align: left;">Stakeholder Group &amp; Representatives</th>
+<th style="text-align: left;">Life Cycle Role(s)</th>
+<th style="text-align: left;">Architectural Impact (Current &amp; Future)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="strs.html#stk-01"><span class="id-badge">STK-01</span></a></td>
+<td style="text-align: left;">Sensor Calibration Users (P'Harn, Meng, Gem)</td>
+<td style="text-align: left;">Operator, End User</td>
+<td style="text-align: left;">Eliminates fragile jumpers &amp; external UTD2; unifies <code>STM32</code> <code>TLV</code> 3-axis magnetic SUT &amp; actuators on native <code>Dynamixel 2.0</code> bus.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="strs.html#stk-02"><span class="id-badge">STK-02</span></a></td>
+<td style="text-align: left;">Adhesive / Thermal User (Pizza, VISTEC MSE)</td>
+<td style="text-align: left;">Operator, End User</td>
+<td style="text-align: left;">Enables zero-install <code>WebSerial</code>/<code>WebBLE</code> control and <code>≤ 24 h</code> autonomous <code>Ambient–120 °C</code> (<code>≤ 30 W</code>) fatigue cycling with <code>microSD</code> CSV logs.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="strs.html#stk-03"><span class="id-badge">STK-03</span></a></td>
+<td style="text-align: left;">Upcoming Users (Aon, Lian, Soft Robotics)</td>
+<td style="text-align: left;">Future End User</td>
+<td style="text-align: left;">Provides <code>Python API</code> (Aon), <code>Python GUI</code> (Lian), <code>M3</code>/<code>M5</code> fixture templates, and <code>3× A4988</code> stepper + 2 external AFE expansion ports.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="strs.html#stk-04"><span class="id-badge">STK-04</span></a></td>
+<td style="text-align: left;">System Owner / Lab PI (Prof. Poramate Manoonpong)</td>
+<td style="text-align: left;">Acquirer, Approver</td>
+<td style="text-align: left;">Ensures <code>≤ 10,000 THB/set</code> affordability, multi-year lab reuse, and hardware-enforced electrical/thermal safety.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="strs.html#stk-05"><span class="id-badge">STK-05</span></a></td>
+<td style="text-align: left;">Developer &amp; Maintainer (Dhamdhawach Horsuwan)</td>
+<td style="text-align: left;">Architect, Developer, Maintainer</td>
+<td style="text-align: left;">Simplifies PCB/CAD maintenance via <code>EasyEDA</code>/<code>Onshape</code>/<code>JLCPCB</code>, hand-crimpable <code>JST</code>, socketed <code>A4988</code>, and uniform 4-ch load-cell AFE circuits.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="strs.html#stk-06"><span class="id-badge">STK-06</span></a></td>
+<td style="text-align: left;">Lab Safety &amp; Facilities (VISTEC Safety Officer)</td>
+<td style="text-align: left;">Regulator, Disposer</td>
+<td style="text-align: left;">Enforces hardware E-Stop (<code>≤ 100 ms</code>), <code>12 V</code> low-voltage safety (no internal mains), thermal cutoff (<code>~135–150 °C</code>), and IP20 enclosure.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="strs.html#stk-07"><span class="id-badge">STK-07</span></a></td>
+<td style="text-align: left;">External Suppliers (<code>JLCPCB</code>, COTS Vendors)</td>
+<td style="text-align: left;">Supplier</td>
+<td style="text-align: left;">Requires manufacturable 4-layer DFM design using multi-sourced COTS components.</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Known Resource Limitations &amp; Constraints (§6.2):</strong> Incremental BOM + PCB budget capped at <strong><code>10,000 THB</code> per set</strong>; single primary developer (Dhamdhawach Horsuwan); compressed 1-week PDR / 1-week CDR / 1-month realization schedule.</li>
+<li><strong>Non-Conformances (§6.2):</strong> None. All ISO/IEC/IEEE 42010:2022 Clause 6 &amp; 8 provisions are addressed (verified in <a href="#appendix-a-isoiecieee-420102022-conformance-checklist">Appendix A</a>).</li>
+</ul>
+<h3 id="22-stakeholder-perspectives-iso-42010-63">2.2 Stakeholder Perspectives (ISO 42010 §6.3)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Perspective ID</th>
+<th style="text-align: left;">Stakeholder Perspective</th>
+<th style="text-align: left;">Associated Stakeholders</th>
+<th style="text-align: left;">Resulting Concerns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a id="persp-01"></a><span class="id-badge">PERSP-01</span></td>
+<td style="text-align: left;">Operational &amp; User Experience</td>
+<td style="text-align: left;"><a href="strs.html#stk-01"><code>STK-01</code></a>, <a href="strs.html#stk-02"><code>STK-02</code></a>, <a href="strs.html#stk-03"><code>STK-03</code></a></td>
+<td style="text-align: left;"><a href="#conc-01"><code>CONC-01</code></a>, <a href="#conc-02"><code>CONC-02</code></a>, <a href="#conc-03"><code>CONC-03</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="persp-02"></a><span class="id-badge">PERSP-02</span></td>
+<td style="text-align: left;">Logical &amp; Functional Control</td>
+<td style="text-align: left;"><a href="strs.html#stk-01"><code>STK-01</code></a>–<a href="strs.html#stk-05"><code>STK-05</code></a></td>
+<td style="text-align: left;"><a href="#conc-02"><code>CONC-02</code></a>, <a href="#conc-03"><code>CONC-03</code></a>, <a href="#conc-04"><code>CONC-04</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="persp-03"></a><span class="id-badge">PERSP-03</span></td>
+<td style="text-align: left;">Electrical &amp; Signal Integrity</td>
+<td style="text-align: left;"><a href="strs.html#stk-05"><code>STK-05</code></a></td>
+<td style="text-align: left;"><a href="#conc-01"><code>CONC-01</code></a>, <a href="#conc-04"><code>CONC-04</code></a>, <a href="#conc-05"><code>CONC-05</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="persp-04"></a><span class="id-badge">PERSP-04</span></td>
+<td style="text-align: left;">Mechanical, Spatial &amp; Thermal</td>
+<td style="text-align: left;"><a href="strs.html#stk-01"><code>STK-01</code></a>, <a href="strs.html#stk-02"><code>STK-02</code></a>, <a href="strs.html#stk-05"><code>STK-05</code></a></td>
+<td style="text-align: left;"><a href="#conc-02"><code>CONC-02</code></a>, <a href="#conc-04"><code>CONC-04</code></a>, <a href="#conc-06"><code>CONC-06</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="persp-05"></a><span class="id-badge">PERSP-05</span></td>
+<td style="text-align: left;">Safety &amp; System Assurance</td>
+<td style="text-align: left;"><a href="strs.html#stk-04"><code>STK-04</code></a>, <a href="strs.html#stk-06"><code>STK-06</code></a></td>
+<td style="text-align: left;"><a href="#conc-04"><code>CONC-04</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="persp-06"></a><span class="id-badge">PERSP-06</span></td>
+<td style="text-align: left;">Development, Cost &amp; Maintainability</td>
+<td style="text-align: left;"><a href="strs.html#stk-04"><code>STK-04</code></a>, <a href="strs.html#stk-05"><code>STK-05</code></a>, <a href="strs.html#stk-07"><code>STK-07</code></a></td>
+<td style="text-align: left;"><a href="#conc-01"><code>CONC-01</code></a>, <a href="#conc-02"><code>CONC-02</code></a>, <a href="#conc-06"><code>CONC-06</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="23-fundamental-architecture-concerns-iso-42010-64">2.3 Fundamental Architecture Concerns (ISO 42010 §6.4)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Concern ID</th>
+<th style="text-align: center;">Priority</th>
+<th style="text-align: left;">Fundamental Concern (Interrogative Form per §6.4 Note 3)</th>
+<th style="text-align: left;">Stakeholders Holding Concern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a id="conc-01"></a><span class="id-badge">CONC-01</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><strong>Reliability &amp; Integration:</strong> How does the architecture eliminate loose jumpers, breakout boards, and external UTD2 adapters while ensuring robust lab operation?</td>
+<td style="text-align: left;"><a href="strs.html#stk-01"><code>STK-01</code></a>–<a href="strs.html#stk-05"><code>STK-05</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="conc-02"></a><span class="id-badge">CONC-02</span></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><strong>Modularity &amp; Flexibility:</strong> How can researchers swap fixtures (<code>M3</code>/<code>M5</code>), actuators (<code>12 V</code> Dynamixel or <code>3× A4988</code> steppers), interchangeable load cells (<code>2</code> onboard + <code>2</code> external), and Pizza's <code>30 W</code> heater without redesigning the core PCB?</td>
+<td style="text-align: left;"><a href="strs.html#stk-01"><code>STK-01</code></a>, <a href="strs.html#stk-02"><code>STK-02</code></a>, <a href="strs.html#stk-03"><code>STK-03</code></a>, <a href="strs.html#stk-05"><code>STK-05</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="conc-03"></a><span class="id-badge">CONC-03</span></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><strong>24-Hour Autonomy &amp; Multi-Persona Usability:</strong> How does the system guarantee zero data loss during <code>≤ 24 h</code> repetitive thermal-fatigue cycles while serving Python API (Aon), Python GUI (Lian), and Zero-Install WebSerial/WebBLE (Pizza) users?</td>
+<td style="text-align: left;"><a href="strs.html#stk-01"><code>STK-01</code></a>, <a href="strs.html#stk-02"><code>STK-02</code></a>, <a href="strs.html#stk-03"><code>STK-03</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="conc-04"></a><span class="id-badge">CONC-04</span></td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><strong>Safety &amp; Fault Tolerance:</strong> How are physical E-Stop (<code>≤ 100 ms</code>), 3-axis limit/100% overload halt (<code>≤ 50 ms</code>), and <code>120 °C</code> thermal runaway protection guaranteed independent of host PC or firmware hangs?</td>
+<td style="text-align: left;"><a href="strs.html#stk-02"><code>STK-02</code></a>, <a href="strs.html#stk-04"><code>STK-04</code></a>, <a href="strs.html#stk-05"><code>STK-05</code></a>, <a href="strs.html#stk-06"><code>STK-06</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="conc-05"></a><span class="id-badge">CONC-05</span></td>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><strong>Analog Signal Integrity:</strong> How are microvolt-level load-cell signals (<code>≥ 10 Hz</code> baseline, <code>≥ 100 Hz</code> target) protected from stepper, <code>RS-485</code>, and <code>30 W</code> heater PWM switching noise?</td>
+<td style="text-align: left;"><a href="strs.html#stk-01"><code>STK-01</code></a>, <a href="strs.html#stk-03"><code>STK-03</code></a>, <a href="strs.html#stk-05"><code>STK-05</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="conc-06"></a><span class="id-badge">CONC-06</span></td>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;"><strong>Affordability, Portability &amp; Serviceability:</strong> How does the system stay within <code>10,000 THB/set</code>, fit a portable <code>≤ 400 × 400 × 400 mm</code> <code>2060</code> cube, and achieve <code>≤ 15 min</code> fixture swap and <code>≤ 30 min</code> fault recovery?</td>
+<td style="text-align: left;"><a href="strs.html#stk-04"><code>STK-04</code></a>, <a href="strs.html#stk-05"><code>STK-05</code></a>, <a href="strs.html#stk-07"><code>STK-07</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="24-architecture-aspects-iso-42010-65">2.4 Architecture Aspects (ISO 42010 §6.5)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Aspect ID</th>
+<th style="text-align: left;">Aspect Name</th>
+<th style="text-align: left;">Character of EoI Captured</th>
+<th style="text-align: left;">Related Concerns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a id="asp-01"></a><span class="id-badge">ASP-01</span></td>
+<td style="text-align: left;">Structural</td>
+<td style="text-align: left;">Decomposition into mechanical, electrical, firmware, and software subsystems (<code>ARCH-ENT-01</code>–<code>07</code>).</td>
+<td style="text-align: left;"><a href="#conc-01"><code>CONC-01</code></a>, <a href="#conc-02"><code>CONC-02</code></a>, <a href="#conc-06"><code>CONC-06</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="asp-02"></a><span class="id-badge">ASP-02</span></td>
+<td style="text-align: left;">Functional</td>
+<td style="text-align: left;">System functions (<code>F1</code>–<code>F6</code>) and allocation of <code>SYS-*</code> requirements across MCU and host tiers.</td>
+<td style="text-align: left;"><a href="#conc-02"><code>CONC-02</code></a>, <a href="#conc-03"><code>CONC-03</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="asp-03"></a><span class="id-badge">ASP-03</span></td>
+<td style="text-align: left;">Behavioural (State &amp; Timing)</td>
+<td style="text-align: left;">Operational modes, <code>≤ 24 h</code> repetitive thermal-fatigue state machine, and deterministic safety timing (<code>≤ 50 ms</code> / <code>≤ 100 ms</code>).</td>
+<td style="text-align: left;"><a href="#conc-03"><code>CONC-03</code></a>, <a href="#conc-04"><code>CONC-04</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="asp-04"></a><span class="id-badge">ASP-04</span></td>
+<td style="text-align: left;">Connectivity &amp; Interface</td>
+<td style="text-align: left;">Physical connectors (<code>XT30</code>, <code>JST</code>, <code>USB-C</code>), buses (<code>TTL</code>/<code>RS-485</code> <code>Dynamixel 2.0</code>, <code>A4988</code>, <code>SPI</code>/<code>I2C</code>), and 9 ICDs (<code>DES-ICD-01</code>–<code>09</code>).</td>
+<td style="text-align: left;"><a href="#conc-01"><code>CONC-01</code></a>, <a href="#conc-02"><code>CONC-02</code></a>, <a href="#conc-05"><code>CONC-05</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="asp-05"></a><span class="id-badge">ASP-05</span></td>
+<td style="text-align: left;">Power &amp; Safety</td>
+<td style="text-align: left;"><code>12 V 5 A</code> power distribution, switched vs. always-on rails, hardwired E-Stop relay, analog/digital GND partitioning, thermal cutoff.</td>
+<td style="text-align: left;"><a href="#conc-04"><code>CONC-04</code></a>, <a href="#conc-05"><code>CONC-05</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="asp-06"></a><span class="id-badge">ASP-06</span></td>
+<td style="text-align: left;">Thermal &amp; Physical Spatial</td>
+<td style="text-align: left;"><code>2060</code> portable cube (<code>≤ 400³ mm</code>), <code>150 mm</code> linear &amp; <code>±180°</code> rotary envelopes, <code>M3</code>/<code>M5</code> fixture datum, and <code>PEEK</code>/<code>PTFE</code>/<code>FR-4</code> <code>120 °C</code> standoffs.</td>
+<td style="text-align: left;"><a href="#conc-02"><code>CONC-02</code></a>, <a href="#conc-04"><code>CONC-04</code></a>, <a href="#conc-06"><code>CONC-06</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="asp-07"></a><span class="id-badge">ASP-07</span></td>
+<td style="text-align: left;">Informational &amp; Data</td>
+<td style="text-align: left;">Onboard <code>microSD</code> FATFS CSV schema, <code>WebSerial</code>/<code>WebBLE</code>/Python telemetry framing, and calibration metadata.</td>
+<td style="text-align: left;"><a href="#conc-03"><code>CONC-03</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="3-architecture-conceptualization-trade-off-evaluation-iso-15288-644bc">3. Architecture Conceptualization &amp; Trade-Off Evaluation (ISO 15288 §6.4.4b–c)</h2>
+<h3 id="31-candidate-architectures-weighted-selection">3.1 Candidate Architectures &amp; Weighted Selection</h3>
+<p>Four candidate architectures within preferred solution class <a href="brs.html#bma-sol-03"><code>BMA-SOL-03</code></a> were synthesized and evaluated against five weighted criteria (provisional weights pending Week-1 PDR sign-off):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Evaluation Criterion</th>
+<th style="text-align: center;">Weight</th>
+<th style="text-align: center;"><code>ARCH-CAND-01</code> (All-in-One PCB)</th>
+<th style="text-align: center;"><code>ARCH-CAND-02</code> (Pure Remote Daughterboards)</th>
+<th style="text-align: center;"><a id="arch-hyb-01"></a><code>ARCH-HYB-01</code> (Hybrid: 2 Onboard + 2 External Uniform AFEs)</th>
+<th style="text-align: center;"><code>ARCH-CAND-03</code> (SBC + HAT)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;" class="wrap-col">Analog Signal Integrity (Noise Immunity)</td>
+<td style="text-align: center;">25%</td>
+<td style="text-align: center;">3 (Long analog leads)</td>
+<td style="text-align: center;">5 (AFE next to cell)</td>
+<td style="text-align: center;"><strong>5</strong> (Isolated onboard AFEs + 2 identical remote AFE modules)</td>
+<td style="text-align: center;">3 (SBC noise)</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col">Modularity &amp; Maintainability</td>
+<td style="text-align: center;">25%</td>
+<td style="text-align: center;">3 (Fixed onboard only)</td>
+<td style="text-align: center;">4 (Always needs daughterboards)</td>
+<td style="text-align: center;"><strong>5</strong> (Dynamixel + <code>3× A4988</code> + 2 Int + 2 Ext AFEs)</td>
+<td style="text-align: center;">4 (OS maintenance)</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col">Development Effort &amp; Simplicity</td>
+<td style="text-align: center;">20%</td>
+<td style="text-align: center;">5 (1 PCB)</td>
+<td style="text-align: center;">4 (Multiple boards)</td>
+<td style="text-align: center;"><strong>4</strong> (Identical AFE circuit replicated onboard &amp; remote)</td>
+<td style="text-align: center;">2 (Linux + HAT)</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col">Reliability &amp; Deterministic Safety</td>
+<td style="text-align: center;">20%</td>
+<td style="text-align: center;">4 (<code>ESP32-S3</code> RT loop)</td>
+<td style="text-align: center;">4 (<code>ESP32-S3</code> RT loop)</td>
+<td style="text-align: center;"><strong>5</strong> (<code>ESP32-S3</code> <code>24 h</code> standalone + <code>microSD</code> + HW E-Stop)</td>
+<td style="text-align: center;">3 (Non-RT OS)</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col">Cost (<code>≤ 10,000 THB/set</code>)</td>
+<td style="text-align: center;">10%</td>
+<td style="text-align: center;">5 (Lowest)</td>
+<td style="text-align: center;">4 (Extra boards)</td>
+<td style="text-align: center;"><strong>5</strong> (Fits <code>10,000 THB</code> <code>JLCPCB</code> budget)</td>
+<td style="text-align: center;">3 (SBC cost)</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col"><strong>Weighted Score (out of 5.00)</strong></td>
+<td style="text-align: center;"><strong>100%</strong></td>
+<td style="text-align: center;"><strong>3.80</strong></td>
+<td style="text-align: center;"><strong>4.30</strong></td>
+<td style="text-align: center;"><strong>4.80 (Selected)</strong></td>
+<td style="text-align: center;"><strong>3.05</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32-alignment-with-related-architectures">3.2 Alignment with Related Architectures</h3>
+<p><code>ARCH-HYB-01</code> aligns directly with: (1) <strong>Dynamixel Protocol 2.0/1.0</strong> (<code>TTL</code> and <code>RS-485</code>) shared by both 12 V actuators and the lab's <code>STM32</code>-based <code>TLV</code> 3-axis magnetic SUT; (2) <strong>StepStick <code>A4988</code></strong> socket pinout standard; (3) <strong><code>2060</code> aluminum extrusion</strong> &amp; <code>M3</code>/<code>M5</code> fixture CAD templates in <code>Onshape</code>; and (4) <strong>W3C <code>WebSerial</code>/<code>WebBLE</code></strong> browser APIs and BRAIN Robotics Lab Python workflows.</p>
+<hr>
+<h2 id="4-architecture-description-framework-viewpoints-model-kinds-iso-42010-66-7-8">4. Architecture Description Framework, Viewpoints &amp; Model Kinds (ISO 42010 §6.6, §7, §8)</h2>
+<h3 id="41-tailored-adf-adls-rationale-iso-42010-7-6102">4.1 Tailored ADF, ADLs &amp; Rationale (ISO 42010 §7 &amp; §6.10.2)</h3>
+<ul>
+<li><strong>Architecture Description Framework (ADF):</strong> Lightweight tailored ISO/IEC/IEEE 42010:2022 + 15288:2023 multi-viewpoint framework (6 viewpoints + 5 correspondence methods). <em>Rationale:</em> Avoids heavyweight enterprise ADF overhead (DoDAF/UAF) while providing full Clause 6 &amp; 8 conformance within the 1-month lab build schedule.</li>
+<li><strong>Architecture Description Languages (ADLs) &amp; Model Kinds (§8.2):</strong></li>
+<li><code>MK-01</code> <strong>Mermaid Block / Flowchart Diagrams (<code>v1.0</code>):</strong> Context boundaries, subsystem topology, and power/safety interlock chains.</li>
+<li><code>MK-02</code> <strong>Mermaid State Machine Diagrams (<code>v1.0</code>):</strong> Operational modes, <code>≤ 24 h</code> repetitive fatigue cycling, and safety fault transitions.</li>
+<li><code>MK-03</code> <strong>Structured Allocation &amp; ICD Tables (<code>v1.0</code>):</strong> Formal requirement-to-entity allocation, connector/protocol ICDs, power budgets, and correspondences.</li>
+<li><code>MK-04</code> <strong>ECAD / MCAD Reference Artifacts (<code>EasyEDA</code> / <code>Onshape</code>, <code>v1.0</code>):</strong> Schematics, 4-layer layout, and <code>400³ mm</code> 3D envelope verification.</li>
+</ul>
+<h3 id="42-architecture-viewpoint-specifications-iso-42010-66-81">4.2 Architecture Viewpoint Specifications (ISO 42010 §6.6 &amp; §8.1)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">VP ID (Ver.)</th>
+<th style="text-align: left;">Viewpoint Name</th>
+<th style="text-align: left;">Perspectives (§6.3)</th>
+<th style="text-align: left;">Concerns Framed (§6.4)</th>
+<th style="text-align: left;">Aspects (§6.5)</th>
+<th style="text-align: left;">Stakeholders (§6.2)</th>
+<th style="text-align: left;">Model Kinds &amp; Legends (§8.2)</th>
+<th style="text-align: left;">View Methods (§8.3) &amp; Correspondences</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a id="vp-01"></a><code>VP-01</code> (<code>v1.0</code>)</td>
+<td style="text-align: left;">Context &amp; Boundary Viewpoint</td>
+<td style="text-align: left;"><code>PERSP-01</code>, <code>PERSP-05</code></td>
+<td style="text-align: left;"><code>CONC-01</code>, <code>CONC-04</code>, <code>CONC-06</code></td>
+<td style="text-align: left;"><code>ASP-01</code>, <code>ASP-04</code></td>
+<td style="text-align: left;"><code>STK-01</code>–<code>STK-06</code></td>
+<td style="text-align: left;"><code>MK-01</code> (Context Diagram + Legend), <code>MK-03</code> (Boundary Flow Table)</td>
+<td style="text-align: left;"><em>Construct:</em> From <code>SyRS</code> §2. <em>Analyse:</em> Boundary completeness check (<code>CM-03</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="vp-02"></a><code>VP-02</code> (<code>v1.0</code>)</td>
+<td style="text-align: left;">Functional &amp; Behavioural Viewpoint</td>
+<td style="text-align: left;"><code>PERSP-01</code>, <code>PERSP-02</code></td>
+<td style="text-align: left;"><code>CONC-03</code>, <code>CONC-04</code></td>
+<td style="text-align: left;"><code>ASP-02</code>, <code>ASP-03</code></td>
+<td style="text-align: left;"><code>STK-01</code>–<code>STK-05</code></td>
+<td style="text-align: left;"><code>MK-02</code> (State Machine + Legend), <code>MK-03</code> (MCU/Host Partitioning Table)</td>
+<td style="text-align: left;"><em>Construct:</em> From <code>F1</code>–<code>F6</code> &amp; <code>SC-01</code>–<code>07</code>. <em>Analyse:</em> Fault-transition &amp; <code>24 h</code> disconnect survival check.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="vp-03"></a><code>VP-03</code> (<code>v1.0</code>)</td>
+<td style="text-align: left;">Logical &amp; Subsystem Decomposition Viewpoint</td>
+<td style="text-align: left;"><code>PERSP-02</code>, <code>PERSP-06</code></td>
+<td style="text-align: left;"><code>CONC-01</code>, <code>CONC-02</code>, <code>CONC-06</code></td>
+<td style="text-align: left;"><code>ASP-01</code>, <code>ASP-02</code></td>
+<td style="text-align: left;"><code>STK-04</code>, <code>STK-05</code>, <code>STK-07</code></td>
+<td style="text-align: left;"><code>MK-01</code> (Subsystem Diagram + Legend), <code>MK-03</code> (SyRS Allocation Matrix)</td>
+<td style="text-align: left;"><em>Construct:</em> From <code>ARCH-HYB-01</code>. <em>Analyse:</em> 100% <code>SYS-*</code> allocation check (<code>CM-02</code>, <code>CM-05</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="vp-04"></a><code>VP-04</code> (<code>v1.0</code>)</td>
+<td style="text-align: left;">Electrical, Power &amp; Safety Interlock Viewpoint</td>
+<td style="text-align: left;"><code>PERSP-03</code>, <code>PERSP-05</code></td>
+<td style="text-align: left;"><code>CONC-04</code>, <code>CONC-05</code></td>
+<td style="text-align: left;"><code>ASP-05</code></td>
+<td style="text-align: left;"><code>STK-04</code>, <code>STK-05</code>, <code>STK-06</code></td>
+<td style="text-align: left;"><code>MK-01</code> (Power/Safety Tree + Legend), <code>MK-03</code> (Power Budget &amp; Safety Barrier Table)</td>
+<td style="text-align: left;"><em>Construct:</em> From <code>XT30</code> <code>12 V 5 A</code> budget. <em>Analyse:</em> Single-point-of-failure &amp; GND-split review (<code>CM-04</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="vp-05"></a><code>VP-05</code> (<code>v1.0</code>)</td>
+<td style="text-align: left;">Physical, Mechanical &amp; Thermal Spatial Viewpoint</td>
+<td style="text-align: left;"><code>PERSP-04</code>, <code>PERSP-06</code></td>
+<td style="text-align: left;"><code>CONC-02</code>, <code>CONC-04</code>, <code>CONC-06</code></td>
+<td style="text-align: left;"><code>ASP-06</code></td>
+<td style="text-align: left;"><code>STK-01</code>, <code>STK-02</code>, <code>STK-05</code></td>
+<td style="text-align: left;"><code>MK-03</code> (Spatial &amp; Thermal Isolation Table), <code>MK-04</code> (<code>Onshape</code> <code>2060</code> CAD)</td>
+<td style="text-align: left;"><em>Construct:</em> From <code>400³ mm</code> envelope &amp; <code>120 °C</code> heater. <em>Analyse:</em> Clearance &amp; <code>T_g</code> thermal margin check.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="vp-06"></a><code>VP-06</code> (<code>v1.0</code>)</td>
+<td style="text-align: left;">Interface &amp; Data Protocol Viewpoint</td>
+<td style="text-align: left;"><code>PERSP-01</code>, <code>PERSP-03</code>, <code>PERSP-06</code></td>
+<td style="text-align: left;"><code>CONC-01</code>, <code>CONC-02</code>, <code>CONC-03</code>, <code>CONC-05</code></td>
+<td style="text-align: left;"><code>ASP-04</code>, <code>ASP-07</code></td>
+<td style="text-align: left;"><code>STK-01</code>–<code>STK-05</code>, <code>STK-07</code></td>
+<td style="text-align: left;"><code>MK-03</code> (9-Item ICD Table &amp; <code>microSD</code> CSV Schema)</td>
+<td style="text-align: left;"><em>Construct:</em> From <code>DES-ICD-01</code>–<code>09</code>. <em>Analyse:</em> Connector keying, bandwidth &amp; <code>24 h</code> storage budget check (<code>CM-03</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="5-architecture-views-view-components-iso-42010-6768">5. Architecture Views &amp; View Components (ISO 42010 §6.7–6.8)</h2>
+<h3 id="51-view-01-v10-context-boundary-view-governed-by-vp-01">5.1 <a id="view-01"></a><code>VIEW-01</code> (<code>v1.0</code>) — Context &amp; Boundary View <em>(Governed by <a href="#vp-01"><code>VP-01</code></a>)</em></h3>
+<div class="mermaid">
+flowchart LR
+    PSU_EXT["External 12V 5A DC PSU\n(220VAC 50Hz Mains)"]
+    HOST["Host Client\n(Python API / GUI / WebSerial & WebBLE)"]
+    OP["Human Operator\n(STK-01, STK-02, STK-03)"]
+    SUT["Specimen & External SUT\n(e.g., STM32 TLV 3-Axis Mag Sensor)"]
+    FIX["User 3D-Printed Fixtures\n(M3/M5 Custom Mounts)"]
+
+    CFB["Configurable Force Bench (EoI)\nPortable 2060 Cube <= 400x400x400 mm\nAmbient 20-40 C · Autonomous <= 24h"]
+
+    PSU_EXT ==>|"XT30 12V DC 5A\n(+ Barrel Adapter Option)"| CFB
+    OP ==>|"Physical E-Stop /\n<=15m Fixture Swap"| CFB
+    OP -->|"Scripts / GUI / Browser"| HOST
+    HOST <-->|"USB-C (WebSerial/CDC)\nor BLE (WebBLE)"| CFB
+    CFB <-->|"Dynamixel 2.0 (TTL/RS-485)\n+ Mechanical Force/Heat"| SUT
+    FIX ---|"M3/M5 Datum Interface"| CFB
+
+</div>
+<ul>
+<li><strong>Legend (<code>VIEW-01</code>):</strong> Double arrow (<code>==&gt;</code>) = power or hardwired human safety interaction; solid arrow (<code>--&gt;</code>/<code>&lt;--&gt;</code>) = data/command flow; dashed/plain link (<code>---</code>) = standardized mechanical datum interface.</li>
+<li><strong>Known Issues (<code>VIEW-01</code>):</strong> None. Boundary aligns 100% with <a href="syrs.html#2-system-functional-boundary-external-flows"><code>SyRS</code> §2</a>.</li>
+</ul>
+<hr>
+<h3 id="52-view-02-v10-functional-behavioural-view-governed-by-vp-02">5.2 <a id="view-02"></a><code>VIEW-02</code> (<code>v1.0</code>) — Functional &amp; Behavioural View <em>(Governed by <a href="#vp-02"><code>VP-02</code></a>)</em></h3>
+<div class="mermaid">
+stateDiagram-v2
+    [*] --> Idle : Power On (12V XT30)
+    Idle --> Homing : Home Cmd
+    Homing --> Ready : All 3x NC Limits Verified
+    Homing --> Fault_Safe : Limit Timeout / E-Stop
+    Ready --> Manual_Jog : Jog / Tare Cmd
+    Manual_Jog --> Ready : Stop
+    Ready --> Auto_Sweep : Start 2D/3D Profile
+    Auto_Sweep --> Ready : Profile Complete
+    Ready --> Auto_24h_Fatigue : Start Repetitive Thermal Test
+    state Auto_24h_Fatigue {
+        [*] --> Heat_Up : 30W Heater ON (to 120 C)
+        Heat_Up --> Load_Cycle : Setpoint Reached
+        Load_Cycle --> Cool_Down : Pull/Load Logged to microSD
+        Cool_Down --> Heat_Up : Ambient Reached & Sample Intact
+        Cool_Down --> [*] : Adhesive Failure Detected / Max Cycles
+    }
+    Auto_24h_Fatigue --> Ready : Run Complete (CSV Flushed)
+    Auto_Sweep --> Fault_Safe : Force >=100% / Limit / E-Stop
+    Auto_24h_Fatigue --> Fault_Safe : Over-Temp (>125 C) / Open Thermistor / Force >=100% / E-Stop
+    Manual_Jog --> Fault_Safe : Limit / Force >=100% / E-Stop
+    Fault_Safe --> Idle : E-Stop Released & Explicit Reset
+
+</div>
+<ul>
+<li><strong>Real-Time Control-Loop Partitioning (<code>VIEW-02</code> View Component):</strong></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Control / Data Function</th>
+<th style="text-align: left;">Assigned Execution Tier</th>
+<th style="text-align: left;">Deterministic Timing / Autonomy Guarantee</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;" class="wrap-col">Stepper pulse generation (<code>3× A4988</code>), <code>Dynamixel 2.0</code> polling &amp; 3-axis homing</td>
+<td style="text-align: left;"><code>ESP32-S3</code> Core 1 (<code>cfb-fw</code>)</td>
+<td style="text-align: left;">Real-time motion independent of Host PC OS jitter.</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col"><code>3×</code> NC limit switches &amp; <code>≥ 100%</code> load-cell overload halt</td>
+<td style="text-align: left;"><code>ESP32-S3</code> Core 1 (<code>cfb-fw</code>)</td>
+<td style="text-align: left;"><code>≤ 50 ms</code> motion halt even if Host PC disconnects.</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col">Hardware E-Stop &amp; <code>~135–150 °C</code> thermal cutoff</td>
+<td style="text-align: left;">Hardware Interlock (<code>ARCH-ENT-06</code>)</td>
+<td style="text-align: left;"><code>≤ 100 ms</code> power cut independent of MCU firmware.</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col"><code>≤ 24 h</code> repetitive thermal-fatigue state machine (<code>Amb–120 °C</code>), PID &amp; <code>microSD</code> CSV logging</td>
+<td style="text-align: left;"><code>ESP32-S3</code> Core 0 (<code>cfb-fw</code>)</td>
+<td style="text-align: left;">Survives laptop sleep, USB unplug, or browser close with zero data loss.</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col">High-level trajectory scripting, live plots &amp; log download</td>
+<td style="text-align: left;">Host Suite (<code>ARCH-ENT-07</code>)</td>
+<td style="text-align: left;">Python API (Aon), Python GUI (Lian), Zero-Install <code>WebSerial</code>/<code>WebBLE</code> (Pizza).</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Legend (<code>VIEW-02</code>):</strong> Rounded rectangles = operational states; composite box = autonomous <code>ESP32-S3</code> repetitive fatigue loop; arrows = event-driven transitions.</li>
+<li><strong>Known Issues (<code>VIEW-02</code>):</strong> Exact <code>ESP-IDF / FreeRTOS</code> vs. <code>Arduino-ESP32</code> build framework and <code>500 ms</code> hardware watchdog timeout to be locked at Week-2 CDR.</li>
+</ul>
+<hr>
+<h3 id="53-view-03-v10-logical-subsystem-decomposition-view-governed-by-vp-03">5.3 <a id="view-03"></a><code>VIEW-03</code> (<code>v1.0</code>) — Logical &amp; Subsystem Decomposition View <em>(Governed by <a href="#vp-03"><code>VP-03</code></a>)</em></h3>
+<div class="mermaid">
+flowchart LR
+    subgraph External["External Entities"]
+        DC["12V 5A DC PSU via XT30\n(+ Barrel Adapter Option)"]
+        PC["Host Client\n(Python API / GUI / WebSerial & WebBLE)"]
+        OP["Human Operator"]
+        SUT["Specimen / TLV 3-Axis Mag SUT\n(STM32 · Dynamixel 2.0 TTL/RS-485)"]
+    end
+
+    subgraph SoI["Configurable Force Bench (ARCH-HYB-01)"]
+        PSU["ARCH-ENT-06\nXT30 Power & Hardware E-Stop"]
+        MB["ARCH-ENT-04\nESP32-S3 Mainboard + microSD"]
+        MOT["ARCH-ENT-02\n3-DOF Stages (Dyn + 3x A4988 + 3x Limits)"]
+        AFE["ARCH-ENT-03\n4-Ch Uniform Load-Cell AFEs (2 Int + 2 Ext)"]
+        THM["ARCH-ENT-05\nModular 30W/120C Thermal Stage"]
+        MECH["ARCH-ENT-01\nPortable 2060 Frame & M3/M5 Datum"]
+    end
+
+    DC ==> PSU
+    OP ==>|"E-Stop"| PSU
+    OP -->|"Control"| PC
+    PC <-->|"USB-C WebSerial / WebBLE"| MB
+    PSU ==>|"Always-On Logic + Analog LDO"| MB
+    PSU ==>|"E-Stop Switched 12V"| MOT
+    PSU ==>|"E-Stop Switched 12V (<=30W)"| THM
+    MB <-->|"TTL/RS-485 + 3x Stepper + 3x Limits"| MOT
+    MB <-->|"2x Onboard + 2x External Uniform AFEs"| AFE
+    MB <-->|"PWM + Thermistor"| THM
+    MB <-->|"Dynamixel 2.0 (TTL & RS-485)"| SUT
+    MOT --- MECH
+    AFE --- MECH
+    THM --- MECH
+    MECH ---|"M3/M5 Mechanical Load"| SUT
+
+</div>
+<ul>
+<li><strong>Architectural Entities &amp; 100% SyRS Requirement Allocation (<code>VIEW-03</code> View Component):</strong></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Entity ID</th>
+<th style="text-align: left;">Architectural Entity</th>
+<th style="text-align: left;">Allocated System Requirements (<code>SyRS</code>)</th>
+<th style="text-align: left;">Mapped Design Elements (§6.4.5)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="syrs.html#arch-ent-01"><span class="id-badge">ARCH-ENT-01</span></a></td>
+<td style="text-align: left;">Portable <code>2060</code> Aluminum Frame &amp; <code>M3</code>/<code>M5</code> Fixtures</td>
+<td style="text-align: left;"><a href="syrs.html#sys-perf-04"><code>SYS-PERF-04</code></a>, <a href="syrs.html#sys-const-02"><code>SYS-CONST-02</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#des-elm-04"><code>DES-ELM-04</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="syrs.html#arch-ent-02"><span class="id-badge">ARCH-ENT-02</span></a></td>
+<td style="text-align: left;">3-DOF Dual-Mode Actuation (Dynamixel + <code>3× A4988</code> + <code>3×</code> Limits)</td>
+<td style="text-align: left;"><a href="syrs.html#sys-func-01"><code>SYS-FUNC-01</code></a>, <a href="syrs.html#sys-func-02"><code>SYS-FUNC-02</code></a>, <a href="syrs.html#sys-perf-01"><code>SYS-PERF-01</code></a>, <a href="syrs.html#sys-perf-02"><code>SYS-PERF-02</code></a>, <a href="syrs.html#sys-const-01"><code>SYS-CONST-01</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#des-elm-04"><code>DES-ELM-04</code></a>, <a href="syrs.html#des-elm-01"><code>DES-ELM-01</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="syrs.html#arch-ent-03"><span class="id-badge">ARCH-ENT-03</span></a></td>
+<td style="text-align: left;">Uniform 4-Ch Force Sensing (<code>2</code> Onboard + <code>2</code> External AFEs)</td>
+<td style="text-align: left;"><a href="syrs.html#sys-func-03"><code>SYS-FUNC-03</code></a>, <a href="syrs.html#sys-perf-03"><code>SYS-PERF-03</code></a>, <a href="syrs.html#sys-const-03"><code>SYS-CONST-03</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#des-elm-02"><code>DES-ELM-02</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="syrs.html#arch-ent-04"><span class="id-badge">ARCH-ENT-04</span></a></td>
+<td style="text-align: left;"><code>ESP32-S3</code> Core PCB, <code>microSD</code> Logger &amp; Autonomous Firmware</td>
+<td style="text-align: left;"><a href="syrs.html#sys-func-01"><code>SYS-FUNC-01</code></a>–<a href="syrs.html#sys-func-04"><code>SYS-FUNC-04</code></a>, <a href="syrs.html#sys-int-01"><code>SYS-INT-01</code></a>–<a href="syrs.html#sys-int-04"><code>SYS-INT-04</code></a>, <a href="syrs.html#sys-qual-02"><code>SYS-QUAL-02</code></a>, <a href="syrs.html#sys-qual-05"><code>SYS-QUAL-05</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#des-elm-01"><code>DES-ELM-01</code></a>, <a href="syrs.html#des-elm-05"><code>DES-ELM-05</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="syrs.html#arch-ent-05"><span class="id-badge">ARCH-ENT-05</span></a></td>
+<td style="text-align: left;">Modular <code>Ambient–120 °C</code> (<code>≤ 30 W</code>) Repetitive Thermal Stage</td>
+<td style="text-align: left;"><a href="syrs.html#sys-func-04"><code>SYS-FUNC-04</code></a>, <a href="syrs.html#sys-perf-05"><code>SYS-PERF-05</code></a>, <a href="syrs.html#sys-qual-03"><code>SYS-QUAL-03</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#des-elm-03"><code>DES-ELM-03</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="syrs.html#arch-ent-06"><span class="id-badge">ARCH-ENT-06</span></a></td>
+<td style="text-align: left;"><code>XT30</code> <code>12 V</code> Power Distribution &amp; Hardware E-Stop Interlock</td>
+<td style="text-align: left;"><a href="syrs.html#sys-int-03"><code>SYS-INT-03</code></a>, <a href="syrs.html#sys-qual-01"><code>SYS-QUAL-01</code></a>, <a href="syrs.html#sys-qual-03"><code>SYS-QUAL-03</code></a>, <a href="syrs.html#sys-qual-04"><code>SYS-QUAL-04</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#des-elm-01"><code>DES-ELM-01</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="syrs.html#arch-ent-07"><span class="id-badge">ARCH-ENT-07</span></a></td>
+<td style="text-align: left;">Multi-Persona Host Suite (<code>Python API</code>, <code>GUI</code>, <code>WebSerial</code>/<code>WebBLE</code>)</td>
+<td style="text-align: left;"><a href="syrs.html#sys-func-02"><code>SYS-FUNC-02</code></a>, <a href="syrs.html#sys-func-03"><code>SYS-FUNC-03</code></a>, <a href="syrs.html#sys-int-01"><code>SYS-INT-01</code></a>, <a href="syrs.html#sys-qual-05"><code>SYS-QUAL-05</code></a></td>
+<td style="text-align: left;"><a href="syrs.html#des-elm-06"><code>DES-ELM-06</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Known Issues (<code>VIEW-03</code>):</strong> None — all 18 <code>SYS-*</code> requirements are allocated (<code>CM-02</code> holds).</li>
+</ul>
+<hr>
+<h3 id="54-view-04-v10-electrical-power-safety-interlock-view-governed-by-vp-04">5.4 <a id="view-04"></a><code>VIEW-04</code> (<code>v1.0</code>) — Electrical, Power &amp; Safety Interlock View <em>(Governed by <a href="#vp-04"><code>VP-04</code></a>)</em></h3>
+<div class="mermaid">
+flowchart TB
+    IN["XT30 12V DC 5A Input\n(+ Reverse-Polarity & Main Fuse)"]
+    ESTOP["HARDWIRED LATCHING NC E-STOP\n(Relay / High-Side Switch <= 100 ms)"]
+
+    subgraph Switched["E-Stop Switched 12V Power Domain"]
+        DYN["12V Dynamixel Bus\n(Dual TTL & RS-485 · Fused)"]
+        STP["3x A4988 VMOT Rail\n(100 uF Bulk Caps · Fused)"]
+        HTR["30W (2.5A) PCB Heater MOSFET\n+ Inline Thermal Cutoff (135-150 C)\n+ Hot-Surface LED (>50 C)"]
+    end
+
+    subgraph AlwaysOn["Always-On Protected Logic & Analog Domains"]
+        BUCK["12V -> 5V -> 3.3V Buck/LDO\n(ESP32-S3, microSD, Transceivers, USB-C)"]
+        ALDO["Isolated / Filtered Analog LDO\n(Low-Noise Excitation for 2 Int + 2 Ext AFEs\nStar-Connected AGND/DGND)"]
+    end
+
+    IN ==> ESTOP
+    IN ==> BUCK
+    BUCK ==> ALDO
+    ESTOP ==> DYN
+    ESTOP ==> STP
+    ESTOP ==> HTR
+
+</div>
+<ul>
+<li><strong>12 V Power Budget &amp; Safety Barrier Summary (<code>VIEW-04</code> View Component):</strong></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Rail / Load</th>
+<th style="text-align: center;">Nominal Voltage</th>
+<th style="text-align: center;">Max Current / Power</th>
+<th style="text-align: left;">Protection &amp; Safety Barrier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Main Input (<code>XT30</code>)</td>
+<td style="text-align: center;"><code>12 V DC</code></td>
+<td style="text-align: center;"><code>5 A</code> nom. (<code>60 W</code>; connector <code>≥ 15 A</code>)</td>
+<td style="text-align: left;">Reverse-polarity protection + main fuse (<code>≥ 25%</code> margin).</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col">Pizza's PCB Heater (<code>DES-ELM-03</code>)</td>
+<td style="text-align: center;"><code>12 V DC</code></td>
+<td style="text-align: center;"><code>2.5 A</code> (<code>≤ 30 W</code>)</td>
+<td style="text-align: left;">E-Stop cut + MOSFET (<code>≥ 5 A</code> rated) + inline <code>135–150 °C</code> thermal cutoff + <code>&gt; 125 °C</code> / open-thermistor firmware trip + <code>&gt; 50 °C</code> LED.</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col">3-DOF Actuators (Dynamixel / <code>3× A4988</code>)</td>
+<td style="text-align: center;"><code>12 V DC</code></td>
+<td style="text-align: center;"><code>~1.5–2.0 A</code> (high gear reduction)</td>
+<td style="text-align: left;">E-Stop cut + per-rail fuse + <code>100 µF</code> VMOT caps + <code>3×</code> NC limit switches &amp; <code>100%</code> load-cell halt (<code>≤ 50 ms</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col">Logic (<code>ESP32-S3</code>, <code>microSD</code>, Transceivers)</td>
+<td style="text-align: center;"><code>5 V</code> / <code>3.3 V</code></td>
+<td style="text-align: center;"><code>~0.5 A</code> (<code>≤ 2.5 W</code>)</td>
+<td style="text-align: left;">Always-on during E-Stop for fault logging &amp; USB/BLE telemetry; USB-C ESD protection.</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col">Analog Load-Cell AFEs (<code>2 Int + 2 Ext</code>)</td>
+<td style="text-align: center;"><code>3.3 V</code> / <code>5 V</code></td>
+<td style="text-align: center;"><code>&lt; 0.1 A</code></td>
+<td style="text-align: left;">Dedicated low-noise LDO + analog/digital ground partitioning (4-layer PCB).</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Known Issues (<code>VIEW-04</code>):</strong> Exact 24-bit <code>≥ 100 Hz</code> ADC IC (<code>CS1237</code> / <code>ADS1232</code> / <code>NAU7802</code> / <code>ADS1256</code> vs. <code>HX711-80Hz</code>) and 4-layer stackup to be finalized in <code>EasyEDA</code> at CDR.</li>
+</ul>
+<hr>
+<h3 id="55-view-05-v10-physical-mechanical-thermal-spatial-view-governed-by-vp-05">5.5 <a id="view-05"></a><code>VIEW-05</code> (<code>v1.0</code>) — Physical, Mechanical &amp; Thermal Spatial View <em>(Governed by <a href="#vp-05"><code>VP-05</code></a>)</em></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Spatial / Thermal Zone</th>
+<th style="text-align: left;">Specification</th>
+<th style="text-align: left;">Architectural Constraint &amp; Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;" class="wrap-col">Overall Frame Envelope</td>
+<td style="text-align: left;"><code>2060</code> aluminum extrusion cube <code>≤ 400 × 400 × 400 mm</code></td>
+<td style="text-align: left;">Portable benchtop footprint; modelled and clearance-checked in <code>Onshape</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col">Kinematic Travel Envelope</td>
+<td style="text-align: left;">2× linear (<code>150 mm</code>, <code>1 mm/rev</code> leadscrew, <code>≤ 10 mm/s</code>) + 1× rotary (<code>±180°</code>)</td>
+<td style="text-align: left;">3× NC limit switches mounted at axis home/travel limits (<code>DES-ICD-05</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col">Fixture Mounting Datum</td>
+<td style="text-align: left;">Standardized <code>M3</code> &amp; <code>M5</code> bolted grid on <code>2060</code> frame &amp; carriages</td>
+<td style="text-align: left;">Documented <code>Onshape</code> CAD template (<code>DES-ICD-08</code>); enables <code>≤ 15 min</code> fixture swap (<code>STR-04</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col">Thermal Isolation Zone (<code>120 °C</code>)</td>
+<td style="text-align: left;">Pizza's <code>≤ 30 W</code> PCB heater (<code>Ambient 20–40 °C → 120 °C</code>)</td>
+<td style="text-align: left;"><strong><code>PEEK</code> / <code>PTFE</code> / <code>FR-4</code> thermal-barrier standoffs</strong> maintain <code>≥ 20 °C</code> margin below <code>PLA</code>/<code>PETG</code> <code>T_g</code> and isolate load cell from thermal drift.</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col">Electronics Enclosure</td>
+<td style="text-align: left;">3D-printed / laser-cut <code>IP20</code> finger-safe housing</td>
+<td style="text-align: left;">Panel-mount access for <code>XT30</code>, <code>USB-C</code>, <code>microSD</code> slot, status/hot-surface LEDs, and latching NC E-Stop.</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Known Issues (<code>VIEW-05</code>):</strong> Final <code>Onshape</code> interference and thermal-standoff verification scheduled for Week-2 CDR (<code>TODO-09</code>).</li>
+</ul>
+<hr>
+<h3 id="56-view-06-v10-interface-data-protocol-view-governed-by-vp-06">5.6 <a id="view-06"></a><code>VIEW-06</code> (<code>v1.0</code>) — Interface &amp; Data Protocol View <em>(Governed by <a href="#vp-06"><code>VP-06</code></a>)</em></h3>
+<ul>
+<li><strong>Complete 9-Item Interface Control Definition (<code>DES-ICD-01</code>–<code>09</code>):</strong> Refer to <a href="syrs.html#83-preliminary-interface-control-definitions-icds"><code>SyRS</code> §8.3</a> — all 9 interfaces (<code>DES-ICD-01</code> USB-C/<code>WebSerial</code>/<code>WebBLE</code>, <code>DES-ICD-02</code> Dual <code>TTL</code>/<code>RS-485</code> Dynamixel, <code>DES-ICD-03</code> 2 Onboard + 2 External Uniform Load-Cell AFEs, <code>DES-ICD-04</code> <code>30 W</code> PCB Heater + Thermistor, <code>DES-ICD-05</code> <code>3×</code> NC Limit Switches, <code>DES-ICD-06</code> <code>XT30</code> <code>12 V 5 A</code> + E-Stop, <code>DES-ICD-07</code> <code>STM32</code> <code>TLV</code> SUT via <code>Dynamixel 2.0</code>, <code>DES-ICD-08</code> <code>M3</code>/<code>M5</code> Mechanical Datum, <code>DES-ICD-09</code> <code>3× A4988</code> Stepper Motor Headers) are governed by this view.</li>
+<li><strong>Data &amp; <code>microSD</code> Storage Schema:</strong></li>
+<li>Unified CSV columns: <code>timestamp_ms, cycle_id, state, pos_x_mm, pos_y_mm, rot_deg, force_ch1_N, force_ch2_N, force_ch3_N, force_ch4_N, temp_C, sut_bx, sut_by, sut_bz, fault_flags</code></li>
+<li>24-hour storage sizing: <code>100 Hz × 64 B/row × 86,400 s ≈ 553 MB / 24 h</code> (fits easily on any standard <code>8–32 GB</code> FAT32 <code>microSD</code> card with periodic flush).</li>
+<li><strong>Known Issues (<code>VIEW-06</code>):</strong> Exact binary vs. JSON framing for <code>WebSerial</code>/<code>WebBLE</code> live streaming to be finalized in <code>cfb-fw</code> (<code>TODO-10</code>).</li>
+</ul>
+<hr>
+<h2 id="6-architecture-correspondences-consistency-analysis-iso-42010-69">6. Architecture Correspondences &amp; Consistency Analysis (ISO 42010 §6.9)</h2>
+<h3 id="61-known-inconsistencies-691">6.1 Known Inconsistencies (§6.9.1)</h3>
+<ul>
+<li><strong>Zero structural or allocation inconsistencies</strong> detected across <code>VIEW-01</code>–<code>VIEW-06</code>, <code>SyRS</code>, and <code>Design Definition</code>.</li>
+<li><em>Open Administrative Note:</em> Provisional trade-off weights (<code>25/25/20/20/10%</code> in §3.1 and <code>30/25/20/15/10%</code> in BRS) await formal Week-1 PDR confirmation with Prof. Poramate Manoonpong (<code>TODO-11</code>).</li>
+</ul>
+<h3 id="62-correspondence-methods-compliance-status-693">6.2 Correspondence Methods &amp; Compliance Status (§6.9.3)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Method ID</th>
+<th style="text-align: left;">Correspondence Rule (Method)</th>
+<th style="text-align: left;">Participating ADs / Elements</th>
+<th style="text-align: center;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a id="cm-01"></a><span class="id-badge">CM-01</span></td>
+<td style="text-align: left;">Every stakeholder concern (<code>CONC-01</code>–<code>06</code>) shall be framed by <code>≥ 1</code> viewpoint (<code>VP-01</code>–<code>06</code>) and addressed by <code>≥ 1</code> view (<code>VIEW-01</code>–<code>06</code>).</td>
+<td style="text-align: left;"><code>CFB-SAD-001</code> (<code>CONC</code>, <code>VP</code>, <code>VIEW</code>)</td>
+<td style="text-align: center;"><strong>Holds</strong> (6/6 covered)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="cm-02"></a><span class="id-badge">CM-02</span></td>
+<td style="text-align: left;">Every system requirement (<code>SYS-*</code> in <code>CFB-SyRS-001</code>) shall be allocated to <code>≥ 1</code> architectural entity (<code>ARCH-ENT-01</code>–<code>07</code>).</td>
+<td style="text-align: left;"><code>CFB-SyRS-001</code> ↔ <code>CFB-SAD-001</code></td>
+<td style="text-align: center;"><strong>Holds</strong> (18/18 allocated)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="cm-03"></a><span class="id-badge">CM-03</span></td>
+<td style="text-align: left;">Every external boundary flow in <code>VIEW-01</code> shall correspond to a defined interface in <code>VIEW-06</code> (<code>DES-ICD-01</code>–<code>09</code>).</td>
+<td style="text-align: left;"><code>VIEW-01</code> ↔ <code>VIEW-06</code></td>
+<td style="text-align: center;"><strong>Holds</strong> (9/9 matched)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="cm-04"></a><span class="id-badge">CM-04</span></td>
+<td style="text-align: left;">Every safety requirement (<code>SYS-QUAL-01</code>–<code>04</code>) shall correspond to a hardware or deterministic safety barrier in <code>VIEW-04</code> / <code>VIEW-02</code>.</td>
+<td style="text-align: left;"><code>CFB-SyRS-001</code> ↔ <code>VIEW-02</code>, <code>VIEW-04</code></td>
+<td style="text-align: center;"><strong>Holds</strong> (4/4 verified)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a id="cm-05"></a><span class="id-badge">CM-05</span></td>
+<td style="text-align: left;">Every architectural entity (<code>ARCH-ENT-01</code>–<code>07</code>) shall map to <code>≥ 1</code> realizable design element (<code>DES-ELM-01</code>–<code>06</code>) in ISO 15288 §6.4.5.</td>
+<td style="text-align: left;"><code>VIEW-03</code> ↔ <code>CFB-SAD-001</code> §8</td>
+<td style="text-align: center;"><strong>Holds</strong> (7/7 mapped)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="63-ad-element-correspondence-matrix-692">6.3 AD Element Correspondence Matrix (§6.9.2)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Concern</th>
+<th style="text-align: left;">Perspectives</th>
+<th style="text-align: left;">Governing Viewpoint(s)</th>
+<th style="text-align: left;">Architecture View(s)</th>
+<th style="text-align: left;">Governing ADRs</th>
+<th style="text-align: left;">Allocated Entities</th>
+<th style="text-align: left;">Verification Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="#conc-01"><span class="id-badge">CONC-01</span></a></td>
+<td style="text-align: left;"><code>PERSP-01</code>, <code>03</code>, <code>06</code></td>
+<td style="text-align: left;"><code>VP-01</code>, <code>VP-03</code>, <code>VP-06</code></td>
+<td style="text-align: left;"><code>VIEW-01</code>, <code>VIEW-03</code>, <code>VIEW-06</code></td>
+<td style="text-align: left;"><a href="#adr-02"><code>ADR-02</code></a>, <a href="#adr-06"><code>ADR-06</code></a></td>
+<td style="text-align: left;"><code>ARCH-ENT-04</code>, <code>06</code></td>
+<td style="text-align: left;"><code>CM-01</code>, <code>CM-03</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#conc-02"><span class="id-badge">CONC-02</span></a></td>
+<td style="text-align: left;"><code>PERSP-01</code>, <code>02</code>, <code>04</code>, <code>06</code></td>
+<td style="text-align: left;"><code>VP-03</code>, <code>VP-05</code>, <code>VP-06</code></td>
+<td style="text-align: left;"><code>VIEW-03</code>, <code>VIEW-05</code>, <code>VIEW-06</code></td>
+<td style="text-align: left;"><a href="#adr-01"><code>ADR-01</code></a>, <a href="#adr-04"><code>ADR-04</code></a></td>
+<td style="text-align: left;"><code>ARCH-ENT-01</code>, <code>02</code>, <code>03</code>, <code>05</code></td>
+<td style="text-align: left;"><code>CM-01</code>, <code>CM-02</code>, <code>CM-05</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#conc-03"><span class="id-badge">CONC-03</span></a></td>
+<td style="text-align: left;"><code>PERSP-01</code>, <code>02</code></td>
+<td style="text-align: left;"><code>VP-02</code>, <code>VP-06</code></td>
+<td style="text-align: left;"><code>VIEW-02</code>, <code>VIEW-06</code></td>
+<td style="text-align: left;"><a href="#adr-05"><code>ADR-05</code></a></td>
+<td style="text-align: left;"><code>ARCH-ENT-04</code>, <code>07</code></td>
+<td style="text-align: left;"><code>CM-01</code>, <code>CM-02</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#conc-04"><span class="id-badge">CONC-04</span></a></td>
+<td style="text-align: left;"><code>PERSP-02</code>, <code>03</code>, <code>04</code>, <code>05</code></td>
+<td style="text-align: left;"><code>VP-01</code>, <code>VP-02</code>, <code>VP-04</code>, <code>VP-05</code></td>
+<td style="text-align: left;"><code>VIEW-01</code>, <code>VIEW-02</code>, <code>VIEW-04</code>, <code>VIEW-05</code></td>
+<td style="text-align: left;"><a href="#adr-03"><code>ADR-03</code></a></td>
+<td style="text-align: left;"><code>ARCH-ENT-04</code>, <code>05</code>, <code>06</code></td>
+<td style="text-align: left;"><code>CM-04</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#conc-05"><span class="id-badge">CONC-05</span></a></td>
+<td style="text-align: left;"><code>PERSP-03</code></td>
+<td style="text-align: left;"><code>VP-04</code>, <code>VP-06</code></td>
+<td style="text-align: left;"><code>VIEW-04</code>, <code>VIEW-06</code></td>
+<td style="text-align: left;"><a href="#adr-01"><code>ADR-01</code></a></td>
+<td style="text-align: left;"><code>ARCH-ENT-03</code>, <code>04</code>, <code>06</code></td>
+<td style="text-align: left;"><code>CM-01</code>, <code>CM-05</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#conc-06"><span class="id-badge">CONC-06</span></a></td>
+<td style="text-align: left;"><code>PERSP-04</code>, <code>06</code></td>
+<td style="text-align: left;"><code>VP-01</code>, <code>VP-03</code>, <code>VP-05</code></td>
+<td style="text-align: left;"><code>VIEW-01</code>, <code>VIEW-03</code>, <code>VIEW-05</code></td>
+<td style="text-align: left;"><a href="#adr-01"><code>ADR-01</code></a>, <a href="#adr-06"><code>ADR-06</code></a></td>
+<td style="text-align: left;"><code>ARCH-ENT-01</code>, <code>04</code>, <code>06</code></td>
+<td style="text-align: left;"><code>CM-01</code>, <code>CM-05</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="7-architecture-decision-records-rationale-adrs-iso-42010-610">7. Architecture Decision Records &amp; Rationale — ADRs (ISO 42010 §6.10)</h2>
+<p>Every essential architecture decision is recorded below with unique ID, authority, linked concerns/elements, rejected alternatives, rationale, consequences, and inter-decision relationships per <strong>ISO/IEC/IEEE 42010:2022 §6.10.1 &amp; §6.10.2</strong>.</p>
+<h3 id="adr-01-hybrid-pcb-architecture-arch-hyb-01-2-onboard-2-external-uniform-load-cell-afes"><a id="adr-01"></a><code>ADR-01</code> — Hybrid PCB Architecture (<code>ARCH-HYB-01</code>: 2 Onboard + 2 External Uniform Load-Cell AFEs)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Status &amp; Date</strong></td>
+<td style="text-align: left;"><strong>Accepted (PDR Candidate)</strong> · 2026-12-11</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Decision Authority</strong></td>
+<td style="text-align: left;">Dhamdhawach Horsuwan (Architect) · Approver: Prof. Poramate Manoonpong</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Concerns &amp; Aspects</strong></td>
+<td style="text-align: left;"><a href="#conc-02"><code>CONC-02</code></a>, <a href="#conc-05"><code>CONC-05</code></a>, <a href="#conc-06"><code>CONC-06</code></a> · <code>ASP-01</code>, <code>ASP-04</code>, <code>ASP-05</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Affected Elements</strong></td>
+<td style="text-align: left;"><code>ARCH-ENT-03</code>, <code>ARCH-ENT-04</code>, <code>DES-ELM-01</code>, <code>DES-ELM-02</code>, <code>DES-ICD-03</code>, <code>SYS-PERF-03</code>, <code>SYS-CONST-03</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Decision Statement</strong></td>
+<td style="text-align: left;">Adopt hybrid architecture <code>ARCH-HYB-01</code>: integrate <strong>2 identical-capability load-cell amplifier channels directly on <code>CFB-MAIN-v1</code></strong> (isolated analog ground plane) AND expose <strong>2 keyed <code>JST</code> expansion ports for identical external remote AFE modules (<code>CFB-AFE-v1</code>)</strong>, all 4 channels meeting <code>≥ HX711</code>-equivalent (<code>≥ 10 Hz</code>) baseline capability and targeting <code>≥ 100 Hz</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col"><strong>Alternatives Rejected</strong></td>
+<td style="text-align: left;">(1) <em>All-in-one onboard only (<code>ARCH-CAND-01</code>):</em> Rejected because long analog bridge wires near stepper/heater cables pick up switching noise. (2) <em>External-only daughterboards (<code>ARCH-CAND-02</code>):</em> Rejected because simple single-cell experiments would always require extra external boards and harnesses. (3) <em>SBC + HAT (<code>ARCH-CAND-03</code>):</em> Rejected due to higher cost, OS overhead, and non-deterministic real-time safety.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Rationale</strong></td>
+<td style="text-align: left;">Replicating the exact same 24-bit bridge PGA/ADC circuit both onboard and on <code>CFB-AFE-v1</code> delivers compact plug-and-play operation for standard tests while enabling low-noise remote sensing beside moving stages or heated zones, with 100% shared firmware drivers and BOM parts within <code>10,000 THB/set</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col"><strong>Consequences &amp; Relations</strong></td>
+<td style="text-align: left;"><em>Requires</em> 4-layer PCB ground partitioning on <code>CFB-MAIN-v1</code>. <em>Compatible with</em> <code>ADR-02</code>, <code>ADR-06</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="adr-02-native-dual-ttl-rs-485-dynamixel-20-bus-on-esp32-s3-mainboard"><a id="adr-02"></a><code>ADR-02</code> — Native Dual <code>TTL</code> &amp; <code>RS-485</code> <code>Dynamixel 2.0</code> Bus on <code>ESP32-S3</code> Mainboard</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Status &amp; Date</strong></td>
+<td style="text-align: left;"><strong>Accepted (PDR Candidate)</strong> · 2026-12-11</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Decision Authority</strong></td>
+<td style="text-align: left;">Dhamdhawach Horsuwan (Architect) · Approver: Prof. Poramate Manoonpong</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Concerns &amp; Aspects</strong></td>
+<td style="text-align: left;"><a href="#conc-01"><code>CONC-01</code></a>, <a href="#conc-02"><code>CONC-02</code></a> · <code>ASP-04</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Affected Elements</strong></td>
+<td style="text-align: left;"><code>ARCH-ENT-02</code>, <code>ARCH-ENT-04</code>, <code>DES-ELM-01</code>, <code>DES-ICD-02</code>, <code>DES-ICD-07</code>, <code>SYS-CONST-01</code>, <code>SYS-INT-02</code>, <code>SYS-INT-04</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Decision Statement</strong></td>
+<td style="text-align: left;">Integrate both a <strong>Half-Duplex <code>TTL</code> transceiver</strong> (<code>74LVC2G241</code>/<code>74HC126</code>) and an <strong><code>RS-485</code> transceiver</strong> (<code>MAX485</code>/<code>THVD1450</code>) directly on <code>CFB-MAIN-v1</code> driven by <code>ESP32-S3</code> hardware UARTs on the E-Stop-switched <code>12 V</code> rail, permanently eliminating the external UTD2/U2D2 dongle and natively polling both <code>12 V</code> Dynamixel servos and the lab's <code>STM32</code>-based <code>TLV</code> 3-axis magnetic SUT.</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col"><strong>Alternatives Rejected</strong></td>
+<td style="text-align: left;">(1) <em>Retaining external UTD2 + USB hub:</em> Rejected — root cause of prototype setup clutter, intermittent USB disconnects, and inability for the MCU to enforce local safety halts. (2) <em>TTL-only bus:</em> Rejected — blocks <code>RS-485</code> Dynamixel motors and <code>RS-485</code> <code>TLV</code> magnetic sensor variants.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Rationale</strong></td>
+<td style="text-align: left;">Unifying actuators and <code>STM32</code> <code>TLV</code> SUTs on native onboard <code>Dynamixel 2.0</code> transceivers eliminates an external adapter, reduces cabling to a single host USB-C/BLE link, and enables MCU-synchronized force + position + magnetic telemetry.</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col"><strong>Consequences &amp; Relations</strong></td>
+<td style="text-align: left;"><em>Enables</em> <code>ADR-05</code> (autonomous MCU polling). <em>Constrained by</em> <code>ADR-03</code> (12 V actuator power cut on E-Stop).</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="adr-03-hardware-enforced-e-stop-100-ms-independent-thermal-cutoff"><a id="adr-03"></a><code>ADR-03</code> — Hardware-Enforced E-Stop (<code>≤ 100 ms</code>) &amp; Independent Thermal Cutoff</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Status &amp; Date</strong></td>
+<td style="text-align: left;"><strong>Accepted (PDR Candidate)</strong> · 2026-12-11</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Decision Authority</strong></td>
+<td style="text-align: left;">Dhamdhawach Horsuwan (Architect) · Approver: Prof. Poramate Manoonpong</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Concerns &amp; Aspects</strong></td>
+<td style="text-align: left;"><a href="#conc-04"><code>CONC-04</code></a> · <code>ASP-03</code>, <code>ASP-05</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Affected Elements</strong></td>
+<td style="text-align: left;"><code>ARCH-ENT-05</code>, <code>ARCH-ENT-06</code>, <code>DES-ELM-01</code>, <code>DES-ELM-03</code>, <code>DES-ICD-05</code>, <code>DES-ICD-06</code>, <code>SYS-QUAL-01</code>–<code>04</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Decision Statement</strong></td>
+<td style="text-align: left;">Enforce safety via independent hardware layers: (1) a panel-mount latching NC E-Stop directly interrupts the <code>12 V</code> actuator and <code>30 W</code> heater power rail (<code>≤ 100 ms</code>) while keeping <code>ESP32-S3</code> logic/USB/<code>microSD</code> alive; (2) an inline hardware thermal cutoff (<code>~135–150 °C</code>) + hot-surface LED (<code>&gt; 50 °C</code>) protects Pizza's <code>120 °C</code> PCB heater; and (3) <code>3×</code> Normally-Closed (NC) limit switches provide fail-safe broken-wire detection.</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col"><strong>Alternatives Rejected</strong></td>
+<td style="text-align: left;">(1) <em>Software-only E-Stop via Host PC/MCU:</em> Rejected — fails unsafely if MCU firmware or browser/host hangs during unattended <code>24 h</code> thermal runs. (2) <em>Cutting logic power on E-Stop:</em> Rejected — causes abrupt <code>microSD</code> corruption and prevents diagnostic fault reporting. (3) <em>Normally-Open (NO) limit switches:</em> Rejected — broken wire goes undetected until mechanical crash.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Rationale</strong></td>
+<td style="text-align: left;">Satisfies ISO 13850 fail-safe principles and protects lab personnel, load cells, and overnight specimens even under total software failure.</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col"><strong>Consequences &amp; Relations</strong></td>
+<td style="text-align: left;"><em>Constrains</em> <code>ADR-02</code>, <code>ADR-04</code>, <code>ADR-06</code> (all actuator/heater power must route through the E-Stop switched bus).</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="adr-04-dual-mode-actuation-12-v-dynamixel-3-a4988-stepstick-sockets-3-nc-limits"><a id="adr-04"></a><code>ADR-04</code> — Dual-Mode Actuation (<code>12 V</code> Dynamixel + <code>3× A4988</code> StepStick Sockets + <code>3×</code> NC Limits)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Status &amp; Date</strong></td>
+<td style="text-align: left;"><strong>Accepted (PDR Candidate)</strong> · 2026-12-11</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Decision Authority</strong></td>
+<td style="text-align: left;">Dhamdhawach Horsuwan (Architect) · Approver: Prof. Poramate Manoonpong</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Concerns &amp; Aspects</strong></td>
+<td style="text-align: left;"><a href="#conc-02"><code>CONC-02</code></a>, <a href="#conc-06"><code>CONC-06</code></a> · <code>ASP-01</code>, <code>ASP-04</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Affected Elements</strong></td>
+<td style="text-align: left;"><code>ARCH-ENT-02</code>, <code>ARCH-ENT-04</code>, <code>DES-ELM-01</code>, <code>DES-ELM-04</code>, <code>DES-ICD-05</code>, <code>DES-ICD-09</code>, <code>SYS-PERF-01</code>, <code>SYS-PERF-02</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Decision Statement</strong></td>
+<td style="text-align: left;">Provide <strong>both</strong> dual <code>TTL</code>/<code>RS-485</code> <code>Dynamixel</code> headers <strong>and</strong> <code>3×</code> socketed <code>A4988</code>-compatible StepStick stepper driver sockets (with <code>100 µF</code> bulk capacitors and <code>JST</code> 4-pin motor headers) plus <code>3×</code> dedicated NC axis limit-switch inputs on <code>CFB-MAIN-v1</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col"><strong>Alternatives Rejected</strong></td>
+<td style="text-align: left;">(1) <em>Dynamixel-only PCB:</em> Rejected — limits future linear/rotary builds that use economical NEMA stepper leadscrew stages. (2) <em>Soldered-down stepper driver ICs:</em> Rejected — harder to repair or upgrade (e.g., to <code>TMC2209</code>) within the <code>≤ 30 min</code> fault-recovery target.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Rationale</strong></td>
+<td style="text-align: left;">Standard StepStick sockets cost virtually zero BOM overhead when unpopulated, allow instant driver swap/upgrade without desoldering, and support both Dynamixel and stepper-driven <code>150 mm</code> (<code>1 mm/rev</code>, <code>≤ 10 mm/s</code>) linear and <code>±180°</code> rotary stages.</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col"><strong>Consequences &amp; Relations</strong></td>
+<td style="text-align: left;"><em>Requires</em> <code>ESP32-S3</code> GPIO allocation for <code>STEP</code>/<code>DIR</code>/<code>EN</code> and <code>3×</code> limit inputs. <em>Refines</em> <code>ADR-01</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="adr-05-autonomous-24-h-esp32-s3-repetitive-engine-onboard-microsd-multi-persona-host-suite"><a id="adr-05"></a><code>ADR-05</code> — Autonomous <code>≤ 24 h</code> <code>ESP32-S3</code> Repetitive Engine, Onboard <code>microSD</code> &amp; Multi-Persona Host Suite</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Status &amp; Date</strong></td>
+<td style="text-align: left;"><strong>Accepted (PDR Candidate)</strong> · 2026-12-11</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Decision Authority</strong></td>
+<td style="text-align: left;">Dhamdhawach Horsuwan (Architect) · Approver: Prof. Poramate Manoonpong</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Concerns &amp; Aspects</strong></td>
+<td style="text-align: left;"><a href="#conc-03"><code>CONC-03</code></a> · <code>ASP-02</code>, <code>ASP-03</code>, <code>ASP-07</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Affected Elements</strong></td>
+<td style="text-align: left;"><code>ARCH-ENT-04</code>, <code>ARCH-ENT-07</code>, <code>DES-ELM-01</code>, <code>DES-ELM-05</code>, <code>DES-ELM-06</code>, <code>DES-ICD-01</code>, <code>SYS-FUNC-02</code>, <code>SYS-QUAL-05</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Decision Statement</strong></td>
+<td style="text-align: left;">Execute repetitive heat-up / cool-down / mechanical loading fatigue cycles (<code>≤ 24 h</code>) <strong>autonomously on the <code>ESP32-S3</code></strong> with flushed CSV logging to an onboard <strong><code>microSD</code> slot</strong>, while exposing a unified protocol to three host personas: <strong>Python API</strong> (Aon), <strong>Python Desktop GUI</strong> (Lian), and <strong>Zero-Install Static Web App</strong> over <strong><code>WebSerial</code> (USB-C) &amp; <code>WebBLE</code></strong> (Pizza).</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col"><strong>Alternatives Rejected</strong></td>
+<td style="text-align: left;">(1) <em>Host-tethered browser/PC control loop:</em> Rejected — vulnerable to laptop sleep, OS updates, or USB hiccups during <code>24-hour</code> adhesive tests. (2) <em>Single-interface software (Python-only or Web-only):</em> Rejected — fails to serve both zero-install MSE materials users and Python-scripted robotics users.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Rationale</strong></td>
+<td style="text-align: left;">Decoupling long-duration test execution and CSV persistence from the host PC guarantees zero data loss (<code>SYS-QUAL-05</code>), while <code>ESP32-S3</code>'s native USB-CDC + BLE 5.0 supports all three user personas with no extra wireless module.</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col"><strong>Consequences &amp; Relations</strong></td>
+<td style="text-align: left;"><em>Requires</em> FAT32 <code>microSD</code> periodic flush &amp; clean power-fail file closure. <em>Enabled by</em> <code>ADR-02</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="adr-06-polarized-xt30-12-v-5-a-nom-power-inlet-hand-crimpable-jst-connector-standard"><a id="adr-06"></a><code>ADR-06</code> — Polarized <code>XT30</code> <code>12 V</code> (<code>5 A</code> nom.) Power Inlet &amp; Hand-Crimpable <code>JST</code> Connector Standard</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Status &amp; Date</strong></td>
+<td style="text-align: left;"><strong>Accepted (PDR Candidate)</strong> · 2026-12-11</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Decision Authority</strong></td>
+<td style="text-align: left;">Dhamdhawach Horsuwan (Architect) · Approver: Prof. Poramate Manoonpong</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Concerns &amp; Aspects</strong></td>
+<td style="text-align: left;"><a href="#conc-01"><code>CONC-01</code></a>, <a href="#conc-04"><code>CONC-04</code></a>, <a href="#conc-06"><code>CONC-06</code></a> · <code>ASP-04</code>, <code>ASP-05</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Affected Elements</strong></td>
+<td style="text-align: left;"><code>ARCH-ENT-06</code>, <code>DES-ELM-01</code>, <code>DES-ICD-02</code>–<code>07</code>, <code>DES-ICD-09</code>, <code>SYS-INT-03</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Decision Statement</strong></td>
+<td style="text-align: left;">Standardize main power input on a polarized <strong><code>XT30</code></strong> connector (<code>≥ 15 A</code> rated for <code>12 V, 5 A</code> nominal supply, with an optional <code>XT30</code>-to-DC-barrel-jack adapter cable) and all internal/external signal, sensor, limit-switch, and actuator harnesses on keyed, hand-crimpable <strong><code>JST</code></strong> connectors.</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col"><strong>Alternatives Rejected</strong></td>
+<td style="text-align: left;">(1) <em>DC barrel jack directly on PCB:</em> Rejected — prone to contact heating, loosening, and accidental pull-out at <code>5 A</code> continuous load. (2) <em>Internal 220 VAC mains PSU:</em> Rejected — adds high-voltage shock/regulatory hazard inside a compact portable lab enclosure. (3) <em>Pin headers / DuPont jumpers:</em> Rejected — root cause of current prototype unreliability.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Rationale</strong></td>
+<td style="text-align: left;">Eliminates loose wiring and power-connector overheating while allowing lab students to crimp replacement cables in minutes (<code>≤ 30 min</code> fault recovery, <code>MOS-02</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col"><strong>Consequences &amp; Relations</strong></td>
+<td style="text-align: left;"><em>Supports</em> <code>ADR-03</code> (safe low-voltage enclosure) and <code>CONC-06</code> (maintainability &amp; budget).</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="8-design-definition-bridge-cdr-readiness-iso-15288-645">8. Design Definition Bridge &amp; CDR Readiness (ISO 15288 §6.4.5)</h2>
+<h3 id="81-design-element-realization-summary-des-elm-0106">8.1 Design Element Realization Summary (<code>DES-ELM-01</code>–<code>06</code>)</h3>
+<ul>
+<li><strong>Design Workflow &amp; Evolution:</strong> <code>EasyEDA</code> schematics → ERC/peer review → 4-layer FR-4 PCB layout/DRC → <code>Onshape</code> <code>400³ mm</code> &amp; <code>120 °C</code> clearance review → Week-2 CDR → <code>JLCPCB</code> fabrication/PCBA → bring-up &amp; calibration. Uses multi-sourced <code>JLCPCB</code> COTS parts, socketed <code>A4988</code> drivers, and semantic versioning.</li>
+<li><strong>Mandated Engineering Margins:</strong> <code>≥ 25%</code> PSU/trace current margin (<code>XT30 ≥ 15 A</code> for <code>5 A</code> nominal rail), <code>≥ 2×</code> heater MOSFET rating (<code>≥ 5 A</code> for <code>2.5 A</code> <code>30 W</code> load), <code>≥ 20 °C</code> thermal margin below <code>PLA</code>/<code>PETG</code> <code>T_g</code> via <code>PEEK</code>/<code>PTFE</code>/<code>FR-4</code> standoffs.</li>
+<li><strong>NDI / COTS Reuse vs. Custom Build:</strong></li>
+<li><em>Reused NDI/COTS:</em> <code>2060</code> extrusions, <code>150 mm</code> (<code>1 mm/rev</code>) leadscrew stages, <code>12 V</code> Dynamixel / NEMA steppers + <code>A4988</code> modules, interchangeable single-axis load cells, external <code>12 V 5 A</code> PSU, <code>STM32</code> <code>TLV</code> 3-axis magnetic SUT.</li>
+<li><em>Custom Designed:</em> <code>CFB-MAIN-v1</code> PCB, <code>CFB-AFE-v1</code> remote AFE module, Pizza's <code>30 W</code> PCB heater interface, IP20 enclosure, <code>M3</code>/<code>M5</code> fixture datum plate, <code>cfb-fw</code>, and <code>cfb-host</code>.</li>
+</ul>
+<h3 id="82-cdr-gate-criteria-pdr-baseline-sign-off">8.2 CDR Gate Criteria &amp; PDR Baseline Sign-Off</h3>
+<ul>
+<li><strong>CDR Exit Criteria (Week 2, Pre-<code>JLCPCB</code> Order):</strong> (1) Zero <code>EasyEDA</code> ERC/DRC errors; (2) verified <code>12 V 5 A</code> power/thermal budget &amp; <code>120 °C</code> standoff clearance in <code>Onshape</code>; (3) <code>JLCPCB</code> BOM confirmed <code>≤ 10,000 THB/set</code>; (4) finalized ADC IC (<code>≥ 100 Hz</code> target), <code>ESP32-S3</code> firmware stack, and safety FMEA checklist.</li>
+<li><strong>PDR Architecture Sign-Off (<code>CFB-SAD-001</code>):</strong></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">Name</th>
+<th style="text-align: center;">Status</th>
+<th style="text-align: left;">Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;" class="wrap-col">System Architect / Project Owner</td>
+<td style="text-align: left;">Dhamdhawach Horsuwan</td>
+<td style="text-align: center;">Prepared (PDR Candidate)</td>
+<td style="text-align: left;">2026-12-11</td>
+</tr>
+<tr>
+<td style="text-align: left;" class="wrap-col">Approving Authority (Lab PI)</td>
+<td style="text-align: left;">Prof. Poramate Manoonpong</td>
+<td style="text-align: center;"><span class="info-needed-badge">INFO NEEDED: Week-1 PDR Sign-Off</span></td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="appendix-a-isoiecieee-420102022-conformance-checklist">Appendix A: ISO/IEC/IEEE 42010:2022 Conformance Checklist</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">ISO 42010:2022 Clause</th>
+<th style="text-align: left;">Normative Requirement Summary</th>
+<th style="text-align: left;">Location in <code>CFB-SAD-001</code></th>
+<th style="text-align: center;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>§6.1</strong></td>
+<td style="text-align: left;">Identify EoI, expected environment, intended purpose, version &amp; supplementary info</td>
+<td style="text-align: left;">Section 1 &amp; Header</td>
+<td style="text-align: center;"><strong>Conformant</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>§6.2</strong></td>
+<td style="text-align: left;">Identify fundamental stakeholders, impacts, resource limitations, non-conformances</td>
+<td style="text-align: left;">Section 2.1</td>
+<td style="text-align: center;"><strong>Conformant</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>§6.3</strong></td>
+<td style="text-align: left;">Identify stakeholder perspectives, associate with stakeholders &amp; resulting concerns</td>
+<td style="text-align: left;">Section 2.2 (<code>PERSP-01</code>–<code>06</code>)</td>
+<td style="text-align: center;"><strong>Conformant</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>§6.4</strong></td>
+<td style="text-align: left;">Identify fundamental concerns and associate many-to-many with stakeholders</td>
+<td style="text-align: left;">Section 2.3 (<code>CONC-01</code>–<code>06</code>)</td>
+<td style="text-align: center;"><strong>Conformant</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>§6.5</strong></td>
+<td style="text-align: left;">Identify relevant aspects and associate with applicable concerns</td>
+<td style="text-align: left;">Section 2.4 (<code>ASP-01</code>–<code>07</code>)</td>
+<td style="text-align: center;"><strong>Conformant</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>§6.6 &amp; §8.1–8.3</strong></td>
+<td style="text-align: left;">Include versioned viewpoints framing all concerns/perspectives with model kinds, legends &amp; view methods</td>
+<td style="text-align: left;">Section 4 (<code>VP-01</code>–<code>06</code>, <code>MK-01</code>–<code>04</code>)</td>
+<td style="text-align: center;"><strong>Conformant</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>§6.7 &amp; §6.8</strong></td>
+<td style="text-align: left;">Include versioned views &amp; view components for every viewpoint, covering all perspectives/concerns/aspects, plus known issues</td>
+<td style="text-align: left;">Section 5 (<code>VIEW-01</code>–<code>06</code>)</td>
+<td style="text-align: center;"><strong>Conformant</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>§6.9</strong></td>
+<td style="text-align: left;">Record known inconsistencies, AD element correspondences, and correspondence methods with compliance status</td>
+<td style="text-align: left;">Section 6 (<code>CM-01</code>–<code>05</code>)</td>
+<td style="text-align: center;"><strong>Conformant</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>§6.10</strong></td>
+<td style="text-align: left;">Record essential architecture decisions, rejected alternatives, consequences, and rationale (for viewpoints, ADF/ADL, decisions)</td>
+<td style="text-align: left;">Section 4.1 &amp; Section 7 (<code>ADR-01</code>–<code>06</code>)</td>
+<td style="text-align: center;"><strong>Conformant</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Annex C.6</strong></td>
+<td style="text-align: left;">Identify architecture entities and allocate critical system requirements (<code>ISO 15288 §6.4.4</code>)</td>
+<td style="text-align: left;">Section 5.3 (<code>ARCH-ENT-01</code>–<code>07</code>) &amp; Section 8</td>
+<td style="text-align: center;"><strong>Conformant</strong></td>
+</tr>
+</tbody>
+</table></div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <button id="back-to-top" class="back-to-top no-print" type="button" aria-label="Back to top">↑</button>
+  <script src="assets/doc-viewer.js?v=0.4.0"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+  </script>
+</body>
+</html>

@@ -26,7 +26,7 @@ DOCS_DIR = ROOT / "docs"
 PDF_DIR = ROOT / "pdf"
 WORKSHEET_PATH = ROOT / "System_Process_Design_Worksheet.md"
 
-ASSET_VER = "0.3.0"
+ASSET_VER = "0.4.0"
 SYSTEM_NAME = "Configurable Force Bench (CFB)"
 ORGANIZATION = "BRAIN Robotics Laboratory, School of Information Science and Technology (IST), VISTEC"
 
@@ -35,12 +35,14 @@ MD_TO_HTML = {
     "BRS.md": "brs.html",
     "StRS.md": "strs.html",
     "SyRS.md": "syrs.html",
+    "SAD.md": "sad.html",
     "RTM.md": "rtm.html",
 }
 
 ID_TOKEN_RE = re.compile(
     r"^(?:BMA-[A-Z]+-\d+|STK-\d+|SC-\d+|CON-\d+|STN-\d+|STR-\d+|"
-    r"MOE-\d+|MOS-\d+|SYS-[A-Z]+-\d+|TPM-\d+|ARCH-[A-Z]+-\d+|DES-[A-Z]+-\d+)$"
+    r"MOE-\d+|MOS-\d+|SYS-[A-Z]+-\d+|TPM-\d+|ARCH-[A-Z]+-\d+|DES-[A-Z]+-\d+|"
+    r"VP-\d+|VIEW-\d+|ADR-\d+|CM-\d+|CONC-\d+|PERSP-\d+|ASP-\d+|MK-\d+)$"
 )
 
 
@@ -112,19 +114,36 @@ def get_documents(revision: str) -> list[dict]:
             "highlights": ["ISO 15288 §6.4.3–6.4.5", "18 SYS Req.", "TPM-01–05", "9 ICDs"],
         },
         {
+            "slug": "sad",
+            "code": "DOC-04 / SAD",
+            "short_nav": "04 System Arch. (SAD)",
+            "title": "System Architecture Description (SAD)",
+            "revision": "0.1",
+            "status": "PDR Baseline Candidate",
+            "md_file": "SAD.md",
+            "html_file": "sad.html",
+            "pdf_file": "pdf/04-sad-rev0.1.pdf",
+            "summary": (
+                "ISO/IEC/IEEE 42010:2022 & 15288:2023 (§6.4.4–6.4.5) System Architecture Description "
+                "for Hybrid ARCH-HYB-01: 6 stakeholder perspectives, 6 concerns, 7 aspects, 6 viewpoints "
+                "& views (VP-01–06 / VIEW-01–06), 5 correspondence methods (CM-01–05), and 6 full ADRs (ADR-01–06)."
+            ),
+            "highlights": ["ISO 42010:2022", "ARCH-HYB-01", "6 Views (VP-01–06)", "ADR-01–06"],
+        },
+        {
             "slug": "rtm",
-            "code": "DOC-04 / RTM",
-            "short_nav": "04 Traceability (RTM)",
+            "code": "DOC-05 / RTM",
+            "short_nav": "05 Traceability (RTM)",
             "title": "Requirements Traceability Matrix & Open Items",
             "md_file": "RTM.md",
             "html_file": "rtm.html",
-            "pdf_file": f"pdf/04-rtm-rev{revision}.pdf",
+            "pdf_file": f"pdf/05-rtm-rev{revision}.pdf",
             "summary": (
                 "Provides end-to-end bi-directional traceability from business problems through "
                 "stakeholder needs/requirements, system requirements, architectural entities, and "
                 "design elements, plus an automated tracker of all remaining [INFO NEEDED] parameters."
             ),
-            "highlights": ["Bi-Directional Trace", "BMA ↔ STR ↔ SYS ↔ DES", "Open Items Tracker"],
+            "highlights": ["Bi-Directional Trace", "BMA ↔ STR ↔ SYS ↔ SAD ↔ DES", "Open Items Tracker"],
         },
     ]
 
@@ -280,6 +299,8 @@ def render_document_page(
     status: str,
     updated: str,
 ) -> dict[str, int]:
+    doc_rev = doc.get("revision", revision)
+    doc_status = doc.get("status", status)
     md_path = DOCS_DIR / doc["md_file"]
     md_text = md_path.read_text(encoding="utf-8")
     body_md = apply_strikethrough(strip_cover_header(md_text))
@@ -317,7 +338,7 @@ def render_document_page(
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{html.escape(doc["title"])} — Rev {revision} | Configurable Force Bench</title>
+  <title>{html.escape(doc["title"])} — Rev {doc_rev} | Configurable Force Bench</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -338,7 +359,7 @@ def render_document_page(
         vertical-align: bottom;
       }}
       @top-right {{
-        content: "Rev {revision} · Configurable Force Bench";
+        content: "Rev {doc_rev} · Configurable Force Bench";
         font-family: "Inter", "Segoe UI", Arial, sans-serif;
         font-size: 7.5pt;
         color: #64748b;
@@ -417,7 +438,7 @@ def render_document_page(
         <header class="doc-cover">
           <div class="doc-cover-eyebrow">
             <span class="doc-code">{html.escape(doc["code"])}</span>
-            <span class="rev-pill">Revision {revision} · {html.escape(status)}</span>
+            <span class="rev-pill">Revision {doc_rev} · {html.escape(doc_status)}</span>
           </div>
           <h1>{html.escape(doc["title"])}</h1>
           <p class="doc-cover-subtitle">{html.escape(SYSTEM_NAME)}</p>
@@ -428,7 +449,7 @@ def render_document_page(
             </div>
             <div class="meta-item">
               <span class="meta-label">Document Revision</span>
-              <span class="meta-value">Revision {revision} ({html.escape(status)})</span>
+              <span class="meta-value">Revision {doc_rev} ({html.escape(doc_status)})</span>
             </div>
             <div class="meta-item">
               <span class="meta-label">Updated</span>
@@ -490,7 +511,7 @@ def render_index_page(
         <div>
           <div class="doc-card-top">
             <span class="doc-code">{html.escape(doc["code"])}</span>
-            <span class="rev-pill">Rev {revision}</span>
+            <span class="rev-pill">Rev {doc.get("revision", revision)}</span>
           </div>
           <h2>{html.escape(doc["title"])}</h2>
           <p>{html.escape(doc["summary"])}</p>
@@ -537,15 +558,16 @@ def render_index_page(
     <section class="hero">
       <div class="hero-badges">
         <span class="hero-badge">REVISION {revision}</span>
-        <span class="hero-badge">ISO/IEC/IEEE 29148 &amp; 15288</span>
+        <span class="hero-badge">ISO/IEC/IEEE 15288 · 29148 · 42010</span>
         <span class="hero-badge">BRAIN ROBOTICS LAB · IST · VISTEC</span>
       </div>
       <h1>{html.escape(SYSTEM_NAME)}</h1>
       <p>
         Unified Systems Engineering documentation suite generated directly from the master ISO 15288
         process worksheet — covering Business Requirements (BRS), Stakeholder Requirements (StRS),
-        System Requirements &amp; Architecture Allocation (SyRS), and End-to-End Traceability (RTM).
-        Every document is searchable online and formatted for publication-grade A4 PDF export.
+        System Requirements (SyRS), ISO/IEC/IEEE 42010:2022 System Architecture Description (SAD)
+        with ADRs, and End-to-End Traceability (RTM). Every document is searchable online and
+        formatted for publication-grade A4 PDF export.
       </p>
     </section>
 
@@ -556,19 +578,19 @@ def render_index_page(
       </div>
       <div class="kpi-card">
         <div class="kpi-val">2+2 AFE</div>
-        <div class="kpi-lbl">Uniform ≥HX711→100Hz (STR-02)</div>
+        <div class="kpi-lbl">Uniform ≥HX711→100Hz (ADR-01)</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-val">DXL+Step</div>
-        <div class="kpi-lbl">TTL/485 + 3× A4988 (STR-05)</div>
+        <div class="kpi-lbl">TTL/485 + 3× A4988 (ADR-04)</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-val">≤24 Hr</div>
-        <div class="kpi-lbl">120°C + microSD (STR-03)</div>
+        <div class="kpi-lbl">120°C + microSD (ADR-05)</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-val">10 / 18</div>
-        <div class="kpi-lbl">StRS / SyRS Requirements</div>
+        <div class="kpi-val">6 Views</div>
+        <div class="kpi-lbl">ISO 42010 SAD · ADR-01–06</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-val">9 ICDs</div>
@@ -599,7 +621,7 @@ def render_index_page(
         <span class="trace-arrow">→</span>
         <span class="trace-node">SYS &amp; TPM (System Req.)</span>
         <span class="trace-arrow">→</span>
-        <span class="trace-node">ARCH-ENT (Architecture)</span>
+        <span class="trace-node">VP, VIEW, CM &amp; ADR (ISO 42010 SAD)</span>
         <span class="trace-arrow">→</span>
         <span class="trace-node">DES-ELM &amp; ICD (Design)</span>
       </div>

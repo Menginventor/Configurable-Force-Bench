@@ -179,6 +179,13 @@ ID_TARGET_DOC = {
     "TPM-": "SyRS.md",
     "ARCH-": "SyRS.md",
     "DES-": "SyRS.md",
+    "VP-": "SAD.md",
+    "VIEW-": "SAD.md",
+    "ADR-": "SAD.md",
+    "CM-": "SAD.md",
+    "CONC-": "SAD.md",
+    "PERSP-": "SAD.md",
+    "ASP-": "SAD.md",
 }
 
 
@@ -199,7 +206,7 @@ def linkify_ids(text: str, current_doc: str) -> str:
     markdown links when referencing another document (or local anchor).
     Skips IDs that are already inside markdown links or HTML tags.
     """
-    pattern = re.compile(r"`((?:BMA|STK|SC|CON|STN|STR|MOE|MOS|SYS|TPM|ARCH|DES)-(?:[A-Z]+-)?\d+)`")
+    pattern = re.compile(r"`((?:BMA|STK|SC|CON|STN|STR|MOE|MOS|SYS|TPM|ARCH|DES|VP|VIEW|ADR|CM|CONC|PERSP|ASP)-(?:[A-Z]+-)?\d+)`")
 
     def repl(match: re.Match) -> str:
         item_id = match.group(1)
@@ -304,7 +311,7 @@ def make_doc_header(
 | **Author(s)** | {authors} |
 | **Date** | {date} |
 | **ISO Alignment** | {iso_ref} |
-| **Related Specs** | [Portal](../index.html) · [BRS](BRS.md) · [StRS](StRS.md) · [SyRS](SyRS.md) · [RTM](RTM.md) |
+| **Related Specs** | [Portal](../index.html) · [BRS](BRS.md) · [StRS](StRS.md) · [SyRS](SyRS.md) · [SAD](SAD.md) · [RTM](RTM.md) |
 
 ## Revision History
 

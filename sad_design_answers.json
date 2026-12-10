@@ -1,0 +1,174 @@
+{
+  "updated_at": "2026-12-11 01:12:12",
+  "worksheet": "System_Process_Design_Worksheet.md",
+  "scope": "SAD & Design Definition (ISO 42010:2022 & ISO 15288 §6.4.4-6.4.5)",
+  "answers": {
+    "SAD-Q01": {
+      "Entity of Interest & Scope": "Configurable Force Bench (CFB): portable 2060 aluminum frame (<=400x400x400 mm), 2x linear (150 mm, 1 mm/rev, <=10 mm/s) + 1x rotary (+/-180 deg) stages, 3x axis limit switches, 2 onboard + 2 external identical-capability load-cell AFEs, modular Ambient-120 C (<=30 W) PCB heating stage, ESP32-S3 Controller PCB (XT30 12V inlet, dual TTL/RS-485, 3x A4988 sockets, microSD, E-Stop), JST harnesses, firmware, and multi-persona host suite. Excludes: external 12V 5A DC adapter/SMPSU, Host PC/browser OS, test specimens/SUTs, and user-specific 3D-printed fixtures.",
+      "Expected Environment Summary": "Indoor research lab benchtop (BRAIN Robotics Lab, IST, VISTEC), 20-40 C ambient, non-condensing; external 12V DC 5A PSU on 220 VAC 50 Hz mains; supports up to 24-hour unattended thermal-cycled adhesive tests.",
+      "Intended Purpose of SAD": "Guide EasyEDA PCB, Onshape MCAD, ESP32-S3 firmware, and Python/Web UI implementation; serve as Week-1 PDR baseline for Prof. Poramate Manoonpong sign-off; document standardized M3/M5 fixture and electrical/Dynamixel expansion interfaces for VISTEC researchers."
+    },
+    "SAD-Q02": {
+      "Architect(s) / Reviewer(s) / Approver": "Architect & Developer: Dhamdhawach Horsuwan (PhD student, Project Owner) | Approving Authority: Prof. Poramate Manoonpong (Lab PI) | Reviewers: P'Harn, Pizza, Aon, Lian",
+      "Key Milestones (PDR / CDR)": "PDR (Architecture Freeze): 1 week (~2026-12-12) | CDR (EasyEDA/Onshape Freeze & JLCPCB Order): +1 week (~2026-12-19) | Working Bench: 1 month (~2027-01-05) | Multi-project Adoption: within 6 months",
+      "Governance & Change Control": "Stakeholder feedback reviews with Prof. Poramate Manoonpong and researchers; interface/architecture changes update System_Process_Design_Worksheet.md, bump revision, and regenerate docs via scripts/build_site.py."
+    },
+    "SAD-Q03": "Model-assisted document-centric architecting per ISO/IEC/IEEE 42010:2022 & 15288:2023 using Mermaid diagrams + structured Markdown tables in GitHub, verified against EasyEDA (ECAD), Onshape (MCAD), JLCPCB DFM rules, and lab test equipment (oscilloscope, multimeter, calibration weights).",
+    "SAD-Q04": {
+      "Fundamental Stakeholders": "STK-01 Sensor Calibration (P'Harn, Meng, Gem), STK-02 Adhesive/Thermal Testing (Pizza, VISTEC MSE), STK-03 Upcoming Users (Aon, Lian, Soft Robotics), STK-04 System Owner/PI (Prof. Poramate Manoonpong), STK-05 Developer/Maintainer (Dhamdhawach Horsuwan), STK-06 VISTEC Lab Safety, STK-07 Suppliers (JLCPCB, COTS vendors).",
+      "Impacts on Current & Future Stakeholders": "Eliminates loose jumper/UTD2 downtime for STK-01..03; adds zero-install WebSerial/WebBLE + 24h autonomous microSD logging for Pizza; provides Python API (Aon) & Python GUI (Lian); standardizes M3/M5 fixtures & Dynamixel 2.0 SUT bus for future projects.",
+      "Known Resource Limitations / Non-Conformances": "Budget cap: 10,000 THB per set; single primary developer (Dhamdhawach Horsuwan); compressed 1-week PDR / 1-week CDR / 1-month build timeline. No intentional ISO 42010 Clause 6 non-conformances (confirm if any)."
+    },
+    "SAD-Q05": "Confirmed 6 stakeholder perspectives: (1) Operational / User (STK-01, STK-02, STK-03), (2) Logical / Functional (STK-01..05), (3) Electrical & Signal Integrity (STK-05), (4) Mechanical & Thermal (STK-01, STK-02, STK-05), (5) Safety & Assurance (STK-04, STK-06), (6) Development & Maintainability (STK-04, STK-05, STK-07).",
+    "SAD-Q06": "Confirmed top concerns (ranked):\n1. Reliability & Integration: Eliminate loose jumpers, breakout boards, and external UTD2 dongle via integrated ESP32-S3 PCB with dual TTL/RS-485 & JST connectors.\n2. Modularity & Actuator/Sensor Flexibility: Support both 12V Dynamixel (TTL/RS-485) and 3x A4988 steppers, 2 onboard + 2 external identical-capability load-cell AFEs, and plug-in 30W PCB heater.\n3. Long-Duration Autonomy & Multi-Persona Usability: Survive <=24h repetitive thermal fatigue tests via onboard microSD CSV logging; support Python API (Aon), Python GUI (Lian), and Zero-Install WebSerial/WebBLE (Pizza).\n4. Safety & Fault Tolerance: Hardware-cut E-Stop (<=100 ms), 3x NC axis limits & 100% overload halt (<=50 ms), and hardware+firmware thermal cutoff (>125-150 C).\n5. Signal Integrity: Isolate 2 onboard load-cell AFEs from stepper/RS-485/heater switching noise and allow remote AFE placement via 2 external channels.\n6. Affordability & Portability: Stay <=10,000 THB/set and <=400x400x400 mm portable 2060 cube.",
+    "SAD-Q07": "Confirmed aspects: Structural, Functional, Behavioural (State & Timing), Connectivity / Interface, Power & Safety, Thermal & Physical Spatial (2060 cube + 120 C isolation), and Informational / Data (microSD CSV + WebSerial/WebBLE/USB-CDC).",
+    "SAD-Q08": "Critical success criteria: (1) Zero external UTD2 (native dual TTL/RS-485 Dynamixel 2.0 on PCB), (2) Hybrid 2 onboard + 2 external uniform load-cell AFEs (>=HX711 10 Hz baseline, >=100 Hz target), (3) Dual actuator support (12V Dynamixel + 3x A4988 steppers + 3x NC limits), (4) <=24h autonomous repetitive test endurance with microSD CSV logging, (5) Hardware E-Stop <=100 ms & overload/limit halt <=50 ms, (6) <=10,000 THB/set & <=400x400x400 mm portable envelope.",
+    "SAD-Q09": {
+      "Selected Architecture Candidate": "ARCH-HYB-01 (Hybrid: CFB-MAIN-v1 ESP32-S3 Core Mainboard with 2 onboard AFEs + CFB-AFE-v1 2 external identical-capability AFE modules + optional 30W PCB heater module)",
+      "Evaluation Criteria & Weights": "Provisional weights from BRS/SAD: Signal Integrity 25%, Modularity & Maintainability 25%, Development Simplicity 20%, Deterministic Safety/Reliability 20%, Cost (<=10k THB) 10%. [CONFIRM weights]",
+      "Rationale & Rejected Alternatives": "Selected ARCH-HYB-01 over ARCH-CAND-01 (all-in-one lacks close-to-sensor remote AFE option), ARCH-CAND-02 (pure remote adds wiring even for simple single-cell tests), and ARCH-CAND-03 (SBC+HAT adds OS complexity, cost, and non-RT safety risk)."
+    },
+    "SAD-Q10": "Aligned with: Dynamixel Protocol 2.0/1.0 (TTL & RS-485, shared with both servos and STM32-based TLV 3-axis magnetic SUT), A4988 StepStick pinout, standard 2060 aluminum extrusion & M3/M5 3D-printed fixture ecosystem, WebSerial/WebBLE browser APIs, and BRAIN Robotics Lab Python workflows.",
+    "SAD-Q11": {
+      "VP-01": "Context & Boundary Viewpoint",
+      "VP-02": "Functional & Behavioural Viewpoint (including <=24h autonomous repetitive state machine)",
+      "VP-03": "Logical & Subsystem Decomposition Viewpoint (ARCH-ENT-01..07 + SyRS allocation)",
+      "VP-04": "Electrical, Power & Safety Interlock Viewpoint (XT30 12V 5A tree, E-Stop, thermal cutoff, GND split)",
+      "VP-05": "Physical, Mechanical & Thermal Spatial Viewpoint (2060 400mm cube, M3/M5 datum, 120 C standoffs)",
+      "VP-06": "Interface & Data Protocol Viewpoint (USB-C/WebSerial, WebBLE, Dynamixel 2.0, A4988, JST, microSD CSV)"
+    },
+    "SAD-Q12": {
+      "Selected ADLs & Model Kinds": "Mermaid (Flowchart/Block, State Machine, Sequence diagrams) + Structured Markdown Tables (Requirement Allocation, ICDs, Correspondences, ADRs) + EasyEDA schematics & Onshape CAD reference views.",
+      "ADF Choice & Rationale": "Lightweight tailored ISO/IEC/IEEE 42010:2022 + 15288:2023 ADF (6 viewpoints + correspondence methods) — avoids heavyweight DoDAF/UAF overhead while maintaining full Clause 6 & 8 conformance for a 1-month lab build."
+    },
+    "SAD-Q13": "Confirmed view methods: Construction (derived from Rev 0.3 SyRS & hardware inventory), Interpretive (explicit Mermaid symbology legends: solid = power/hardwired safety, dashed = optional modular/wireless link, bold = hardware safety barrier), Analysis (100% SyRS allocation check, single-point-of-failure safety path check, 12V 5A power budget & analog noise check).",
+    "SAD-Q14": {
+      "Architectural Entities (confirm/modify)": "Confirmed ARCH-ENT-01..07: (01) 2060 Modular Frame & M3/M5 Fixtures, (02) 3-DOF Dual-Mode Actuation (Dynamixel + 3x A4988 + 3x Limits), (03) 4-Ch Uniform Force Sensing (2 Onboard + 2 External AFEs), (04) ESP32-S3 Core Controller PCB & Firmware (w/ microSD), (05) Modular 30W/120 C Thermal Stage, (06) XT30 12V Power & Hardware Safety Interlock, (07) Multi-Persona Host Suite (Python API, Python GUI, WebSerial/WebBLE).",
+      "Motion Loop Partitioning": "ESP32-S3 executes real-time step generation, Dynamixel 2.0 polling, homing, and autonomous <=24h repetitive cycles; Host PC/Web UI sends high-level profiles/waypoints and monitors live telemetry.",
+      "Safety & Force Cutoff Partitioning": "Hardware E-Stop cuts 12V actuator/heater rails directly (<=100 ms); ESP32-S3 firmware enforces 3x NC limit switches & >=100% load-cell overload halt (<=50 ms) independently of Host PC.",
+      "Thermal PID & Timestamping Partitioning": "ESP32-S3 runs closed-loop thermal PID (Ambient-120 C), hardware timer timestamps, and writes CSV logs directly to onboard microSD so runs survive host sleep/disconnect."
+    },
+    "SAD-Q15": {
+      "Power Rail Architecture": "External 12V DC 5A PSU -> polarized XT30 inlet (reverse-polarity + main fuse) -> Switched 12V Actuator/Heater Bus (Dynamixel TTL/RS-485, 3x A4988 VMOT, 30W PCB heater MOSFET) + Always-On Logic Buck (12V->5V->3.3V ESP32-S3/microSD/transceivers) + Low-Noise Filtered Analog LDO (3.3V/5V for load-cell AFEs).",
+      "E-Stop Cutoff Scope": "Hardware latching NC E-Stop interrupts relay/high-side MOSFET coil cutting 12V power to Dynamixel motors, A4988 VMOT, and 30W PCB heater within <=100 ms, while keeping ESP32-S3 logic + USB/BLE + microSD alive to log the fault.",
+      "Hardware Thermal Safety Mechanism": "Inline hardware thermal cutoff/fuse (~135-150 C) on Pizza's PCB heater + hot-surface LED (>50 C) + ESP32-S3 firmware over-temp (>125 C), open-thermistor detection, and hardware watchdog defaulting heater MOSFET OFF."
+    },
+    "SAD-Q16": "Confirmed CM-01 through CM-05 correspondence methods (all concerns framed by >=1 viewpoint; all 18 SYS-* allocated to >=1 ARCH-ENT-*; all external boundary flows matched to DES-ICD-*; all safety reqs SYS-QUAL-01..04 mapped to hardware barriers in VP-04; all ARCH-ENT-* mapped to DES-ELM-*). Known open item to record: provisional trade-off weights pending Prof. Poramate Manoonpong sign-off.",
+    "SAD-Q17": {
+      "ADR-01": "Hybrid PCB Architecture ARCH-HYB-01 (2 onboard + 2 external identical-capability load-cell AFEs)",
+      "ADR-02": "Native Dual TTL + RS-485 Dynamixel 2.0 Bus on ESP32-S3 PCB (eliminating UTD2 & unifying servos + STM32 TLV SUT)",
+      "ADR-03": "Hardware-Enforced E-Stop (<=100 ms) & Thermal Cutoff Independent of Firmware/Host PC",
+      "ADR-04": "Dual-Mode Actuation (12V Dynamixel + 3x A4988 StepStick Sockets + 3x NC Limit Switches)",
+      "ADR-05": "Autonomous <=24h ESP32-S3 Repetitive Test Engine with Onboard microSD CSV + Multi-Persona Host Suite (Python API, Python GUI, WebSerial/WebBLE)",
+      "ADR-06": "XT30 12V 5A Power Inlet & Hand-Crimpable JST Connector Standard"
+    },
+    "SAD-Q18": "PDR / Architecture Baseline artefacts: CFB-SAD-001 (6 views + correspondences + ADR-01..06), updated System_Process_Design_Worksheet.md (§6.4.4), and RTM. Sign-off by Dhamdhawach Horsuwan (Architect) & Prof. Poramate Manoonpong (Lab PI) in Week 1.",
+    "SAD-Q19": "Design workflow: EasyEDA schematic -> ERC & peer review -> 4-layer PCB layout/DRC -> Onshape 2060/thermal clearance review -> Week-2 CDR -> JLCPCB fab/PCBA -> bring-up & calibration. Priority characteristics: Reliability, Modularity, Safety, Signal Integrity, Portability, Affordability (<=10k THB). Evolution: multi-sourced JLCPCB basic/extended COTS parts, 2 external module ports, semantic versioning.",
+    "SAD-Q20": {
+      "Core PCB (MCU / Transceiver / Layers)": "ESP32-S3-WROOM-1, USB-C w/ ESD protection, half-duplex TTL buffer (e.g. 74LVC2G241) + RS-485 transceiver (e.g. MAX485/THVD1450), 3x A4988 StepStick sockets, microSD slot, [CONFIRM: 4-layer FR-4 PCB with dedicated GND/PWR planes]",
+      "Load Cell AFE (ADC / Excitation)": "4 uniform channels (2 onboard + 2 external): >=HX711 (10 Hz) baseline, targeting >=100 Hz 24-bit PGA ADC [CONFIRM IC: e.g., ADS1232 / NAU7802 / ADS1256 or HX711-80Hz] + low-noise LDO excitation",
+      "Thermal Module (Driver / Sensor / Insulator)": "12V low-side N-MOSFET (rated >=2x 2.5A) for <=30W PCB heater, >=150 C NTC thermistor or active thermistor IC, PEEK/PTFE/FR-4 thermal isolation standoffs",
+      "Frame & Enclosure": "2060 aluminum extrusion cube (<=400x400x400 mm) in Onshape, 150 mm 1 mm/rev leadscrew stages, M3/M5 fixture datum, 3D-printed/laser-cut IP20 finger-safe electronics enclosure",
+      "Firmware Stack": "ESP32-S3 [CONFIRM: ESP-IDF / FreeRTOS vs. Arduino-ESP32], Dynamixel 2.0 packet handler, stepper pulse generator, <=24h repetitive state machine, microSD FATFS CSV logger, [CONFIRM: 500 ms hardware watchdog]",
+      "Host Software Stack": "Python API (Aon), Python GUI (Lian — e.g. PyQt/Tkinter), Zero-Install Web UI (Pizza — WebSerial USB-C & WebBLE), unified CSV log schema"
+    },
+    "SAD-Q21": "Design margins: >=25% PSU/trace current margin (XT30 >=15A for 5A nominal rail), >=2x MOSFET/relay rating (>=5A for 2.5A 30W heater), >=20 C thermal margin below 3D-printed fixture Tg via PEEK/PTFE/FR-4 standoffs. Design enablers: IPC-2221 trace width/clearance, ISO 13850 E-Stop principles, USB-IF ESD guidelines, 12V 5A power budget, ADC ENOB/noise budget.",
+    "SAD-Q22": "Reused NDI/COTS: 2060 aluminum extrusions, 150 mm 1 mm/rev leadscrew stages, 12V Dynamixel actuators / NEMA steppers + A4988 modules, interchangeable single-axis load cells, external 12V 5A DC PSU, STM32 TLV 3-axis magnetic SUT. Custom designed: CFB-MAIN-v1 PCB, CFB-AFE-v1 remote AFE PCB, Pizza's 30W PCB heater interface, IP20 enclosure, M3/M5 fixture datum plate, ESP32-S3 firmware, Python/Web host software.",
+    "SAD-Q23": {
+      "Power & Actuator Connectors": "DES-ICD-01: Panel-mount USB-C (WebSerial/CDC) | DES-ICD-02: Keyed JST 3-pin (TTL) & 4-pin (RS-485) Dynamixel + 4-pin JST stepper headers | Power Inlet: Polarized XT30 12V 5A (w/ optional XT30-to-barrel-jack adapter) | DES-ICD-06: Panel-mount latching NC E-Stop",
+      "Sensor, Thermal & Aux SUT Connectors": "DES-ICD-03: Hand-crimpable keyed JST for 2 onboard load cells + 2 external AFE module ports | DES-ICD-04: Keyed JST/XT30 12V heater + 2-pin JST thermistor | DES-ICD-05: 3x keyed 2/3-pin JST NC limit switches | DES-ICD-07: Native Dynamixel 2.0 TTL/RS-485 header for STM32 TLV SUT",
+      "Mechanical Fixture Datum Spec": "DES-ICD-08: Standardized M3 and M5 bolted mounting pattern on 2060 frame and stage carriages documented as an Onshape CAD template (<=15 min fixture swap)"
+    },
+    "SAD-Q24": "CDR Design Artefacts (Week 2 before JLCPCB order): EasyEDA schematics, 4-layer PCB Gerbers/Drill/BOM/CPL, Onshape STEP/STL assembly & M3/M5 fixture template, ICD table, firmware/host protocol spec, safety FMEA checklist. CDR Criteria: zero ERC/DRC errors, verified 12V 5A thermal/power budget, 120 C thermal standoff clearance, E-Stop/overload/over-temp fault-injection plan. Approvers: Dhamdhawach Horsuwan & Prof. Poramate Manoonpong."
+  },
+  "todos": [
+    {
+      "id": "TODO-08",
+      "title": "Draft CFB-MAIN-v1 & CFB-AFE-v1 schematics in EasyEDA (ESP32-S3, XT30 12V, dual TTL/RS-485, 3x A4988 sockets, 3x NC limits, 2 onboard + 2 external uniform load-cell AFEs [≥ HX711 baseline, ≥ 100 Hz target], 30W heater MOSFET, microSD, E-Stop)",
+      "category": "Hardware",
+      "priority": "High",
+      "done": false,
+      "notes": "Target CDR in Week 2 (DES-ELM-01, DES-ELM-02)"
+    },
+    {
+      "id": "TODO-09",
+      "title": "Finalize Onshape 2060 portable cube (≤ 400×400×400 mm), 150 mm (≤ 10 mm/s) stages, 3-axis limit mounts, M3/M5 fixture template, and PEEK/PTFE/FR-4 thermal standoffs for 120 °C heater",
+      "category": "Mechanical",
+      "priority": "High",
+      "done": false,
+      "notes": "Target CDR in Week 2 (DES-ELM-03, DES-ELM-04)"
+    },
+    {
+      "id": "TODO-10",
+      "title": "Implement ESP32-S3 firmware with ≤ 24h autonomous repetitive fatigue engine (Amb–120 °C), microSD CSV logging, Dynamixel 2.0 (TLV + servo) + stepper control, and WebSerial/WebBLE",
+      "category": "Firmware",
+      "priority": "Medium",
+      "done": false,
+      "notes": "Supports Pizza's 24h adhesive fatigue mode (DES-ELM-05, DES-ELM-06)"
+    },
+    {
+      "id": "TODO-11",
+      "title": "Finalize provisional solution trade-off weights (Q-21/Q-27) and complete Week-1 PDR sign-off with Prof. Poramate Manoonpong",
+      "category": "Stakeholder",
+      "priority": "Low",
+      "done": false,
+      "notes": "Formal PDR gate (CFB-BRS-001, CFB-StRS-001, CFB-SyRS-001)"
+    },
+    {
+      "id": "TODO-04",
+      "title": "Clarify \"2 internal, 2 external\" channel scope & stepper driver need",
+      "category": "Architecture",
+      "priority": "High",
+      "done": true,
+      "notes": "Resolved in Rev 0.3: 2 onboard + 2 external identical-capability load-cell AFEs; 3× A4988 sockets + 3× axis limits (Q-22)"
+    },
+    {
+      "id": "TODO-05",
+      "title": "Reconcile 100/sec linear speed target with 1 mm/rev leadscrew RPM limit",
+      "category": "Mechanical",
+      "priority": "High",
+      "done": true,
+      "notes": "Resolved in Rev 0.3: max 10 mm/s or motor limit (Q-23)"
+    },
+    {
+      "id": "TODO-06",
+      "title": "Size 12V power inlet for 30W heater + 3 motors & select ≥100 Hz 24-bit ADC IC",
+      "category": "Hardware",
+      "priority": "High",
+      "done": true,
+      "notes": "Resolved in Rev 0.3: XT30 12V 5A inlet; ≥HX711-equiv. (≥10Hz) baseline & ≥100Hz target on all 4 channels (Q-24, Q-25)"
+    },
+    {
+      "id": "TODO-07",
+      "title": "Choose ESP32-S3 Zero-Install Web UI mode (WebSerial USB-C vs. Wi-Fi) for Pizza",
+      "category": "Software",
+      "priority": "Medium",
+      "done": true,
+      "notes": "Resolved in Rev 0.3: WebSerial (USB) + WebBLE + ≤24h autonomous microSD logging (Q-26)"
+    },
+    {
+      "id": "TODO-01",
+      "title": "Confirm Dynamixel motor model, voltage (12V/24V), and TTL/RS-485 bus type",
+      "category": "Hardware",
+      "priority": "High",
+      "done": true,
+      "notes": "Resolved in Rev 0.2: 12V rail, any 12V Dynamixel, dual TTL + RS-485 (Q-06)"
+    },
+    {
+      "id": "TODO-02",
+      "title": "Collect Pizza's thermal range, heater wattage, and test duration requirements",
+      "category": "Stakeholder",
+      "priority": "High",
+      "done": true,
+      "notes": "Resolved in Rev 0.3: Ambient 20–40 °C; Pizza's PCB heater up to 120 °C (≤30W), ≤24h cycles (Q-12, Q-13, Q-26)"
+    },
+    {
+      "id": "TODO-03",
+      "title": "Decide between Single All-in-One PCB (ARCH-CAND-01) vs. Mainboard + Remote AFE (ARCH-CAND-02)",
+      "category": "Architecture",
+      "priority": "Medium",
+      "done": true,
+      "notes": "Resolved in Rev 0.2: Hybrid ARCH-HYB-01 supporting 2 internal + 2 external (Q-17)"
+    }
+  ]
+}
