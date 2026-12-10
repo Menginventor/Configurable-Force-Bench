@@ -181,7 +181,7 @@ ID_TARGET_DOC = {
     "DES-": "SyRS.md",
     "VP-": "SAD.md",
     "VIEW-": "SAD.md",
-    "ADR-": "SAD.md",
+    "ADR-": "ADR.md",
     "CM-": "SAD.md",
     "CONC-": "SAD.md",
     "PERSP-": "SAD.md",
@@ -311,7 +311,7 @@ def make_doc_header(
 | **Author(s)** | {authors} |
 | **Date** | {date} |
 | **ISO Alignment** | {iso_ref} |
-| **Related Specs** | [Portal](../index.html) · [BRS](BRS.md) · [StRS](StRS.md) · [SyRS](SyRS.md) · [SAD](SAD.md) · [RTM](RTM.md) |
+| **Related Specs** | [Portal](../index.html) · [BRS](BRS.md) · [StRS](StRS.md) · [SyRS](SyRS.md) · [SAD](SAD.md) · [ADR](ADR.md) · [RTM](RTM.md) |
 
 ## Revision History
 

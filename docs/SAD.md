@@ -14,7 +14,7 @@
 | **Reviewers** | P'Harn, Pizza, Aon, Lian |
 | **Date** | 2026-12-11 |
 | **Standards Conformance** | ISO/IEC/IEEE 42010:2022 (Clause 6 & Clause 8); ISO/IEC/IEEE 15288:2023 (§6.4.4–6.4.5) |
-| **Related Specs** | [Portal](../index.html) · [BRS](BRS.md) · [StRS](StRS.md) · [SyRS](SyRS.md) · [SAD](SAD.md) · [RTM](RTM.md) |
+| **Related Specs** | [Portal](../index.html) · [BRS](BRS.md) · [StRS](StRS.md) · [SyRS](SyRS.md) · [SAD](SAD.md) · [ADR](ADR.md) · [RTM](RTM.md) |
 
 ## Revision History
 
@@ -365,7 +365,7 @@ flowchart TB
 
 ## 7. Architecture Decision Records & Rationale — ADRs (ISO 42010 §6.10)
 
-Every essential architecture decision is recorded below with unique ID, authority, linked concerns/elements, rejected alternatives, rationale, consequences, and inter-decision relationships per **ISO/IEC/IEEE 42010:2022 §6.10.1 & §6.10.2**.
+Every essential architecture decision is summarized below and elaborated in full (including `ADR-07`, `ADR-08`, inter-decision dependency graph, non-decision rationales, and pending Week-2 CDR choices) in the standalone **[Architecture Decision Records Log (`CFB-ADR-001`)](ADR.md)** per **ISO/IEC/IEEE 42010:2022 §6.10.1 & §6.10.2**.
 
 ### <a id="adr-01"></a>`ADR-01` — Hybrid PCB Architecture (`ARCH-HYB-01`: 2 Onboard + 2 External Uniform Load-Cell AFEs)
 

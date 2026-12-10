@@ -12,7 +12,7 @@
 | **Author(s)** | Dhamdhawach Horsuwan (PhD Student, Project Owner) |
 | **Date** | 2026-12-11 |
 | **ISO Alignment** | ISO/IEC/IEEE 29148:2018 §9.4 & ISO/IEC/IEEE 15288:2023 §6.4.3 (with §6.4.4–6.4.5 Allocation) |
-| **Related Specs** | [Portal](../index.html) · [BRS](BRS.md) · [StRS](StRS.md) · [SyRS](SyRS.md) · [SAD](SAD.md) · [RTM](RTM.md) |
+| **Related Specs** | [Portal](../index.html) · [BRS](BRS.md) · [StRS](StRS.md) · [SyRS](SyRS.md) · [SAD](SAD.md) · [ADR](ADR.md) · [RTM](RTM.md) |
 
 ## Revision History
 

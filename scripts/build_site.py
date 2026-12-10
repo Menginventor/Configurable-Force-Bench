@@ -36,13 +36,14 @@ MD_TO_HTML = {
     "StRS.md": "strs.html",
     "SyRS.md": "syrs.html",
     "SAD.md": "sad.html",
+    "ADR.md": "adr.html",
     "RTM.md": "rtm.html",
 }
 
 ID_TOKEN_RE = re.compile(
     r"^(?:BMA-[A-Z]+-\d+|STK-\d+|SC-\d+|CON-\d+|STN-\d+|STR-\d+|"
     r"MOE-\d+|MOS-\d+|SYS-[A-Z]+-\d+|TPM-\d+|ARCH-[A-Z]+-\d+|DES-[A-Z]+-\d+|"
-    r"VP-\d+|VIEW-\d+|ADR-\d+|CM-\d+|CONC-\d+|PERSP-\d+|ASP-\d+|MK-\d+)$"
+    r"VP-\d+|VIEW-\d+|ADR-\d+|CM-\d+|CONC-\d+|PERSP-\d+|ASP-\d+|MK-\d+|CDR-DEC-\d+)$"
 )
 
 
@@ -131,19 +132,36 @@ def get_documents(revision: str) -> list[dict]:
             "highlights": ["ISO 42010:2022", "ARCH-HYB-01", "6 Views (VP-01–06)", "ADR-01–06"],
         },
         {
+            "slug": "adr",
+            "code": "DOC-05 / ADR",
+            "short_nav": "05 Arch. Decisions (ADR)",
+            "title": "Architecture Decision Records (ADR) Log",
+            "revision": "0.1",
+            "status": "PDR Baseline Candidate",
+            "md_file": "ADR.md",
+            "html_file": "adr.html",
+            "pdf_file": "pdf/05-adr-rev0.1.pdf",
+            "summary": (
+                "Standalone ISO/IEC/IEEE 42010:2022 §6.10 Architecture Decision Log (ADR-01–ADR-08): "
+                "records decision authority, rejected alternatives, rationale, consequences, "
+                "inter-decision dependency graph, non-decision rationales, and pending Week-2 CDR choices."
+            ),
+            "highlights": ["ISO 42010 §6.10", "ADR-01–08", "Dependency Graph", "3 CDR Decisions"],
+        },
+        {
             "slug": "rtm",
-            "code": "DOC-05 / RTM",
-            "short_nav": "05 Traceability (RTM)",
+            "code": "DOC-06 / RTM",
+            "short_nav": "06 Traceability (RTM)",
             "title": "Requirements Traceability Matrix & Open Items",
             "md_file": "RTM.md",
             "html_file": "rtm.html",
-            "pdf_file": f"pdf/05-rtm-rev{revision}.pdf",
+            "pdf_file": f"pdf/06-rtm-rev{revision}.pdf",
             "summary": (
                 "Provides end-to-end bi-directional traceability from business problems through "
                 "stakeholder needs/requirements, system requirements, architectural entities, and "
                 "design elements, plus an automated tracker of all remaining [INFO NEEDED] parameters."
             ),
-            "highlights": ["Bi-Directional Trace", "BMA ↔ STR ↔ SYS ↔ SAD ↔ DES", "Open Items Tracker"],
+            "highlights": ["Bi-Directional Trace", "BMA ↔ STR ↔ SYS ↔ SAD/ADR ↔ DES", "Open Items Tracker"],
         },
     ]
 
@@ -590,7 +608,7 @@ def render_index_page(
       </div>
       <div class="kpi-card">
         <div class="kpi-val">6 Views</div>
-        <div class="kpi-lbl">ISO 42010 SAD · ADR-01–06</div>
+        <div class="kpi-lbl">ISO 42010 SAD · ADR-01–08</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-val">9 ICDs</div>

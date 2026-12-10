@@ -14,7 +14,8 @@ This repository uses the **ISO/IEC/IEEE 15288:2023** master worksheet to automat
 | **02 — Stakeholder Requirements (StRS)** | [strs.html](strs.html) | [02-strs-rev0.4.pdf](pdf/02-strs-rev0.4.pdf) | [docs/StRS.md](docs/StRS.md) |
 | **03 — System Requirements (SyRS)** | [syrs.html](syrs.html) | [03-syrs-rev0.4.pdf](pdf/03-syrs-rev0.4.pdf) | [docs/SyRS.md](docs/SyRS.md) |
 | **04 — System Architecture Description (SAD — ISO 42010:2022)** | [sad.html](sad.html) | [04-sad-rev0.1.pdf](pdf/04-sad-rev0.1.pdf) | [docs/SAD.md](docs/SAD.md) |
-| **05 — Traceability Matrix (RTM)** | [rtm.html](rtm.html) | [05-rtm-rev0.4.pdf](pdf/05-rtm-rev0.4.pdf) | [docs/RTM.md](docs/RTM.md) |
+| **05 — Architecture Decision Records (ADR — ISO 42010 §6.10)** | [adr.html](adr.html) | [05-adr-rev0.1.pdf](pdf/05-adr-rev0.1.pdf) | [docs/ADR.md](docs/ADR.md) |
+| **06 — Traceability Matrix (RTM)** | [rtm.html](rtm.html) | [06-rtm-rev0.4.pdf](pdf/06-rtm-rev0.4.pdf) | [docs/RTM.md](docs/RTM.md) |
 
 ## Rebuilding Everything (One Command)
 

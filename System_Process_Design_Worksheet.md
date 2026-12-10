@@ -32,6 +32,7 @@ This worksheet acts as the **master generator source** via [`scripts/generate_sp
 | `CFB-StRS-001` | Stakeholder Requirements Specification (StRS) | ISO 15288 §6.4.2 / ISO 29148 §9.3 | [docs/StRS.md](docs/StRS.md) |
 | `CFB-SyRS-001` | System Requirements Specification (SyRS / SYS) | ISO 15288 §6.4.3 / ISO 29148 §9.4 | [docs/SyRS.md](docs/SyRS.md) |
 | `CFB-SAD-001` | System Architecture Description (SAD) | ISO 15288 §6.4.4–6.4.5 / ISO 42010:2022 | [docs/SAD.md](docs/SAD.md) |
+| `CFB-ADR-001` | Architecture Decision Records (ADR) Log | ISO 15288 §6.4.4e / ISO 42010 §6.10 | [docs/ADR.md](docs/ADR.md) |
 | `CFB-RTM-001` | Requirements Traceability Matrix & Open Items | ISO 15288 §6.4.1–6.4.5 | [docs/RTM.md](docs/RTM.md) |
 
 ---
